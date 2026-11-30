@@ -5,7 +5,6 @@ No GT, LiDAR, extrinsic or scale fitting. Outputs MVS3-compatible arm folders.
 """
 from __future__ import annotations
 import argparse
-from dataclasses import replace
 import json
 from pathlib import Path
 import struct
@@ -156,7 +155,7 @@ def cameras(folder):
 
 
 def view_geometry(depth, normals, camera, R, t, Ra, ta, scale, step):
-    """Backproject COLMAP z-depth; pixel centers at index + 0.5."""
+    """Backproject z-depth using COLMAP stereo fusion's integer row/col convention."""
     h, w = depth.shape
     W, H, par = camera
     fx, fy, cx, cy = (par[0], par[0], par[1], par[2]) if len(par)==3 else par
@@ -167,7 +166,7 @@ def view_geometry(depth, normals, camera, R, t, Ra, ta, scale, step):
         raise ValueError("Invalid camera/scale")
     v, u = np.mgrid[0:h:step, 0:w:step]
     z = depth[::step, ::step]
-    q = np.stack([(u+.5-cx)*z/fx, (v+.5-cy)*z/fy, z], axis=-1)
+    q = np.stack([(u-cx)*z/fx, (v-cy)*z/fy, z], axis=-1)
     m = normals[::step, ::step].astype(float)
     mag = np.linalg.norm(m, axis=-1)
     valid = (np.isfinite(q).all(-1) & np.isfinite(m).all(-1) &
@@ -353,6 +352,7 @@ def main():
     ap.add_argument("--baseline", type=Path, required=True, help="Existing MVS2 segment folder")
     ap.add_argument("--segment", type=Path, help="MVS1 segment folder; required for P4")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--full-cloud", type=Path, help="Optional original metric fused PLY for pre-sampling normal audit")
     ap.add_argument("--arms", nargs="+", choices=["P1","P2","P3","P4"], default=["P1","P2","P3"])
     ap.add_argument("--view-stride", type=int, default=5)
     ap.add_argument("--pixel-step", type=int, default=4)
@@ -367,6 +367,8 @@ def main():
     base = read(a.baseline/"summary.json")
     if base["ground"]["G1"]["status"] != "ok":
         raise ValueError("Baseline G1 failed")
+    if a.segment is not None and Path(base["input_ply"]).parts[-3] != a.segment.name:
+        raise ValueError("Baseline and MVS segment mismatch")
     cfg = Settings(**base["settings"])
     with np.load(a.baseline/"sampled.npz") as f:
         sample = {k:f[k] for k in f.files}
@@ -376,6 +378,18 @@ def main():
     report = {"normal_audit_all":normal_audit(n, np.arange(len(n))),
               "normal_audit_nonground":normal_audit(n, ids), "arms":{},
               "warning":"Fixed sampled geometry. Candidate extraction budgets differ; no GT or calibration. P4 validates only support also present in fused sample."}
+    if a.full_cloud is not None:
+        import open3d as o3d
+        pc = o3d.io.read_point_cloud(str(a.full_cloud))
+        if not pc.has_normals():
+            raise ValueError("Full cloud needs normals")
+        xyz, ns = np.asarray(pc.points), np.asarray(pc.normals)
+        mag = np.linalg.norm(ns, axis=1)
+        rad = np.linalg.norm(xyz, axis=1)
+        keep = np.flatnonzero(np.isfinite(xyz).all(1) & np.isfinite(ns).all(1) & (mag > 1e-8) & (rad >= 1) & (rad <= cfg.max_range_m))
+        _, vi = np.unique(np.floor(xyz[keep]/cfg.voxel_m).astype(np.int64), axis=0, return_index=True)
+        report["normal_audit_full_voxel"] = normal_audit(ns[keep]/mag[keep,None], vi)
+    write(a.out/"summary.json",report)
     for arm in a.arms:
         start = time.monotonic()
         diag = {}
@@ -398,6 +412,9 @@ def main():
             selected_count=len(selected), elapsed_seconds=time.monotonic()-start)
         # Save all valid candidate normals separately; top-12 cap may suppress rare directions.
         out = export(a.out/arm,base,sample,ground,selected,arm,diag)
+        if arm != "P1":
+            np.savez_compressed(a.out/arm/"all_candidate_indices.npz", **{f"plane_{i:02d}":ii for i,(ii,_) in enumerate(candidates)})
+            write(a.out/arm/"all_candidates.json", [{"patch_id":i, **row} for i,(_,row) in enumerate(candidates)])
         report["arms"][arm] = {"diagnostics":diag, **out["arms"]["P1"]}
         write(a.out/"summary.json",report)
         print(f"{arm}: {len(candidates)} candidates, {len(selected)} selected",flush=True)
