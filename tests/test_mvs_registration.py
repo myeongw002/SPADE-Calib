@@ -60,3 +60,25 @@ def test_single_plane_is_rank_deficient():
     n=np.tile([0.,0.,1.],(100,1))
     s=m.spectrum(m.jacobian(p,n,10.),np.ones(100),10.)
     assert s["rank_rel_1pct"]==3
+
+
+def test_native_open3d_icp_recovers_transform():
+    import pytest
+    pytest.importorskip("open3d")
+    rng=np.random.default_rng(20261130)
+    u=rng.normal(size=(2500,3))
+    u/=np.linalg.norm(u,axis=1,keepdims=True)
+    axes=np.array([2.,3.,4.])
+    target=u*axes
+    normals=u/axes
+    normals/=np.linalg.norm(normals,axis=1,keepdims=True)
+    true=np.eye(4)
+    true[:3,:3]=Rotation.from_euler("xyz",[2.,-1.,1.],degrees=True).as_matrix()
+    true[:3,3]=[.12,-.08,.06]
+    source=m.xyz_transform(target,np.linalg.inv(true))
+    for method in ("o3d_plane","o3d_huber","o3d_point"):
+        Y,trace=m.icp_open3d(source,target,normals,np.eye(4),method=method,iterations=50)
+        assert len(trace)==3
+        assert all(s["status"]=="native_returned" for s in trace)
+        assert np.linalg.norm(Y[:3,3]-true[:3,3])<.04
+        assert np.linalg.norm(Rotation.from_matrix(Y[:3,:3]@true[:3,:3].T).as_rotvec())<.03
