@@ -1,0 +1,62 @@
+import importlib.util
+from pathlib import Path
+import numpy as np
+from scipy.spatial.transform import Rotation
+
+path=Path(__file__).resolve().parents[1]/"scripts/experiments/run_mvs_registration.py"
+spec=importlib.util.spec_from_file_location("mvs5",path)
+m=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+
+def test_left_jacobian():
+    rng=np.random.default_rng(11)
+    p=rng.normal(size=(30,3))
+    n=rng.normal(size=p.shape)
+    n/=np.linalg.norm(n,axis=1,keepdims=True)
+    lever=10.
+    J=m.jacobian(p,n,lever)
+    eps=1e-6
+    for j in range(6):
+        dx=np.zeros(6); dx[j]=eps
+        plus=m.xyz_transform(p,m.update(np.eye(4),dx,lever))
+        minus=m.xyz_transform(p,m.update(np.eye(4),-dx,lever))
+        fd=np.einsum("ij,ij->i",(plus-minus)/(2*eps),n)
+        np.testing.assert_allclose(J[:,j],fd,atol=1e-8)
+
+
+def test_gt_relative_anchor_and_frame():
+    X=np.eye(4)
+    X[:3,:3]=Rotation.from_euler("z",90,degrees=True).as_matrix()
+    X[:3,3]=[.2,.1,0.]
+    poses=np.repeat(np.eye(4)[None],2,axis=0)
+    poses[1,:3,3]=[1.,0.,0.]
+    np.testing.assert_allclose(m.gt_relative_lidar(poses,0,0,X),np.eye(4),atol=1e-12)
+    np.testing.assert_allclose(m.gt_relative_lidar(poses,0,1,X)[:3,3],[0.,-1.,0.],atol=1e-12)
+
+
+def test_icp_recovers_small_transform():
+    rng=np.random.default_rng(2026)
+    n=rng.normal(size=(2500,3))
+    n/=np.linalg.norm(n,axis=1,keepdims=True)
+    # Unequal axis radii provide non-spherical rotation constraints.
+    axes=np.array([2.,3.,4.])
+    target=n*axes
+    normal=n/axes
+    normal/=np.linalg.norm(normal,axis=1,keepdims=True)
+    true=np.eye(4)
+    true[:3,:3]=Rotation.from_euler("xyz",[2.,-1.,1.],degrees=True).as_matrix()
+    true[:3,3]=[.12,-.08,.06]
+    source=m.xyz_transform(target,np.linalg.inv(true))
+    for method in ("plane","point"):
+        Y,_=m.icp(source,target,normal,np.eye(4),method=method,iterations=40)
+        assert np.linalg.norm(Y[:3,3]-true[:3,3])<.04
+        assert np.linalg.norm(Rotation.from_matrix(Y[:3,:3]@true[:3,:3].T).as_rotvec())<.03
+
+
+def test_single_plane_is_rank_deficient():
+    xy=np.random.default_rng(2).normal(size=(100,2))
+    p=np.column_stack([xy,np.ones(100)])
+    n=np.tile([0.,0.,1.],(100,1))
+    s=m.spectrum(m.jacobian(p,n,10.),np.ones(100),10.)
+    assert s["rank_rel_1pct"]==3
