@@ -45,3 +45,31 @@ gt64/B4c_plane R3. A0/HE_plane is practical-start baseline. All gt64 and
 GT-start results oracle. Inlier RMSE alone is insufficient; check support
 fraction and signed axis errors, GT-start drift, local spectrum and overlays.
 No independent holdout yet. Do not tune on test GT. First run one segment.
+
+
+## MVS5-O3D: independent implementation comparison
+
+No change to archived inputs, sample selection, fixed HE ROI, starts,
+coarse-to-fine voxel sizes or correspondence gates. Original custom
+`plane` remains default and unchanged. New methods use legacy CPU
+`open3d.pipelines.registration.registration_icp` directly once per stage:
+
+- `o3d_huber`: native point-to-plane + Huber, same delta as custom.
+- `o3d_plane`: native unweighted point-to-plane.
+- `o3d_point`: native unweighted point-to-point, scaling disabled.
+
+Use the command above with `--methods plane o3d_huber o3d_plane o3d_point
+--out outputs/mvs07_MVS5_O3D_seg00`. Use a fresh output directory.
+The native convergence thresholds are 1e-6 for fitness and RMSE; 50
+iterations maximum per stage, no custom step cap or line search. Equal
+maximum iterations do not imply equal iteration count or optimization
+steps. The native legacy API returns only final registration results per
+stage (not actual iteration counts or convergence flags). The recorded
+`native_returned` status is NOT convergence certification. Stage RMSE is
+native Euclidean correspondence RMSE, not point-to-plane objective.
+All arms use the same external final metrics and GT error evaluation.
+Native runs with fewer than 30 correspondences stop and retain last
+accepted transform; inspect stage status. Record Open3D version and
+solver_seconds separately from elapsed_s (which includes evaluation).
+No new MVS or GICP required. Tests added, native execution not verified
+in the authoring environment.
