@@ -396,9 +396,13 @@ def main():
     ap.add_argument("--stride",type=int,default=5)
     ap.add_argument("--iterations",type=int,default=50)
     ap.add_argument("--roi-distance",type=float,default=3.)
+    ap.add_argument("--roi-mvs",type=Path,help="Freeze HE overlap ROI using original C0 MVS segment")
+    ap.add_argument("--mvs-scale-multiplier",type=float,default=1.,
+                    help="Apply externally supplied scale about anchor camera origin before registration; oracle diagnostic for C1")
     ap.add_argument("--no-oracle",action="store_true",help="Do not run GT-start diagnostics")
     a=ap.parse_args()
-    if (min(a.stride,a.iterations)<1 or a.roi_distance<=0 or
+    if (not np.isfinite(a.mvs_scale_multiplier) or a.mvs_scale_multiplier<=0 or
+        min(a.stride,a.iterations)<1 or a.roi_distance<=0 or
         len(set(a.sources))!=len(a.sources) or len(set(a.methods))!=len(a.methods)):
         ap.error("Invalid settings")
     if a.arms and (len(set(a.arms))!=len(a.arms) or not set(a.methods)<= {"o3d_point","o3d_sim3"}):
@@ -434,13 +438,29 @@ def main():
     if not a.no_oracle:
         starts["GT_oracle"]=Xgt
     target,normals=target_cloud(a.mvs/"pycolmap"/"cloud_anchor_camera_m.ply")
+    base_scale=a.mvs_scale_multiplier
+    if rep.get("pose_ablation") and base_scale!=1.:
+        raise ValueError("Oracle fixed-pose MVS is already metric; do not apply another scale")
+    if a.roi_mvs is not None:
+        roi_rep=read(a.roi_mvs/"report.json")
+        if (roi_rep["anchor_frame"]!=anchor or set(roi_rep["selected_images"])!=set(rep["selected_images"])
+                or roi_rep.get("pose_ablation") is not None):
+            raise ValueError("ROI reference must be original C0 with same anchor and images")
+        roi_target,_=target_cloud(a.roi_mvs/"pycolmap"/"cloud_anchor_camera_m.ply")
+        roi_target=roi_target[voxel_ids(roi_target,.10)]
+    else:
+        roi_target=target[voxel_ids(target,.10)]
+    tree=cKDTree(roi_target)
+    target=target*base_scale
     k=voxel_ids(target,.10); target,normals=target[k],normals[k]
-    tree=cKDTree(target)
+    oracle_mvs=bool(rep.get("pose_ablation")) or base_scale!=1.
     frames=sorted({int(Path(x).stem) for x in rep["selected_images"]})
     chosen=sorted(set(frames[::a.stride]+[anchor,frames[-1]]))
     import open3d as o3d
     a.out.mkdir(parents=True)
-    result=dict(segment=seg,anchor=anchor,scale=rep["sfm_scale_to_metric"],
+    result=dict(segment=seg,anchor=anchor,scale=rep["sfm_scale_to_metric"]*base_scale,
+        pose_ablation=rep.get("pose_ablation"),oracle_mvs=oracle_mvs,
+        input_mvs_scale_multiplier=base_scale,roi_mvs=str(a.roi_mvs.resolve()) if a.roi_mvs else str(a.mvs.resolve()),
         settings=dict(stages=STAGES,iterations=a.iterations,roi_distance_m=a.roi_distance,
                       fixed_evaluation_voxel_m=.10, fixed_evaluation_gate_m=.25,
                       methods=a.methods,open3d_version=o3d.__version__,
@@ -502,10 +522,11 @@ def main():
                              initial_metrics=evaluate(s,target,normals,X),
                              final_metrics=evaluate(s,corrected_target,normals,Y),
                              final_metrics_fixed_original_mvs=evaluate(s,target,normals,Y) if method=="o3d_sim3" else None,
-                             mvs_scale_multiplier=k,corrected_sfm_scale_to_metric=float(rep["sfm_scale_to_metric"])*k,
+                             mvs_scale_multiplier=k,corrected_sfm_scale_to_metric=float(rep["sfm_scale_to_metric"])*base_scale*k,
+                             input_mvs_scale_multiplier=base_scale,total_mvs_scale_multiplier=base_scale*k,
                              trace=trace,elapsed_s=time.monotonic()-tic,solver_seconds=solver_seconds,
                              backend="open3d_legacy" if method.startswith("o3d_") else "custom",
-                             oracle=(kind=="gt64" or name=="GT_oracle"))
+                             oracle=(oracle_mvs or kind=="gt64" or name=="GT_oracle"))
                     r["runs"][key]=row
                     if method=="o3d_sim3":
                         row["final_S_nominal_camera_lidar"]=trace[-1]["final_S_nominal_camera_lidar"]
