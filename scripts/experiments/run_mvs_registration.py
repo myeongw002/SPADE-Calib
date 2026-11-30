@@ -216,6 +216,26 @@ def icp(source,target,normals,X0,method="plane",stages=STAGES,iterations=50,leve
     return X,trace
 
 
+def split_similarity(S):
+    """S maps metric LiDAR to nominal MVS camera units: S p = a R p + b.
+
+    Correct the camera cloud about the anchor camera origin by k=1/a.
+    Physical extrinsic is X=[R,b/a]; never scale the metric LiDAR geometry.
+    """
+    S=np.asarray(S,float)
+    if S.shape!=(4,4) or not np.isfinite(S).all() or not np.allclose(S[3],[0,0,0,1],atol=1e-8):
+        raise ValueError("Invalid similarity matrix")
+    A=S[:3,:3]
+    singular=np.linalg.svd(A,compute_uv=False)
+    a=float(singular.mean())
+    if a<=1e-8 or not np.allclose(singular,a,rtol=1e-6,atol=1e-10) or np.linalg.det(A)<=0:
+        raise ValueError("Expected positive isotropic similarity")
+    X=np.eye(4)
+    X[:3,:3]=A/a
+    X[:3,3]=S[:3,3]/a
+    return validate_extrinsic(X),1./a
+
+
 def icp_open3d(source,target,normals,X0,method="o3d_huber",stages=STAGES,iterations=50):
     """Native legacy Open3D ICP, same stage samples and gates as custom ICP.
 
@@ -224,7 +244,7 @@ def icp_open3d(source,target,normals,X0,method="o3d_huber",stages=STAGES,iterati
     """
     import open3d as o3d
     reg=o3d.pipelines.registration
-    if method not in ("o3d_plane","o3d_huber","o3d_point"):
+    if method not in ("o3d_plane","o3d_huber","o3d_point","o3d_sim3"):
         raise ValueError("Unknown Open3D ICP method")
     X=validate_extrinsic(np.asarray(X0,float)).copy()
     trace=[]
@@ -241,7 +261,7 @@ def icp_open3d(source,target,normals,X0,method="o3d_huber",stages=STAGES,iterati
         elif method=="o3d_plane":
             estimator=reg.TransformationEstimationPointToPlane()
         else:
-            estimator=reg.TransformationEstimationPointToPoint(False)
+            estimator=reg.TransformationEstimationPointToPoint(method=="o3d_sim3")
         before=reg.evaluate_registration(s,t,gate,X)
         def stats(res):
             count=len(res.correspondence_set)
@@ -251,6 +271,10 @@ def icp_open3d(source,target,normals,X0,method="o3d_huber",stages=STAGES,iterati
                  huber_m=delta if method=="o3d_huber" else None,
                  before=stats(before),initial_T_camera_lidar=X.tolist(),
                  max_iterations=iterations,relative_fitness=1e-6,relative_rmse=1e-6)
+        if method=="o3d_sim3":
+            row["initial_S_nominal_camera_lidar"]=row.pop("initial_T_camera_lidar")
+            row["initial_mvs_scale_multiplier"]=split_similarity(X)[1]
+            row["gate_units"]="nominal_mvs_camera_units"
         if len(before.correspondence_set)<30:
             row.update(status="insufficient_initial_correspondences",
                        final_T_camera_lidar=X.tolist())
@@ -266,14 +290,29 @@ def icp_open3d(source,target,normals,X0,method="o3d_huber",stages=STAGES,iterati
             elif not np.isfinite(candidate).all():
                 row["status"]="nonfinite_transform"
             else:
-                X=validate_extrinsic(candidate)
-                row["status"]="native_returned"
+                if method=="o3d_sim3":
+                    try:
+                        split_similarity(candidate)
+                    except ValueError:
+                        row["status"]="invalid_similarity"
+                    else:
+                        X=candidate
+                        row["status"]="native_returned"
+                else:
+                    X=validate_extrinsic(candidate)
+                    row["status"]="native_returned"
             row["final_T_camera_lidar"]=X.tolist()
+        if method=="o3d_sim3":
+            physical,k=split_similarity(X)
+            row["final_S_nominal_camera_lidar"]=row.pop("final_T_camera_lidar")
+            row["returned_S_nominal_camera_lidar"]=row.pop("returned_T_camera_lidar",None)
+            row["final_T_camera_lidar"]=physical.tolist()
+            row["mvs_scale_multiplier"]=k
         trace.append(row)
         print(f"  Open3D voxel {h:.2f}: {row['status']}",flush=True)
         if row["status"]!="native_returned":
             break
-    return X,trace
+    return (split_similarity(X)[0] if method=="o3d_sim3" else X),trace
 
 
 def overlay(path,target,source,X):
@@ -295,7 +334,7 @@ def main():
     ap.add_argument("--b4-key",default="B4c_w0.1")
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--sources",nargs="+",choices=["gt64","A0","glim64"],default=["gt64","A0"])
-    ap.add_argument("--methods",nargs="+",choices=["plane","point","o3d_plane","o3d_huber","o3d_point"],default=["plane"])
+    ap.add_argument("--methods",nargs="+",choices=["plane","point","o3d_plane","o3d_huber","o3d_point","o3d_sim3"],default=["plane"])
     ap.add_argument("--calib",type=Path,required=True)
     ap.add_argument("--gt-poses",type=Path)
     ap.add_argument("--raw64-dir",type=Path)
@@ -353,7 +392,7 @@ def main():
                       rotation_lever_m=10.,raw64_stride=a.stride,b4_key=a.b4_key),
         inputs=dict(run=str(a.run.resolve()),mvs=str(a.mvs.resolve()),b4=str(a.b4.resolve()),
                     raw64_dir=str(a.raw64_dir),archived_lidar_dir=cfg.get("lidar_dir")),
-        source_results={}, warning="GT64 uses GT trajectory and extrinsic for accumulation: oracle only. GT-start also oracle. A0 channel count follows archived input, not inferred. No visibility/dynamic mask; HE-fixed overlap ROI is heuristic. No scale/pose refit.")
+        source_results={}, warning="GT64 uses GT trajectory and extrinsic for accumulation: oracle only. GT-start also oracle. A0 channel count follows archived input, not inferred. No visibility/dynamic mask; HE-fixed overlap ROI is heuristic. Only o3d_sim3 refits a uniform MVS scale; no trajectory or MVS reconstruction refit.")
     for kind in a.sources:
         print(kind,flush=True)
         if kind=="gt64":
@@ -392,15 +431,22 @@ def main():
                 solver=icp_open3d if method.startswith("o3d_") else icp
                 Y,trace=solver(s,target,normals,X,method=method,iterations=a.iterations)
                 solver_seconds=time.monotonic()-tic
+                k=trace[-1]["mvs_scale_multiplier"] if method=="o3d_sim3" else 1.
+                corrected_target=target*k
                 row=dict(initial_T_camera_lidar=X.tolist(),final_T_camera_lidar=Y.tolist(),
                          initial_gt_error=evaluate_camera_lidar(X,Xgt),final_gt_error=evaluate_camera_lidar(Y,Xgt),
                          initial_metrics=evaluate(s,target,normals,X),
-                         final_metrics=evaluate(s,target,normals,Y),
+                         final_metrics=evaluate(s,corrected_target,normals,Y),
+                         final_metrics_fixed_original_mvs=evaluate(s,target,normals,Y) if method=="o3d_sim3" else None,
+                         mvs_scale_multiplier=k,corrected_sfm_scale_to_metric=float(rep["sfm_scale_to_metric"])*k,
                          trace=trace,elapsed_s=time.monotonic()-tic,solver_seconds=solver_seconds,
                          backend="open3d_legacy" if method.startswith("o3d_") else "custom",
                          oracle=(kind=="gt64" or name=="GT_oracle"))
                 r["runs"][key]=row
-                overlay(folder/(key+"_after.ply"),target,s,Y)
+                if method=="o3d_sim3":
+                    row["final_S_nominal_camera_lidar"]=trace[-1]["final_S_nominal_camera_lidar"]
+                    row["scale_warning"]="Unconstrained ICP similarity; scale can absorb geometry/correspondence bias. Stage gates are in original nominal MVS units. Final metrics use corrected metric target; fixed-original-MVS metrics are separately recorded."
+                overlay(folder/(key+"_after.ply"),corrected_target,s,Y)
                 write(a.out/"summary.json",result)
     print(a.out/"summary.json")
 
