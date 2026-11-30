@@ -82,3 +82,38 @@ def test_native_open3d_icp_recovers_transform():
         assert all(s["status"]=="native_returned" for s in trace)
         assert np.linalg.norm(Y[:3,3]-true[:3,3])<.04
         assert np.linalg.norm(Rotation.from_matrix(Y[:3,:3]@true[:3,:3].T).as_rotvec())<.03
+
+
+def test_split_similarity_preserves_physical_geometry():
+    rng=np.random.default_rng(72)
+    p=rng.normal(size=(30,3))
+    X=np.eye(4)
+    X[:3,:3]=Rotation.from_euler("xyz",[2.,-1.,1.],degrees=True).as_matrix()
+    X[:3,3]=[.12,-.08,.06]
+    S=X.copy()
+    S[:3,:]*=1.04
+    Y,k=m.split_similarity(S)
+    np.testing.assert_allclose(Y,X,atol=1e-10)
+    np.testing.assert_allclose(k,1/1.04,atol=1e-10)
+    np.testing.assert_allclose(k*m.xyz_transform(p,S),m.xyz_transform(p,Y),atol=1e-10)
+
+
+def test_native_sim3_recovers_mvs_scale_and_extrinsic():
+    import pytest
+    pytest.importorskip("open3d")
+    rng=np.random.default_rng(73)
+    u=rng.normal(size=(3000,3))
+    u/=np.linalg.norm(u,axis=1,keepdims=True)
+    p=u*np.array([2.,3.,4.])
+    n=u/np.array([2.,3.,4.])
+    n/=np.linalg.norm(n,axis=1,keepdims=True)
+    X=np.eye(4)
+    X[:3,:3]=Rotation.from_euler("xyz",[1.,-.5,.7],degrees=True).as_matrix()
+    X[:3,3]=[.06,-.04,.03]
+    target=1.025*m.xyz_transform(p,X)
+    Y,trace=m.icp_open3d(p,target,n@X[:3,:3].T,np.eye(4),
+                         method="o3d_sim3",stages=((.05,.5),),iterations=100)
+    assert trace[-1]["status"]=="native_returned"
+    assert abs(trace[-1]["mvs_scale_multiplier"]-1/1.025)<.005
+    assert np.linalg.norm(Y[:3,3]-X[:3,3])<.02
+    assert np.linalg.norm(Rotation.from_matrix(Y[:3,:3]@X[:3,:3].T).as_rotvec())<.02
