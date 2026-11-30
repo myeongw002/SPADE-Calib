@@ -117,3 +117,45 @@ def test_native_sim3_recovers_mvs_scale_and_extrinsic():
     assert abs(trace[-1]["mvs_scale_multiplier"]-1/1.025)<.005
     assert np.linalg.norm(Y[:3,3]-X[:3,3])<.02
     assert np.linalg.norm(Rotation.from_matrix(Y[:3,:3]@X[:3,:3].T).as_rotvec())<.02
+
+
+def test_registration_direction_conversion():
+    X=np.eye(4)
+    X[:3,:3]=Rotation.from_euler("xyz",[2.,-1.,1.],degrees=True).as_matrix()
+    X[:3,3]=[.12,-.08,.06]
+    k=1.035
+    forward=X.copy()
+    forward[:3,:]/=k
+    reverse=np.linalg.inv(forward)
+    for direction,S in (("lidar_to_camera",forward),("camera_to_lidar",reverse)):
+        Y,scale=m.registration_to_physical(S,direction,True)
+        np.testing.assert_allclose(Y,X,atol=1e-10)
+        np.testing.assert_allclose(scale,k,atol=1e-10)
+    Y,scale=m.registration_to_physical(np.linalg.inv(X),"camera_to_lidar",False)
+    np.testing.assert_allclose(Y,X,atol=1e-10)
+    assert scale==1.
+
+
+def test_native_reverse_point_and_sim3():
+    import pytest
+    pytest.importorskip("open3d")
+    rng=np.random.default_rng(83)
+    u=rng.normal(size=(3000,3))
+    u/=np.linalg.norm(u,axis=1,keepdims=True)
+    p=u*np.array([2.,3.,4.])
+    n=u/np.array([2.,3.,4.])
+    n/=np.linalg.norm(n,axis=1,keepdims=True)
+    X=np.eye(4)
+    X[:3,:3]=Rotation.from_euler("xyz",[1.,-.5,.7],degrees=True).as_matrix()
+    X[:3,3]=[.06,-.04,.03]
+    for method,k in (("o3d_point",1.),("o3d_sim3",1./1.025)):
+        q=m.xyz_transform(p,X)/k
+        Y,trace=m.icp_open3d(p,q,n@X[:3,:3].T,np.eye(4),
+                            method=method,stages=((.05,.30),),iterations=100,
+                            direction="camera_to_lidar")
+        assert trace[-1]["status"]=="native_returned"
+        assert abs(trace[-1]["mvs_scale_multiplier"]-k)<.005
+        assert np.linalg.norm(Y[:3,3]-X[:3,3])<.02
+        assert np.linalg.norm(Rotation.from_matrix(Y[:3,:3]@X[:3,:3].T).as_rotvec())<.02
+        assert trace[-1]["gate_units"]=="metric_lidar_m"
+        np.testing.assert_allclose(trace[-1]["final_T_camera_lidar"],Y,atol=1e-10)
