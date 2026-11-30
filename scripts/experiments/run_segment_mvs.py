@@ -66,6 +66,7 @@ def main(argv=None):
     old={int(x["segment_id"]):x for x in archived["segments"]}
     source=resolve_colmap_images(a.sfm or Path(cfg["sfm"])).parent
     records=load_registered_images(source)
+    provenance=read(source/"pose_ablation.json") if (source/"pose_ablation.json").is_file() else None
     if not a.image_dir.is_dir():raise FileNotFoundError(a.image_dir)
     segments=[]
     for s in he["segments"]:
@@ -82,6 +83,9 @@ def main(argv=None):
         for n in selected:
             if n not in records or not (a.image_dir/n).is_file():
                 raise FileNotFoundError(f"Missing registered image/file: {n}; check --image-dir")
+        if provenance is not None and (set(selected)!=set(records) or anchor!=provenance["anchor_image"]
+                or not np.isclose(scale,provenance["encoding_scale_to_metric"],rtol=1e-9,atol=0)):
+            raise ValueError("Oracle pose model must match exact segment images, anchor and encoding scale")
         segments.append((k,anchor,scale,selected,len(names)))
     if not segments or (a.segment_id and not set(a.segment_id)<=set(x[0] for x in segments)):
         raise ValueError("No selected segment or unknown segment ID")
@@ -107,11 +111,14 @@ def main(argv=None):
                  "No pose BA, GT or LiDAR matching. Dense surface accuracy and calibration not evaluated. "
                  "Image stride/resolution and fusion settings are pilot choices.",
                  source_model=str(source),image_dir=str(a.image_dir),run=str(a.run),
+                 pose_ablation=provenance,
                  settings=dict(backend=a.backend,image_stride=a.image_stride,max_image_size=a.max_image_size,
                                resolution_level=a.resolution_level,number_views=a.number_views,
                                fusion_views=a.fusion_views,cuda_device=a.cuda_device,threads=a.threads,
                                prepare_only=a.prepare_only,gpu_index=a.gpu_index,
                                pycolmap_version=py.__version__ if py else None),commands=[],segments={})
+    if provenance is not None:
+        summary["warning"]="ORACLE fixed-pose MVS. Sparse points retriangulated; archived HE scale is encoding only, not estimated metric scale. No BA. Not independent calibration evidence."
     full=a.out/"global_text";full.mkdir()
     if py:
         py.Reconstruction(str(source)).write_text(str(full))
@@ -126,7 +133,8 @@ def main(argv=None):
         t=np.asarray(rec.tvec,float)
         info=dict(status="running",anchor_image=anchor,anchor_frame=frame_id_from_name(anchor),
                   sfm_scale_to_metric=scale,anchor_R_camera_world=R.tolist(),anchor_t_camera_world=t.tolist(),
-                  original_image_count=total,selected_images=names,backends={},commands=[])
+                  original_image_count=total,selected_images=names,backends={},commands=[],
+                  pose_ablation=provenance)
         summary["segments"][str(k)]=info
         try:
             info["sparse"]=subset_text_model(model,names,folder/"sparse")
