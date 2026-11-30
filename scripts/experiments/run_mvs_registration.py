@@ -216,6 +216,66 @@ def icp(source,target,normals,X0,method="plane",stages=STAGES,iterations=50,leve
     return X,trace
 
 
+def icp_open3d(source,target,normals,X0,method="o3d_huber",stages=STAGES,iterations=50):
+    """Native legacy Open3D ICP, same stage samples and gates as custom ICP.
+
+    One native call per stage; native convergence and updates are intentionally
+    not wrapped in the custom solver's trust-region or line search.
+    """
+    import open3d as o3d
+    reg=o3d.pipelines.registration
+    if method not in ("o3d_plane","o3d_huber","o3d_point"):
+        raise ValueError("Unknown Open3D ICP method")
+    X=validate_extrinsic(np.asarray(X0,float)).copy()
+    trace=[]
+    for h,gate in stages:
+        si=voxel_ids(source,h); ti=voxel_ids(target,h)
+        s=o3d.geometry.PointCloud()
+        t=o3d.geometry.PointCloud()
+        s.points=o3d.utility.Vector3dVector(source[si])
+        t.points=o3d.utility.Vector3dVector(target[ti])
+        t.normals=o3d.utility.Vector3dVector(normals[ti])
+        delta=max(.05,gate/3)
+        if method=="o3d_huber":
+            estimator=reg.TransformationEstimationPointToPlane(reg.HuberLoss(delta))
+        elif method=="o3d_plane":
+            estimator=reg.TransformationEstimationPointToPlane()
+        else:
+            estimator=reg.TransformationEstimationPointToPoint(False)
+        before=reg.evaluate_registration(s,t,gate,X)
+        def stats(res):
+            count=len(res.correspondence_set)
+            return dict(count=count,fitness=float(res.fitness),
+                        euclidean_inlier_rmse_m=float(res.inlier_rmse) if count else None)
+        row=dict(voxel_m=h,gate_m=gate,source_count=len(si),target_count=len(ti),
+                 huber_m=delta if method=="o3d_huber" else None,
+                 before=stats(before),initial_T_camera_lidar=X.tolist(),
+                 max_iterations=iterations,relative_fitness=1e-6,relative_rmse=1e-6)
+        if len(before.correspondence_set)<30:
+            row.update(status="insufficient_initial_correspondences",
+                       final_T_camera_lidar=X.tolist())
+        else:
+            result=reg.registration_icp(s,t,gate,X,estimator,
+                reg.ICPConvergenceCriteria(relative_fitness=1e-6,relative_rmse=1e-6,
+                                           max_iteration=iterations))
+            candidate=np.asarray(result.transformation).copy()
+            row["after"]=stats(result)
+            row["returned_T_camera_lidar"]=candidate.tolist() if np.isfinite(candidate).all() else None
+            if len(result.correspondence_set)<30:
+                row["status"]="insufficient_final_correspondences"
+            elif not np.isfinite(candidate).all():
+                row["status"]="nonfinite_transform"
+            else:
+                X=validate_extrinsic(candidate)
+                row["status"]="native_returned"
+            row["final_T_camera_lidar"]=X.tolist()
+        trace.append(row)
+        print(f"  Open3D voxel {h:.2f}: {row['status']}",flush=True)
+        if row["status"]!="native_returned":
+            break
+    return X,trace
+
+
 def overlay(path,target,source,X):
     import open3d as o3d
     p=np.concatenate([target,xyz_transform(source,X)])
@@ -235,7 +295,7 @@ def main():
     ap.add_argument("--b4-key",default="B4c_w0.1")
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--sources",nargs="+",choices=["gt64","A0","glim64"],default=["gt64","A0"])
-    ap.add_argument("--methods",nargs="+",choices=["plane","point"],default=["plane"])
+    ap.add_argument("--methods",nargs="+",choices=["plane","point","o3d_plane","o3d_huber","o3d_point"],default=["plane"])
     ap.add_argument("--calib",type=Path,required=True)
     ap.add_argument("--gt-poses",type=Path)
     ap.add_argument("--raw64-dir",type=Path)
@@ -284,10 +344,12 @@ def main():
     tree=cKDTree(target)
     frames=sorted({int(Path(x).stem) for x in rep["selected_images"]})
     chosen=sorted(set(frames[::a.stride]+[anchor,frames[-1]]))
+    import open3d as o3d
     a.out.mkdir(parents=True)
     result=dict(segment=seg,anchor=anchor,scale=rep["sfm_scale_to_metric"],
         settings=dict(stages=STAGES,iterations=a.iterations,roi_distance_m=a.roi_distance,
                       fixed_evaluation_voxel_m=.10, fixed_evaluation_gate_m=.25,
+                      methods=a.methods,open3d_version=o3d.__version__,
                       rotation_lever_m=10.,raw64_stride=a.stride,b4_key=a.b4_key),
         inputs=dict(run=str(a.run.resolve()),mvs=str(a.mvs.resolve()),b4=str(a.b4.resolve()),
                     raw64_dir=str(a.raw64_dir),archived_lidar_dir=cfg.get("lidar_dir")),
@@ -327,12 +389,15 @@ def main():
                 key=name+"_"+method
                 print(key,flush=True)
                 tic=time.monotonic()
-                Y,trace=icp(s,target,normals,X,method=method,iterations=a.iterations)
+                solver=icp_open3d if method.startswith("o3d_") else icp
+                Y,trace=solver(s,target,normals,X,method=method,iterations=a.iterations)
+                solver_seconds=time.monotonic()-tic
                 row=dict(initial_T_camera_lidar=X.tolist(),final_T_camera_lidar=Y.tolist(),
                          initial_gt_error=evaluate_camera_lidar(X,Xgt),final_gt_error=evaluate_camera_lidar(Y,Xgt),
                          initial_metrics=evaluate(s,target,normals,X),
                          final_metrics=evaluate(s,target,normals,Y),
-                         trace=trace,elapsed_s=time.monotonic()-tic,
+                         trace=trace,elapsed_s=time.monotonic()-tic,solver_seconds=solver_seconds,
+                         backend="open3d_legacy" if method.startswith("o3d_") else "custom",
                          oracle=(kind=="gt64" or name=="GT_oracle"))
                 r["runs"][key]=row
                 overlay(folder/(key+"_after.ply"),target,s,Y)
