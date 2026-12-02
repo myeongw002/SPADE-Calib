@@ -400,6 +400,7 @@ def main():
     ap.add_argument("--mvs-scale-multiplier",type=float,default=1.,
                     help="Apply externally supplied scale about anchor camera origin before registration; oracle diagnostic for C1")
     ap.add_argument("--no-oracle",action="store_true",help="Do not run GT-start diagnostics")
+    ap.add_argument("--pose-input-start",action="store_true",help="Also initialize at the X used to construct a MVS8 camera trajectory")
     a=ap.parse_args()
     if (not np.isfinite(a.mvs_scale_multiplier) or a.mvs_scale_multiplier<=0 or
         min(a.stride,a.iterations)<1 or a.roi_distance<=0 or
@@ -437,6 +438,11 @@ def main():
     starts={"HE":Xhe,"B4c":Xb}
     if not a.no_oracle:
         starts["GT_oracle"]=Xgt
+    provenance=rep.get("pose_ablation") or {}
+    if a.pose_input_start:
+        if "input_T_camera_lidar" not in provenance:
+            raise ValueError("--pose-input-start requires explicit MVS8 input extrinsic provenance")
+        starts["pose_input"]=validate_extrinsic(np.asarray(provenance["input_T_camera_lidar"],float))
     target,normals=target_cloud(a.mvs/"pycolmap"/"cloud_anchor_camera_m.ply")
     base_scale=a.mvs_scale_multiplier
     if rep.get("pose_ablation") and base_scale!=1.:
@@ -453,7 +459,7 @@ def main():
     tree=cKDTree(roi_target)
     target=target*base_scale
     k=voxel_ids(target,.10); target,normals=target[k],normals[k]
-    oracle_mvs=bool(rep.get("pose_ablation")) or base_scale!=1.
+    oracle_mvs=bool(provenance and provenance.get("oracle",True)) or base_scale!=1.
     frames=sorted({int(Path(x).stem) for x in rep["selected_images"]})
     chosen=sorted(set(frames[::a.stride]+[anchor,frames[-1]]))
     import open3d as o3d
