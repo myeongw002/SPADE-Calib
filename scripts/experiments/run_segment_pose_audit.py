@@ -91,7 +91,7 @@ def prepare(a):
 
 def support(model):
     return (tuple(sorted((k,tuple(v[1][2::3])) for k,v in model[1].items())),
-            tuple(sorted((k,tuple(v[8:])) for k,v in model[2].items())))
+            tuple(sorted((k,tuple(sorted(zip(v[8::2],v[9::2])))) for k,v in model[2].items())))
 
 
 def ba(a):
@@ -125,6 +125,7 @@ def ba(a):
     opt.ceres.loss_function_scale=1.
     opt.ceres.solver_options.max_num_iterations=a.iterations
     opt.ceres.solver_options.num_threads=a.threads
+    rec.update_point_3d_errors()
     before_error=float(rec.compute_mean_reprojection_error())
     solver=pycolmap.create_default_bundle_adjuster(opt,config,rec)
     summary=solver.solve()
@@ -136,6 +137,10 @@ def ba(a):
     rec.write_text(str(dest))
     after=read_text_model(dest)
     if support(before)!=support(after):raise ValueError("BA changed image/track support")
+    for name,(_,obs) in before[1].items():
+        obs2=after[1][name][1]
+        if not np.allclose(np.array(obs,float).reshape(-1,3)[:,:2],np.array(obs2,float).reshape(-1,3)[:,:2],rtol=0,atol=1e-8):
+            raise ValueError("BA changed measured feature pixels")
     for cid,v in before[0].items():
         w=after[0][cid]
         if v[:4]!=w[:4] or not np.allclose(np.array(v[4:],float),np.array(w[4:],float),rtol=1e-12,atol=1e-12):
