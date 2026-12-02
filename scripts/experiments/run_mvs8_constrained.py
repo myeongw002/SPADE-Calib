@@ -87,7 +87,8 @@ def main():
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--b4",type=Path,required=True)
     p.add_argument("--c0",type=Path,required=True)
-    p.add_argument("--pilot",type=Path,required=True)
+    p.add_argument("--pilot",type=Path,help="Optional MVS8 pilot for D1/D2; omit for C0 only")
+    p.add_argument("--baseline-reg",type=Path,help="Existing MVS7 C0 registration folder for support and RA replay checks")
     p.add_argument("--calib",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--starts",nargs="+",choices=["HE","B4c"],default=["B4c"])
@@ -95,11 +96,13 @@ def main():
     a=p.parse_args()
     if a.out.exists():raise FileExistsError("Use fresh output")
     if len(set(a.starts))!=len(a.starts):p.error("Duplicate starts")
-    ref=read(a.c0/"report.json"); prev=read(a.pilot/"summary.json")
+    ref=read(a.c0/"report.json"); prev=read(a.pilot/"summary.json") if a.pilot else None
     seg=int(a.c0.name.removeprefix("segment_"))
     anchor=int(ref["anchor_frame"])
-    if prev["status"]!="ok" or prev["segment"]!=seg or prev["anchor_frame"]!=anchor:
+    if prev is not None and (prev["status"]!="ok" or prev["segment"]!=seg or prev["anchor_frame"]!=anchor):
         raise ValueError("Pilot mismatch")
+    arch=next(x for x in read(a.run/"summary.json")["segments"] if int(x["segment_id"])==seg)
+    if int(arch["anchor_frame"])!=anchor:raise ValueError("Archived anchor mismatch")
     cfg=read(a.run/"config.json")
     if int(cfg.get("camera_index",2))!=2:raise ValueError("Expected Camera2")
     he=read(a.run/"segmented_handeye.json")["fit"]
@@ -113,7 +116,8 @@ def main():
     Xb=validate_extrinsic(np.asarray(b["final"]["T_camera_lidar"],float))
     Xgt=kitti_gt_camera_lidar(a.calib,2)
     starts={"HE":Xhe,"B4c":Xb}
-    paths={"C0":a.c0, **{k:a.pilot/k/"mvs"/a.c0.name for k in ("D1","D2")}}
+    paths={"C0":a.c0}
+    if a.pilot:paths.update({k:a.pilot/k/"mvs"/a.c0.name for k in ("D1","D2")})
     targets={}
     for name,folder in paths.items():
         report=read(folder/"report.json")
@@ -136,16 +140,35 @@ def main():
     # Exactly the original MVS7/8 overlap heuristic.
     mask=cKDTree(targets["C0"][0]).query(xyz_transform(src,Xhe),workers=1)[0]<=3.
     s=src[mask]
-    for arm in ("D1","D2"):
+    for arm in ("D1","D2") if prev is not None else ():
         old=prev["arms"][arm]["runs"]["R0_HE"]["final_metrics"]
         if old["source_count"]!=len(s) or old["target_count"]!=len(targets[arm][0]):
             raise ValueError("Point count differs from MVS8")
     if len(s)<100:raise ValueError("Insufficient source")
+    baseline=None
+    if a.baseline_reg:
+        old=read(a.baseline_reg/"summary.json")
+        settings=old["settings"]
+        if (old["segment"]!=seg or old["anchor"]!=anchor or old.get("oracle_mvs") is not False
+            or old.get("pose_ablation") is not None or old["input_mvs_scale_multiplier"]!=1.
+            or settings["iterations"]!=50 or settings["roi_distance_m"]!=3.
+            or settings["stages"]!=[list(x) for x in STAGES]):
+            raise ValueError("MVS7 C0 baseline mismatch")
+        baseline=old["source_results"]["A0"]
+        if (baseline["pre_roi_count"]!=len(src) or baseline["fixed_roi_count"]!=len(s)
+            or baseline["source_frames"]!=arch["scan_frames"]):raise ValueError("Archived source mismatch")
+        for label in a.starts:
+            for direction in ("R0","R1"):
+                oldrow=baseline["runs"][f"{direction}_{label}_o3d_point"]
+                if (not np.allclose(oldrow["initial_T_camera_lidar"],starts[label],rtol=0,atol=1e-8)
+                    or oldrow["final_metrics"]["target_count"]!=len(targets["C0"][0])):
+                    raise ValueError("Baseline initial transform or target support mismatch")
     a.out.mkdir(parents=True)
     result=dict(status="running",segment=seg,anchor_frame=anchor,source_count=len(s),
                 settings=dict(stages=STAGES,iterations=50,roi_distance_m=3.,starts=a.starts,
                               constraints={"RA":"SE3 native P2P","RB":"fixed R, free XYZ","RC":"fixed R and camera t_y, free XZ"}),
                 inputs={k:str(v.resolve()) for k,v in paths.items()},
+                baseline_reg=str(a.baseline_reg.resolve()) if a.baseline_reg else None,
                 warning="GT only evaluation. RB/RC use custom exact translation updates and native-like stopping, not native Open3D. Same point sets, gates and stage schedule; constraints in camera axes. One segment, no held-out validation.",runs={})
     write(a.out/"summary.json",result)
     for geom,(t,n) in targets.items():
@@ -169,6 +192,15 @@ def main():
                              initial_gt_error=evaluate_camera_lidar(X,Xgt),final_gt_error=err,
                              final_xz_error_m=float(np.linalg.norm(v[[0,2]])),
                              initial_metrics=initial,final_metrics=evaluate(s,t,n,Y),trace=trace)
+                    if baseline is not None and geom=="C0" and constraint=="RA":
+                        refrow=baseline["runs"][f"{direction}_{label}_o3d_point"]
+                        Z=np.asarray(refrow["final_T_camera_lidar"],float)
+                        from scipy.spatial.transform import Rotation
+                        dt=float(np.linalg.norm(Y[:3,3]-Z[:3,3]))
+                        dr=float(np.rad2deg(Rotation.from_matrix(Y[:3,:3]@Z[:3,:3].T).magnitude()))
+                        row["baseline_replay"]={"translation_difference_m":dt,"rotation_difference_deg":dr,
+                                                "within_1mm_0p01deg":dt<=.001 and dr<=.01,
+                                                "archived_stage_statuses":[x["status"] for x in refrow["trace"]]}
                     result["runs"][key]=row
                     write(a.out/"summary.json",result)
                     if a.save_overlays:overlay(a.out/(key+".ply"),t,s,Y)
