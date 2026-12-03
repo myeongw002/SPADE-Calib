@@ -84,6 +84,12 @@ def patch(a):
     s = replace_once(s, 'find_package(PCL REQUIRED)', 'find_package(PCL REQUIRED)\ninclude_directories(${PCL_INCLUDE_DIRS})'.replace("\\$", "$"), p)
     s = replace_once(s, '${PROJECT_SOURCE_DIR}/lib/libfloam.so'.replace("\\$", "$"), 'floam', p)
     changes[p] = s
+    p = "src/orb_slam/CMakeLists.txt"
+    s = read(p)
+    # The pinned g2o 20230223_git does not build these legacy GUI/CLI
+    # support libraries. ORB-SLAM uses the graph/solver/type libraries.
+    s = replace_once(s, "g2o_interface g2o_parser ", "", p)
+    changes[p] = s
     p = "src/examples/iba_global.cpp"
     s = read(p)
     # Guard invalid output if no feasible solution was found.
