@@ -2,7 +2,7 @@
 """Staged reproduction of gitouni/Spatial-Temporal-LiDAR-camera-Calibration.
 
 Use full KITTI Camera0 + HDL64. Upstream runtime parameters are unchanged.
-Local, explicit IO/build compatibility fixes only; preserve and log source
+Local IO/build fixes and a diagnostic F-LOAM quaternion normalization variant; preserve and log source
 diff. No SPADE pose or extrinsic injection. GT is used only for evaluation:
 the required upstream diagnostic "gt_sim3" file is populated with the HE
 initializer (not KITTI GT). Original upstream NOMAD code remains unchanged.
@@ -103,11 +103,25 @@ def patch(a):
     s = replace_once(s, "    g2o::Vector7 res_log;\n",
                      '    if(nbFeas==0){ std::cerr << "No feasible NOMAD solution" << std::endl; return 2; }\n    g2o::Vector7 res_log;\n', p)
     changes[p] = s
+    # Diagnostic variant: enforce unit quaternions during F-LOAM, not
+    # merely on the exported trajectory. Keep scan matching settings fixed.
+    p = "src/floam/src/odomEstimationClass.cpp"
+    s = read(p)
+    s = replace_once(s, "q_w_curr = Eigen::Quaterniond(odom.rotation());",
+                     "q_w_curr = Eigen::Quaterniond(odom.rotation());\n    q_w_curr.normalize();", p)
+    s = replace_once(s, "            ceres::Solve(options, &problem, &summary);",
+                     "            ceres::Solve(options, &problem, &summary);\n            q_w_curr.normalize();", p)
+    changes[p] = s
+    p = "src/floam/src/lidarOptimization.cpp"
+    s = read(p)
+    s = replace_once(s, "    quater_plus = delta_q * quater;",
+                     "    quater_plus = delta_q * quater;\n    quater_plus.normalize();", p)
+    changes[p] = s
     # Validate all replacements before any write.
     for p, s in changes.items():
         (repo / p).write_text(s)
     print(git(repo, "diff", "--stat"))
-    print("Local source patched. Inspect git diff before building. No objective changes.")
+    print("Local source patched. Inspect git diff before building. Includes F-LOAM quaternion normalization diagnostic variant.")
 
 
 def dump(path, obj):
@@ -187,7 +201,7 @@ def prepare(a):
          sequence=SEQ,frames=len(t),camera_index=0,vocabulary=str(voc),
          calib=str(calib),raw64=str(velo),image0=str(img),
          diagnostic="Required upstream gt_sim3 is a duplicate HE initializer, not GT. GT only in evaluate.",
-         warning="Local IO/build fixes documented in source.diff. Runtime hyperparameters from author KITTI07 config."))
+         warning="Local IO/build fixes and diagnostic F-LOAM quaternion normalization documented in source.diff. Runtime hyperparameters from author KITTI07 config."))
     print(out)
 
 
