@@ -92,6 +92,13 @@ def patch(a):
     changes[p] = s
     p = "src/examples/iba_global.cpp"
     s = read(p)
+    # Match the actual KeyFrame API and the upstream iba_global_stable.cpp.
+    # Both containers map the same reference keypoint IDs to covisible IDs.
+    s = replace_once(s, "#include <unordered_map>", "#include <unordered_map>\n#include <map>", p)
+    s = replace_once(s, "std::vector<std::unordered_map<int, int>> KptMapList;",
+                     "std::vector<std::map<int, int>> KptMapList;", p)
+    s = replace_once(s, "pKF->GetUordMatchedKptIds(pKFConv)",
+                     "pKF->GetMatchedKptIds(pKFConv)", p)
     # Guard invalid output if no feasible solution was found.
     s = replace_once(s, "    g2o::Vector7 res_log;\n",
                      '    if(nbFeas==0){ std::cerr << "No feasible NOMAD solution" << std::endl; return 2; }\n    g2o::Vector7 res_log;\n', p)
