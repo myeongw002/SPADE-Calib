@@ -106,7 +106,7 @@ def run(a):
             final=read(trial/"calib.json")
             if final["meta"]["bag_names"]!=names or final["camera"]!=config["camera"]:
                 raise ValueError("Upstream config changed")
-            np.testing.assert_allclose(unpack(final["results"]["init_T_lidar_camera"]),X,atol=1e-10)
+            np.testing.assert_allclose(unpack(final["results"]["init_T_lidar_camera"]),unpack(pack(X)),rtol=0,atol=1e-10)
             Y=unpack(final["results"]["T_lidar_camera"])
             ct,cr=distance(Y,X);bt,br=distance(Y,B)
             e=evaluate_camera_lidar(Y,G)
@@ -136,6 +136,67 @@ def run(a):
     return int(any(r["status"]!="returned_transform" for r in results))
 
 
+def recover(a):
+    """Recover previously rejected outputs without running the solver again."""
+    root=a.data.resolve();src=root/"runs"/a.recover_run
+    doc=read(src/"summary.json");manifest=read(root/"manifest.json")
+    baseline=read(root/"runs"/a.baseline_id/"summary.json")
+    source=root/"runs"/a.baseline_id/"RAW64"/"joint"
+    original=read(source/"calib.json")
+    fingerprints=read(src/"input_fingerprints.json")
+    if (doc["sequence"]!=manifest["sequence"] or doc["anchors"]!=manifest["anchors"]
+        or doc["image_id"]!=baseline["image_id"] or doc["image_id"]!=fingerprints["image_id"]
+        or sha(source/"calib.json")!=fingerprints["baseline_config_sha256"]
+        or sha(root/"runs"/a.baseline_id/"summary.json")!=fingerprints["baseline_summary_sha256"]):
+        raise ValueError("Recovery provenance mismatch")
+    for name,h in fingerprints["files"].items():
+        if sha(source/name)!=h:raise ValueError("Baseline input changed: "+name)
+    G=kitti_gt_camera_lidar(a.kitti/"data_odometry_calib"/"sequences"/manifest["sequence"]/"calib.txt",2)
+    X0=validate_extrinsic(np.asarray(manifest["T_camera_lidar"],float))
+    B=unpack(original["results"]["T_lidar_camera"])
+    expected={n:(m,X) for n,m,X in trials(X0,G)}
+    dst=root/"runs"/a.run_id;dst.mkdir(parents=True,exist_ok=False)
+    results=[]
+    for row in doc["results"]:
+        label=row["trial"];method,X=expected[label]
+        rec=dict(row)
+        try:
+            if row["method"]!=method:raise ValueError("Method mismatch")
+            np.testing.assert_allclose(row["initial_T_camera_lidar"],X,rtol=0,atol=1e-10)
+            if row["status"]!="returned_transform":
+                if not row.get("reason","").startswith("\\nNot equal to tolerance"):
+                    raise ValueError("Not the known post-run assertion failure")
+            final=read(src/label/"calib.json")
+            if final["meta"]["bag_names"]!=original["meta"]["bag_names"] or final["camera"]!=original["camera"]:
+                raise ValueError("Calibration config mismatch")
+            actual=unpack(final["results"]["init_T_lidar_camera"])
+            np.testing.assert_allclose(actual,unpack(pack(X)),rtol=0,atol=1e-10)
+            Y=unpack(final["results"]["T_lidar_camera"])
+            if not (src/label/"calibrate.log").is_file():raise ValueError("Missing original execution log")
+            if row["status"]=="returned_transform":
+                np.testing.assert_allclose(Y,row["T_camera_lidar"],rtol=0,atol=1e-10)
+            t0,r0=distance(X,G);ct,cr=distance(Y,X);bt,br=distance(Y,B)
+            e=evaluate_camera_lidar(Y,G)
+            rec.pop("reason",None)
+            rec.update(status="returned_transform",recovered=row["status"]!="returned_transform",
+                       **flat(e,""),correction_t_m=ct,correction_r_deg=cr,
+                       delta_from_baseline_t_m=bt,delta_from_baseline_r_deg=br,
+                       translation_change_m=e["translation_error_total_m"]-t0,
+                       rotation_change_deg=e["rotation_error_total_deg"]-r0,
+                       translation_error_ratio=e["translation_error_total_m"]/t0 if t0>1e-9 else None,
+                       rotation_error_ratio=e["rotation_error_total_deg"]/r0 if r0>1e-9 else None,
+                       T_camera_lidar=Y.tolist(),extrinsic=e,
+                       serialized_initial_max_abs_diff=float(np.max(np.abs(actual-X))))
+        except (OSError,ValueError,KeyError,AssertionError,RuntimeError) as exc:
+            rec.update(status="failed",recovery_error=str(exc))
+        results.append(rec)
+        print(label,rec["status"],rec.get("t_error_m"),rec.get("r_error_deg"),flush=True)
+    dump(dst/"summary.json",dict(doc,results=results,recovery_source=str(src),
+        warning=doc["warning"]+" Recovery only: no optimization rerun; compare serialized initializer to its canonical quaternion round-trip. Original logs remain in recovery_source."))
+    csv_write(dst/"results.csv",[{k:v for k,v in r.items() if not isinstance(v,(list,dict))} for r in results])
+    return int(any(r["status"]!="returned_transform" for r in results))
+
+
 def label_baseline(row):
     return {k:row[k] for k in ("initial_t_error_m","initial_r_error_deg","t_error_m","r_error_deg","T_camera_lidar")}
 
@@ -151,6 +212,11 @@ def self_test():
             np.testing.assert_allclose([t,r],[.05 if label.startswith("D2") else .10,0],atol=1e-10)
         if label.startswith("D4"):
             np.testing.assert_allclose([t,r],[0,.5],atol=1e-10)
+    # KITTI calibration rotations have finite decimal precision, so the
+    # serialization invariant is against the quaternion-normalized matrix.
+    noisy=G.copy();noisy[:3,:3]*=1+4e-8
+    canonical=unpack(pack(noisy))
+    np.testing.assert_allclose(unpack(pack(canonical)),canonical,rtol=0,atol=1e-10)
     print("22 fixed starts, camera-axis perturbations and inverse-SE3 checks passed")
 
 
@@ -158,6 +224,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data",type=Path);p.add_argument("--kitti",type=Path)
     p.add_argument("--baseline-id",default="baseline64");p.add_argument("--run-id",default="raw64_capture_audit")
+    p.add_argument("--recover-run",help="Recover previous post-run assertion failures without invoking Docker")
     p.add_argument("--groups",nargs="+",choices=[f"D{i}" for i in range(7)])
     p.add_argument("--gpu",action="store_true");p.add_argument("--xauthority",type=Path)
     p.add_argument("--self-test",action="store_true")
@@ -167,6 +234,9 @@ def main():
     if not a.data or not a.kitti:p.error("--data and --kitti required")
     if any(Path(x).name!=x or x in ("",".","..") for x in (a.baseline_id,a.run_id)):
         p.error("Invalid run ID")
+    if a.recover_run:
+        if Path(a.recover_run).name!=a.recover_run or a.recover_run in ('.','..'):p.error('Invalid recovery source')
+        return recover(a)
     return run(a)
 
 
