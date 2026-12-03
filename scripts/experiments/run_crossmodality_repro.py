@@ -117,6 +117,24 @@ def patch(a):
     s = replace_once(s, "    quater_plus = delta_q * quater;",
                      "    quater_plus = delta_q * quater;\n    quater_plus.normalize();", p)
     changes[p] = s
+    # Restore only actual KeyFrame file pairs, excluding the ID manifest.
+    # readdir order is not guaranteed to match between suffixes.
+    p = "src/orb_slam/src/System.cc"
+    s = read(p)
+    s = replace_once(s,
+        '        if(suffix=="yml" || suffix=="yaml")\n            InfoFile.push_back(kFdirname+filename);',
+        '        if((suffix=="yml" || suffix=="yaml") && filename!="FrameId.yml")\n            InfoFile.push_back(kFdirname+filename);', p)
+    s = replace_once(s, "    assert(FeatFile.size()==InfoFile.size());",
+        """    std::sort(FeatFile.begin(), FeatFile.end());
+    std::sort(InfoFile.begin(), InfoFile.end());
+    if(FeatFile.size()!=InfoFile.size() || FeatFile.empty())
+        throw std::runtime_error("KeyFrame feature/info file count mismatch");
+    for(std::size_t i=0; i<FeatFile.size(); ++i){
+        if(FeatFile[i].substr(0,FeatFile[i].find_last_of('.')) !=
+           InfoFile[i].substr(0,InfoFile[i].find_last_of('.')))
+            throw std::runtime_error("KeyFrame feature/info basename mismatch");
+    }""", p)
+    changes[p] = s
     # Validate all replacements before any write.
     for p, s in changes.items():
         (repo / p).write_text(s)
