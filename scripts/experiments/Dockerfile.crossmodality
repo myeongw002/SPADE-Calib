@@ -1,0 +1,69 @@
+# Isolated KITTI07 reproduction; no host C++/Python dependencies.
+FROM ubuntu:22.04
+ARG DEBIAN_FRONTEND=noninteractive
+ARG JOBS=2
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates git build-essential cmake pkg-config \
+    libeigen3-dev libopencv-dev libpcl-dev libceres-dev libopen3d-dev \
+    libomp-dev libgoogle-glog-dev libyaml-cpp-dev libboost-all-dev \
+    libsuitesparse-dev libgmp-dev libgl1-mesa-dev libegl1-mesa-dev \
+    libglew-dev libepoxy-dev libx11-dev libxkbcommon-dev libwayland-dev \
+    wayland-protocols libjpeg-dev libpng-dev libtiff-dev liblz4-dev \
+    python3 python3-numpy python3-scipy python3-opencv \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/deps
+RUN git clone --depth 1 --recursive --branch v0.8 https://github.com/stevenlovegrove/Pangolin.git && \
+    cmake -S Pangolin -B Pangolin/build -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr/local -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF \
+    -DBUILD_PANGOLIN_PYTHON=OFF && \
+    cmake --build Pangolin/build -j"${JOBS}" && cmake --install Pangolin/build && \
+    ldconfig
+RUN git clone --depth 1 --branch 20230223_git https://github.com/RainerKuemmerle/g2o.git && \
+    cmake -S g2o -B g2o/build -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_INSTALL_LIBDIR=lib \
+    -DG2O_USE_OPENMP=ON -DG2O_BUILD_APPS=ON -DG2O_BUILD_EXAMPLES=OFF \
+    -DG2O_USE_OPENGL=OFF -DBUILD_SHARED_LIBS=ON && \
+    cmake --build g2o/build -j"${JOBS}" && cmake --install g2o/build && ldconfig
+RUN git clone --depth 1 --branch 4.2 https://github.com/borglab/gtsam.git && \
+    cmake -S gtsam -B gtsam/build -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_INSTALL_LIBDIR=lib \
+    -DGTSAM_USE_SYSTEM_EIGEN=ON -DGTSAM_BUILD_TESTS=OFF \
+    -DGTSAM_BUILD_EXAMPLES_ALWAYS=OFF -DGTSAM_BUILD_UNSTABLE=OFF \
+    -DGTSAM_BUILD_WITH_MARCH_NATIVE=OFF -DGTSAM_WITH_TBB=OFF && \
+    cmake --build gtsam/build -j"${JOBS}" && cmake --install gtsam/build && ldconfig
+RUN git clone --depth 1 --recursive --branch v.4.3.1 https://github.com/bbopt/nomad.git && \
+    cmake -S nomad -B nomad/build/release -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_EXAMPLES=OFF && \
+    cmake --build nomad/build/release -j"${JOBS}" && cmake --install nomad/build/release && ldconfig && \
+    test -f /usr/local/include/nomad/Nomad/nomad.hpp
+WORKDIR /opt
+RUN git clone https://github.com/gitouni/Spatial-Temporal-LiDAR-camera-Calibration.git crossmodality && \
+    git -C crossmodality checkout --detach bbec5d9d0a1e0493d4daeef3b847ec3a64fce0a4 && \
+    git clone https://github.com/UZ-SLAMLab/ORB_SLAM3.git orb3 && \
+    git -C orb3 checkout --detach 4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4 && \
+    cp -a orb3/Thirdparty orb3/Vocabulary crossmodality/src/orb_slam/ && \
+    tar -xf crossmodality/src/orb_slam/Vocabulary/ORBvoc.txt.tar.gz -C crossmodality/src/orb_slam/Vocabulary && \
+    cmake -S crossmodality/src/orb_slam/Thirdparty/DBoW2 \
+    -B crossmodality/src/orb_slam/Thirdparty/DBoW2/build -DCMAKE_BUILD_TYPE=Release && \
+    cmake --build crossmodality/src/orb_slam/Thirdparty/DBoW2/build -j"${JOBS}" && \
+    rm -rf /opt/orb3
+COPY run_crossmodality_repro.py /opt/run_crossmodality_repro.py
+RUN python3 /opt/run_crossmodality_repro.py patch --repo /opt/crossmodality && \
+    cmake -S /opt/crossmodality -B /opt/crossmodality/build \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/usr/local \
+    -Dg2o_DIR=/usr/local/lib -DNOMAD_LIB_DIRS=/usr/local/lib \
+    -DNOMAD_INCLUDE_DIR=/usr/local/include/nomad && \
+    cmake --build /opt/crossmodality/build -j"${JOBS}" --target orb_store floam_run floam_backend he_calib iba_global
+ENV LD_LIBRARY_PATH=/usr/local/lib:/opt/crossmodality/lib:/opt/crossmodality/src/floam/lib:/opt/crossmodality/src/orb_slam/Thirdparty/DBoW2/lib
+RUN git config --system --add safe.directory /opt/crossmodality && \
+    for exe in orb_store floam_run floam_backend he_calib iba_global; do \
+       test -x "/opt/crossmodality/build/$exe" || exit 1; \
+       ldd "/opt/crossmodality/build/$exe" > /tmp/ldd.txt || exit 1; \
+       if grep 'not found' /tmp/ldd.txt; then exit 1; fi; \
+       "/opt/crossmodality/build/$exe" --help >/dev/null || exit 1; \
+    done
+ENV PYTHONPATH=/spade-src HOME=/tmp OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
+WORKDIR /work
+ENTRYPOINT ["python3", "/opt/run_crossmodality_repro.py"]
