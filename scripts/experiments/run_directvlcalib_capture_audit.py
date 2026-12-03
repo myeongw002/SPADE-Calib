@@ -164,7 +164,7 @@ def recover(a):
             if row["method"]!=method:raise ValueError("Method mismatch")
             np.testing.assert_allclose(row["initial_T_camera_lidar"],X,rtol=0,atol=1e-10)
             if row["status"]!="returned_transform":
-                if not row.get("reason","").startswith("\\nNot equal to tolerance"):
+                if not row.get("reason","").strip().startswith("Not equal to tolerance"):
                     raise ValueError("Not the known post-run assertion failure")
             final=read(src/label/"calib.json")
             if final["meta"]["bag_names"]!=original["meta"]["bag_names"] or final["camera"]!=original["camera"]:
