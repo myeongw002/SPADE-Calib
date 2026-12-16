@@ -1,0 +1,12 @@
+# H1 diagnostic: derive from the already successful H0 image.
+# No dependency rebuild, no changes to other executables.
+ARG BASE_IMAGE=crossmodality-calib:jammy-restore
+FROM ${BASE_IMAGE}
+ARG JOBS=4
+USER root
+COPY patch_crossmodality_he_fd.py /opt/patch_crossmodality_he_fd.py
+RUN python3 /opt/patch_crossmodality_he_fd.py --repo /opt/crossmodality && \
+    cmake --build /opt/crossmodality/build -j"${JOBS}" --target he_calib && \
+    test -x /opt/crossmodality/build/he_calib && \
+    ldd /opt/crossmodality/build/he_calib > /tmp/he-fd-ldd.txt && \
+    ! grep 'not found' /tmp/he-fd-ldd.txt
