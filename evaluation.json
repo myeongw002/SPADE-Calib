@@ -1,0 +1,28 @@
+{
+  "convention": "T_camera_lidar",
+  "rotation_error_vector_camera_deg": [
+    -0.1307101590029461,
+    0.16825074563818535,
+    0.06380389723342615
+  ],
+  "rotation_error_total_deg": 0.22240592702658443,
+  "translation_error_vector_camera_m": [
+    0.6225240032279088,
+    0.23297602963589253,
+    0.14719552386139267
+  ],
+  "translation_error_total_m": 0.6807940123301875,
+  "translation_est_camera_m": [
+    0.6787705574391003,
+    0.15816201329315804,
+    -0.18059805958190733
+  ],
+  "translation_gt_camera_m": [
+    0.05624655421119152,
+    -0.0748140163427345,
+    -0.3277935834433
+  ],
+  "gt_source": "KITTI Odometry calib.txt",
+  "camera_index": 2,
+  "gt_used_for_fitting": false
+}

@@ -50,3 +50,4 @@ artifacts/
 
 # Private D1 local reproduction manifest (default CLI output)
 d1_reproduction_report.json
+mvs_results.tar.gz
