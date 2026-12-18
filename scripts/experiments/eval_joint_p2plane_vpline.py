@@ -47,6 +47,7 @@ from eval_ground_clutter_filter import attach_anchor_raw_trees
 from eval_improvements_64ch import exact_within_dp_partition
 from eval_normal_c2f_calib import attach_sfm_normals, solve_p2plane_normal_c2f
 from eval_subwindow_multi_seq import extract_window_item
+from m3_ground_filter import filter_ground_correspondences
 from run_balm2_p2plane_calib import G64_PATTERN, KITTI, load_glim_se3
 from spade_calib.calibration.segment_geometry import read_sparse_tracks
 from spade_calib.evaluation.kitti import evaluate_camera_lidar
@@ -106,32 +107,16 @@ def collect_p2plane_correspondences(X: np.ndarray, seg_items: list[dict], rad: f
         ok2 = perp <= np.where(grp_ok == 0, mp_g, mp_w)
 
         if np.any(ok2 & (grp_ok == 0)):
-            g_sel = np.flatnonzero(ok2 & (grp_ok == 0))
-            if item["raw_g_tree2d"] is None:
-                ok2[g_sel] = False
-            else:
-                pts_g_xy = pl_ok[g_sel, :2]
-                d2, idx2 = item["raw_g_tree2d"].query(pts_g_xy, k=5, distance_upper_bound=0.50)
-                has_sup = np.all(np.isfinite(d2), axis=1)
-                if np.any(has_sup):
-                    raw_g_z = item["raw_g_xyz"][:, 2]
-                    z_nbrs = raw_g_z[idx2[has_sup]]
-                    z_med = np.median(z_nbrs, axis=1)
-                    flat_ok = (np.max(z_nbrs, axis=1) - np.min(z_nbrs, axis=1)) <= 0.08
-                    obs_free = np.ones(len(z_med), dtype=bool)
-                    if item["raw_obs_tree2d"] is not None:
-                        obs_z = item["raw_obs_xyz"][:, 2]
-                        for ii, nlist in enumerate(item["raw_obs_tree2d"].query_ball_point(pts_g_xy[has_sup], r=0.60)):
-                            if nlist:
-                                oz = obs_z[nlist]
-                                if np.any((oz >= z_med[ii] + 0.15) & (oz <= z_med[ii] + 1.50)):
-                                    obs_free[ii] = False
-                    c_z = c_ok[g_sel[has_sup], 2]
-                    sub_ok = np.zeros(len(g_sel), dtype=bool)
-                    sub_ok[has_sup] = flat_ok & obs_free & (np.abs(c_z - z_med) <= 0.10)
-                    ok2[g_sel] = sub_ok
-                else:
-                    ok2[g_sel] = False
+            ok2, _ = filter_ground_correspondences(
+                pl_ok,
+                c_ok,
+                grp_ok,
+                ok2,
+                raw_g_tree2d=item.get("raw_g_tree2d"),
+                raw_g_xyz=item.get("raw_g_xyz"),
+                raw_obs_tree2d=item.get("raw_obs_tree2d"),
+                raw_obs_xyz=item.get("raw_obs_xyz"),
+            )
 
         if np.any(ok2):
             all_pc.append(pc_ok[ok2])

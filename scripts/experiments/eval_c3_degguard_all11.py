@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Two-Stage Point-to-Plane (Coarse R_he-fixed 3-DoF -> Fine 6-DoF) with
-Information-Matrix (H_tt) Eigenvalue Degeneracy Guard (Subspace Parameterization).
+Information-Matrix Degeneracy Guard (Subspace Parameterization) and P0 Fixes.
 
-Pipeline (100% GT-free):
-  1. HE_Init -> HE_GndPre (R_he-only 1D ground-offset pre-alignment)
-  2. C3_TwoStage_DegGuard:
-     - Coarse iters (0..2, rad=3.0, 2.2, 1.5 m): R = R_he fixed, optimize translation
-       ONLY in the observable subspace V_obs of H_tt = sum w_i (R n_i)(R n_i)^T
-       (eigenvalues >= eig_thresh). Unobservable axes (e.g., tz on highway 01) are frozen!
-     - Fine iters (3..5, rad=1.2, 1.0, 0.9 m): unlock full 6-DoF ONLY if all 3 eigenvalues
-       of H_tt >= eig_thresh; otherwise stay R_he-fixed in V_obs!
-  3. Joint_C3_PBALid_Sat (skipped/guarded if degenerate & n_pba < 500)
-  4. DT Refinement:
-     - Standard DT_Only (6-DoF)
-     - DT_RotPrior (sigma_R = 0.20 deg)
-     - DT_AutoGuard (if C3 flagged degeneracy, keep R fixed in DT 3-DoF; else DT_Only / DT_RotPrior)
+P0 Fixes applied:
+  1. Shared M3 ground clutter filter (`m3_ground_filter.filter_ground_correspondences`)
+     using the actual keys (`raw_g_tree2d`, `raw_g_xyz`, `raw_obs_tree2d`, `raw_obs_xyz`)
+     and restoring `height_consistent (|c_z - z_med| <= 0.10 m)`.
+  2. Proper status & degeneracy update when `n_total < 20` (no stale `last_diag` reuse).
+     Explicit status enum: SUCCESS, INSUFFICIENT_CORRESPONDENCES, GEOMETRIC_DEGENERACY, OPTIMIZER_FAILURE.
+  3. Unified `eig_thresh = 1.0` across function, `run_seq`, and CLI defaults.
+  4. Fine-stage Normal/Ray matching restored to original C3 (`np.where(has_n, ndot, rdot)`),
+     with explicit flag `legacy_c3_fine_match` and explicit `coarse_wall_gate_m`.
+  5. Optional Fine-stage 6-DoF Schur complement observability guard (`use_schur_deg`):
+     checks both `eig_min(H_{t|R}) >= eig_thresh` and `eig_min(H_{RR}) >= rot_eig_thresh`.
+  6. Records `least_squares` status/success/optimality, per-iter `n_groups`, M3 removal counts,
+     and final 4x4 extrinsics in summary JSON.
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ for _var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
 
 import argparse
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -45,11 +46,51 @@ from eval_improvements_64ch import exact_within_dp_partition
 from eval_joint_3way_dt import bilinear_sample_dt, extract_dt_frames
 from eval_normal_c2f_calib import attach_sfm_normals
 from eval_pbacalib_rayplane import extract_window_with_poses, solve_pbacalib
+from m3_ground_filter import filter_ground_correspondences
 from run_ba2_invdepth_calib import read_colmap_images_with_2d
 from run_balm2_p2plane_calib import G64_PATTERN, KITTI, load_glim_se3
 from spade_calib.calibration.segment_geometry import read_sparse_tracks
 from spade_calib.evaluation.kitti import evaluate_camera_lidar
 from spade_calib.selection.scale_segmentation import estimate_pair_scales
+
+
+def compute_6dof_information(
+    P_c: np.ndarray,
+    C_p: np.ndarray,
+    N_p: np.ndarray,
+    R0: np.ndarray,
+    t0: np.ndarray,
+    c_scale: float,
+) -> dict:
+    """Compute weighted 6x6 Gauss-Newton information blocks (H_tt, H_RR, H_Rt) and Schur H_{t|R}."""
+    q = P_c - t0  # (N, 3)
+    pl0 = q @ R0  # (N, 3)
+    r0 = np.einsum("ij,ij->i", pl0 - C_p, N_p)
+    w_eff = 1.0 / (1.0 + (r0 / c_scale) ** 2)
+
+    U_c = N_p @ R0.T           # (N, 3), J_t = -U_c
+    J_R = -np.cross(q, U_c)    # (N, 3), J_R = -(q x u)^T
+
+    H_tt = (U_c * w_eff[:, None]).T @ U_c
+    H_RR = (J_R * w_eff[:, None]).T @ J_R
+    H_Rt = (J_R * w_eff[:, None]).T @ (-U_c)
+    # Schur complement: translation information marginalizing rotation (same dimensionless units as H_tt)
+    H_RR_pinv = np.linalg.pinv(H_RR, rcond=1e-9)
+    H_t_marg = H_tt - H_Rt.T @ H_RR_pinv @ H_Rt
+    H_t_marg = 0.5 * (H_t_marg + H_t_marg.T)  # symmetrize
+
+    eig_tt, vec_tt = np.linalg.eigh(H_tt)
+    eig_tm, _ = np.linalg.eigh(H_t_marg)
+    eig_rr, _ = np.linalg.eigh(H_RR)
+    return {
+        "U_c": U_c,
+        "eig_tt": eig_tt,
+        "vec_tt": vec_tt,
+        "eig_tm": eig_tm,
+        "eig_rr": eig_rr,
+        "cond_tt": float(eig_tt[-1] / max(eig_tt[0], 1e-12)),
+        "cond_tm": float(eig_tm[-1] / max(eig_tm[0], 1e-12)),
+    }
 
 
 def solve_p2plane_twostage_degguard(
@@ -59,22 +100,38 @@ def solve_p2plane_twostage_degguard(
     normal_cos_thresh: float = 0.866,  # cos(30 deg)
     ray_cos_thresh: float = 0.174,     # cos(80 deg)
     f_scale: float = 0.10,
-    eig_thresh: float = 10.0,
+    eig_thresh: float = 1.0,
+    rot_eig_thresh: float = 10.0,
+    use_schur_deg: bool = False,
+    legacy_c3_fine_match: bool = True,
+    coarse_wall_gate_m: float = 2.20,
 ) -> tuple[np.ndarray, dict]:
-    """Two-Stage C3_NormalHybrid with H_tt eigenvalue subspace degeneracy guard."""
+    """Two-Stage C3_NormalHybrid with shared M3 filter and Information-Matrix Degeneracy Guard."""
     X = X_init.copy()
     radii = [3.0, 2.2, 1.5, 1.2, 1.0, 0.9]
-    max_perp_wall = [2.20, 1.20, 0.60, 0.40, 0.30, 0.25]
+    max_perp_wall = [coarse_wall_gate_m, 1.20, 0.60, 0.40, 0.30, 0.25]
     max_perp_gnd = [1.50, 1.00, 0.40, 0.25, 0.18, 0.15]
     fine_start_it = 3
 
+    iter_logs = []
     last_diag = {
+        "status": "INSUFFICIENT_CORRESPONDENCES",
+        "iteration": -1,
         "n_total": 0,
         "n_groups": [0, 0, 0],
+        "m3_gnd_before": 0,
+        "m3_gnd_after": 0,
+        "m3_gnd_removed": 0,
         "eigvals_htt": [0.0, 0.0, 0.0],
+        "eigvals_ht_marg": [0.0, 0.0, 0.0],
+        "eigvals_hrr": [0.0, 0.0, 0.0],
         "obs_dim": 0,
         "degenerate": True,
         "used_6dof": False,
+        "opt_success": False,
+        "opt_status": None,
+        "opt_optimality": None,
+        "iter_logs": iter_logs,
     }
 
     for it in range(len(radii)):
@@ -89,6 +146,8 @@ def solve_p2plane_twostage_degguard(
         R_cl = X[:3, :3]
 
         all_pc, all_c, all_n, all_grp = [], [], [], []
+        m3_bef_tot = m3_aft_tot = m3_rem_tot = 0
+
         for item in seg_items:
             if item["tree"] is None or len(item["sfm_c"]) == 0:
                 continue
@@ -116,6 +175,8 @@ def solve_p2plane_twostage_degguard(
 
             if not is_fine:
                 cand_ok = valid_cand & has_n[:, None] & (ndot >= normal_cos_thresh)
+            elif legacy_c3_fine_match:
+                cand_ok = valid_cand & np.where(has_n[:, None], ndot >= normal_cos_thresh, rdot <= -ray_cos_thresh)
             else:
                 norm_pass = (~has_n[:, None]) | (ndot >= normal_cos_thresh)
                 cand_ok = valid_cand & norm_pass & (rdot <= -ray_cos_thresh)
@@ -135,32 +196,20 @@ def solve_p2plane_twostage_degguard(
             is_gnd = g_m == 0
             keep = np.where(is_gnd, perp <= mp_g, perp <= mp_w)
 
-            if use_m3 and np.any(keep & is_gnd) and item.get("raw_tree") is not None:
-                g_idx = np.flatnonzero(keep & is_gnd)
-                pl_g = pl_m[g_idx]
-                d_xy, nn_raw = item["raw_tree"].query(pl_g[:, :2], k=5, distance_upper_bound=0.50)
-                has_sup = np.all(np.isfinite(d_xy), axis=1)
-                if np.any(has_sup):
-                    nn_s = np.where(has_sup[:, None], nn_raw, 0)
-                    z_nb = item["raw_z"][nn_s]
-                    z_span = np.ptp(z_nb, axis=1)
-                    z_road = np.median(z_nb, axis=1)
-                    flat_ok = has_sup & (z_span <= 0.08)
-                else:
-                    flat_ok = np.zeros(len(g_idx), dtype=bool)
-                    z_road = np.zeros(len(g_idx), dtype=np.float64)
-
-                clear_ok = np.ones(len(g_idx), dtype=bool)
-                if item.get("raw_tree_all") is not None and np.any(flat_ok):
-                    cand_lists = item["raw_tree_all"].query_ball_point(pl_g[flat_ok, :2], r=0.60)
-                    flat_pos = np.flatnonzero(flat_ok)
-                    z_all = item["raw_z_all"]
-                    for li, idxs in enumerate(cand_lists):
-                        if idxs:
-                            dz = z_all[idxs] - z_road[flat_pos[li]]
-                            if np.any((dz >= 0.15) & (dz <= 1.50)):
-                                clear_ok[flat_pos[li]] = False
-                keep[g_idx] = flat_ok & clear_ok
+            if use_m3 and np.any(keep & is_gnd):
+                keep, m3_st = filter_ground_correspondences(
+                    pl_m,
+                    c_m,
+                    g_m,
+                    keep,
+                    raw_g_tree2d=item.get("raw_g_tree2d"),
+                    raw_g_xyz=item.get("raw_g_xyz"),
+                    raw_obs_tree2d=item.get("raw_obs_tree2d"),
+                    raw_obs_xyz=item.get("raw_obs_xyz"),
+                )
+                m3_bef_tot += m3_st["n_gnd_before"]
+                m3_aft_tot += m3_st["n_gnd_after"]
+                m3_rem_tot += m3_st["n_gnd_removed"]
 
             if np.any(keep):
                 all_pc.append(pc[sel_pts[keep]])
@@ -168,7 +217,36 @@ def solve_p2plane_twostage_degguard(
                 all_n.append(n_m[keep])
                 all_grp.append(g_m[keep])
 
-        if not all_pc or sum(len(a) for a in all_pc) < 20:
+        n_total = int(sum(len(a) for a in all_pc))
+        if n_total < 20:
+            n_groups_fail = [int(np.sum(np.concatenate(all_grp) == g)) for g in range(3)] if all_grp else [0, 0, 0]
+            step_log = {
+                "iter": it,
+                "status": "INSUFFICIENT_CORRESPONDENCES",
+                "n_total": n_total,
+                "n_groups": n_groups_fail,
+                "m3_removed": m3_rem_tot,
+            }
+            iter_logs.append(step_log)
+            last_diag = {
+                "status": "INSUFFICIENT_CORRESPONDENCES",
+                "iteration": it,
+                "n_total": n_total,
+                "n_groups": n_groups_fail,
+                "m3_gnd_before": m3_bef_tot,
+                "m3_gnd_after": m3_aft_tot,
+                "m3_gnd_removed": m3_rem_tot,
+                "eigvals_htt": [0.0, 0.0, 0.0],
+                "eigvals_ht_marg": [0.0, 0.0, 0.0],
+                "eigvals_hrr": [0.0, 0.0, 0.0],
+                "obs_dim": 0,
+                "degenerate": True,
+                "used_6dof": False,
+                "opt_success": False,
+                "opt_status": None,
+                "opt_optimality": None,
+                "iter_logs": iter_logs,
+            }
             break
 
         P_c = np.vstack(all_pc)
@@ -177,35 +255,55 @@ def solve_p2plane_twostage_degguard(
         G_id = np.concatenate(all_grp)
         n_groups = [int(np.sum(G_id == g)) for g in range(3)]
 
-        # Compute effective translation information matrix H_tt in camera frame:
-        # J_{t,i} = -(R n_i)^T, weighted by Cauchy weight 1 / (1 + (r_i / f_scale)^2)
         R0 = X[:3, :3].copy()
         t0 = X[:3, 3].copy()
-        pl0 = (P_c - t0) @ R0
-        r0 = np.einsum("ij,ij->i", pl0 - C_p, N_p)
-        # In coarse stage, use wider Cauchy scale (mp_g) to evaluate directional support
         c_scale = max(f_scale, 0.5 * mp_g) if not is_fine else f_scale
-        w_eff = 1.0 / (1.0 + (r0 / c_scale) ** 2)
-        U_c = N_p @ R0.T  # (N, 3) unit plane normals in camera frame
-        H_tt = (U_c * w_eff[:, None]).T @ U_c  # (3, 3) PSD
+        info = compute_6dof_information(P_c, C_p, N_p, R0, t0, c_scale)
+        eigvals = info["eig_tt"]
+        eigvecs = info["vec_tt"]
+        eig_tm = info["eig_tm"]
+        eig_rr = info["eig_rr"]
+        U_c = info["U_c"]
 
-        eigvals, eigvecs = np.linalg.eigh(H_tt)  # ascending
         obs_mask = eigvals >= eig_thresh
         obs_dim = int(np.sum(obs_mask))
-        is_degenerate = obs_dim < 3
+        t_deg = obs_dim < 3
+        schur_deg = (float(eig_tm[0]) < eig_thresh) or (float(eig_rr[0]) < rot_eig_thresh)
+        is_degenerate = (t_deg or schur_deg) if (is_fine and use_schur_deg) else t_deg
 
         if obs_dim == 0:
-            last_diag = {
-                "n_total": int(len(P_c)),
+            step_log = {
+                "iter": it,
+                "status": "GEOMETRIC_DEGENERACY",
+                "n_total": n_total,
                 "n_groups": n_groups,
                 "eigvals_htt": [round(float(v), 2) for v in eigvals],
+                "eigvals_ht_marg": [round(float(v), 2) for v in eig_tm],
+                "obs_dim": 0,
+            }
+            iter_logs.append(step_log)
+            last_diag = {
+                "status": "GEOMETRIC_DEGENERACY",
+                "iteration": it,
+                "n_total": n_total,
+                "n_groups": n_groups,
+                "m3_gnd_before": m3_bef_tot,
+                "m3_gnd_after": m3_aft_tot,
+                "m3_gnd_removed": m3_rem_tot,
+                "eigvals_htt": [round(float(v), 2) for v in eigvals],
+                "eigvals_ht_marg": [round(float(v), 2) for v in eig_tm],
+                "eigvals_hrr": [round(float(v), 2) for v in eig_rr],
                 "obs_dim": 0,
                 "degenerate": True,
                 "used_6dof": False,
+                "opt_success": False,
+                "opt_status": None,
+                "opt_optimality": None,
+                "iter_logs": iter_logs,
             }
             break
 
-        V_obs = eigvecs[:, obs_mask]  # (3, obs_dim)
+        V_obs = eigvecs[:, obs_mask]
         use_6dof = is_fine and (not is_degenerate)
 
         if use_6dof:
@@ -223,10 +321,8 @@ def solve_p2plane_twostage_degguard(
             X_new[:3, :3] = Rotation.from_rotvec(res.x[:3]).as_matrix() @ R0
             X_new[:3, 3] = t0 + res.x[3:6]
         else:
-            # R fixed! Optimize ONLY along observable translation subspace V_obs
-            # Precompute constant term: n_i^T (R0^T p_i - c_i)
             const_term = np.einsum("ij,ij->i", P_c @ R0 - C_p, N_p)
-            U_sub = U_c @ V_obs  # (N, obs_dim), where r(beta) = const_term - U_c @ t0 - U_sub @ beta
+            U_sub = U_c @ V_obs
             r_base = const_term - U_c @ t0
 
             def fun_sub(beta: np.ndarray) -> np.ndarray:
@@ -239,15 +335,54 @@ def solve_p2plane_twostage_degguard(
             X_new = X.copy()
             X_new[:3, 3] = t0 + V_obs @ res.x
 
-        X = X_new
+        opt_ok = bool(res.success) and np.all(np.isfinite(X_new))
+        if opt_ok:
+            X = X_new
+        step_status = (
+            "OPTIMIZER_FAILURE"
+            if not opt_ok
+            else ("GEOMETRIC_DEGENERACY" if is_degenerate else "SUCCESS")
+        )
+
+        iter_logs.append(
+            {
+                "iter": it,
+                "is_fine": is_fine,
+                "status": step_status,
+                "n_total": n_total,
+                "n_groups": n_groups,
+                "m3_before": m3_bef_tot,
+                "m3_removed": m3_rem_tot,
+                "eigvals_htt": [round(float(v), 2) for v in eigvals],
+                "eigvals_ht_marg": [round(float(v), 2) for v in eig_tm],
+                "obs_dim": obs_dim,
+                "used_6dof": use_6dof,
+                "opt_status": int(res.status),
+            }
+        )
         last_diag = {
-            "n_total": int(len(P_c)),
+            "status": step_status,
+            "iteration": it,
+            "n_total": n_total,
             "n_groups": n_groups,
+            "m3_gnd_before": m3_bef_tot,
+            "m3_gnd_after": m3_aft_tot,
+            "m3_gnd_removed": m3_rem_tot,
             "eigvals_htt": [round(float(v), 2) for v in eigvals],
+            "eigvals_ht_marg": [round(float(v), 2) for v in eig_tm],
+            "eigvals_hrr": [round(float(v), 2) for v in eig_rr],
+            "cond_htt": round(info["cond_tt"], 2),
+            "cond_ht_marg": round(info["cond_tm"], 2),
             "obs_dim": obs_dim,
-            "degenerate": is_degenerate,
+            "degenerate": bool(is_degenerate or (not opt_ok)),
             "used_6dof": use_6dof,
+            "opt_success": opt_ok,
+            "opt_status": int(res.status),
+            "opt_optimality": float(res.optimality),
+            "iter_logs": iter_logs,
         }
+        if not opt_ok:
+            break
 
     return X, last_diag
 
@@ -260,12 +395,13 @@ def solve_dt_rfixed(
     outer_iters: int = 3,
     f_scale_dt_px: float = 4.0,
     dt_gate_px: float = 30.0,
+    oob_penalty: bool = False,
 ) -> tuple[np.ndarray, dict]:
     """3-DoF Translation-only DT refinement (R fixed) for degenerate scenes like highway 01."""
     X = X_init.copy()
     R_fix = X[:3, :3].copy()
     fx, fy, cx, cy = K[0, 0], K[1, 1], K[0, 2], K[1, 2]
-    last_diag = {"n_dt": 0, "med_dt_px": None}
+    last_diag = {"n_dt": 0, "med_dt_px": None, "oob_ratio": 0.0, "opt_success": False}
 
     for _ in range(outer_iters):
         t_cur = X[:3, 3]
@@ -287,7 +423,7 @@ def solve_dt_rfixed(
             d_vals = bilinear_sample_dt(df["dt"], u[in_b], v[in_b])
             keep_dt = d_vals <= dt_gate_px
             if np.any(keep_dt):
-                dt_active.append((pts_b[keep_dt] @ R_fix.T, df["dt"]))
+                dt_active.append((pts_b[keep_dt] @ R_fix.T, df["dt"], df["W"], df["H"]))
                 n_dt_tot += int(np.sum(keep_dt))
 
         if n_dt_tot < 50:
@@ -298,32 +434,62 @@ def solve_dt_rfixed(
         def fun_t(dt: np.ndarray) -> np.ndarray:
             t = t0 + dt
             parts = []
-            for pr, dt_map in dt_active:
+            for pr, dt_map, W_im, H_im in dt_active:
                 pc = pr + t
-                zc = np.maximum(pc[:, 2], 0.5)
-                u = fx * pc[:, 0] / zc + cx
-                v = fy * pc[:, 1] / zc + cy
-                parts.append(bilinear_sample_dt(dt_map, u, v))
+                if oob_penalty:
+                    z_raw = pc[:, 2]
+                    zc = np.maximum(z_raw, 1.0)
+                    u = fx * pc[:, 0] / zc + cx
+                    v = fy * pc[:, 1] / zc + cy
+                    d_in = bilinear_sample_dt(dt_map, u, v)
+                    dx_out = np.maximum(0.0, -u) + np.maximum(0.0, u - (W_im - 1.0))
+                    dy_out = np.maximum(0.0, -v) + np.maximum(0.0, v - (H_im - 1.0))
+                    dz_out = np.maximum(0.0, 1.0 - z_raw) * 20.0
+                    is_oob = (z_raw < 1.0) | (u < 0.0) | (u > W_im - 1.0) | (v < 0.0) | (v > H_im - 1.0)
+                    parts.append(np.where(is_oob, dt_gate_px + np.hypot(dx_out, dy_out) + dz_out, d_in))
+                else:
+                    zc = np.maximum(pc[:, 2], 0.5)
+                    u = fx * pc[:, 0] / zc + cx
+                    v = fy * pc[:, 1] / zc + cy
+                    parts.append(bilinear_sample_dt(dt_map, u, v))
             return np.concatenate(parts)
 
         res = least_squares(
             fun_t, np.zeros(3), method="trf", loss="cauchy", f_scale=f_scale_dt_px,
             x_scale="jac", diff_step=1e-4, max_nfev=45, ftol=1e-7, xtol=1e-7,
         )
-        X[:3, 3] = t0 + res.x
+        if bool(res.success) and np.all(np.isfinite(res.x)):
+            X[:3, 3] = t0 + res.x
 
         dt_end = []
+        n_oob = 0
         tf = X[:3, 3]
-        for pr, dt_map in dt_active:
+        for pr, dt_map, W_im, H_im in dt_active:
             pc = pr + tf
             zc = np.maximum(pc[:, 2], 0.5)
-            dt_end.append(bilinear_sample_dt(dt_map, fx * pc[:, 0] / zc + cx, fy * pc[:, 1] / zc + cy))
-        last_diag = {"n_dt": n_dt_tot, "med_dt_px": round(float(np.median(np.concatenate(dt_end))), 2)}
+            u = fx * pc[:, 0] / zc + cx
+            v = fy * pc[:, 1] / zc + cy
+            n_oob += int(np.sum((pc[:, 2] < 1.0) | (u < 0.0) | (u > W_im - 1.0) | (v < 0.0) | (v > H_im - 1.0)))
+            dt_end.append(bilinear_sample_dt(dt_map, u, v))
+        last_diag = {
+            "n_dt": n_dt_tot,
+            "med_dt_px": round(float(np.median(np.concatenate(dt_end))), 2),
+            "oob_ratio": round(float(n_oob / max(n_dt_tot, 1)), 4),
+            "opt_success": bool(res.success),
+            "opt_status": int(res.status),
+        }
 
     return X, last_diag
 
 
-def run_seq(seq: str, g64_pattern: str, eig_thresh: float = 10.0) -> dict:
+def get_git_commit() -> str:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def run_seq(seq: str, g64_pattern: str, eig_thresh: float = 1.0) -> dict:
     t0 = time.time()
     cmp_args = NS(
         archive="outputs/scale_glim64_all",
@@ -367,21 +533,16 @@ def run_seq(seq: str, g64_pattern: str, eig_thresh: float = 10.0) -> dict:
     attach_sfm_normals(multi_items)
     dt_frames = extract_dt_frames(seq, n_frames, lidar_dir, img_dir, n_keyframes=24)
 
-    # 1. Ground-Offset Pre-alignment
     X_pre, gdiag = estimate_ground_offset_prealign(X_he, multi_items)
-
-    # 2. Two-Stage C3 with H_tt Eigenvalue Degeneracy Guard
     X_c3, c3_diag = solve_p2plane_twostage_degguard(X_pre, multi_items, eig_thresh=eig_thresh)
 
-    # 3. Joint_C3_PBALid_Sat (guarded if C3 flagged degeneracy)
     if c3_diag["degenerate"]:
         X_sat = X_c3.copy()
-        sat_guarded = True
+        sat_diag = {"skipped": True, "reason": c3_diag["status"]}
     else:
-        X_sat, _ = solve_pbacalib(X_c3, multi_items, images_2d, K, mode="Joint_C3_PBALid_Sat")
-        sat_guarded = False
+        X_sat, sat_raw = solve_pbacalib(X_c3, multi_items, images_2d, K, mode="Joint_C3_PBALid_Sat")
+        sat_diag = {"skipped": False, **(sat_raw if isinstance(sat_raw, dict) else {})}
 
-    # 4. DT Refinement (AutoGuard: R-fixed 3-DoF if degenerate, else standard 6-DoF DT & DT_RotPrior)
     if c3_diag["degenerate"]:
         X_dt, dt_diag = solve_dt_rfixed(X_sat, dt_frames, K)
         X_dtrp, dtrp_diag = solve_dt_refine(X_sat, dt_frames, K, rot_prior_deg=0.20, dt_gate_px=30.0)
@@ -391,11 +552,10 @@ def run_seq(seq: str, g64_pattern: str, eig_thresh: float = 10.0) -> dict:
 
     print(
         f"\n=== KITTI {seq} (win={len(multi_items)}, prep={time.time()-t0:.1f}s) | "
-        f"H_tt eigs={c3_diag['eigvals_htt']} obs_dim={c3_diag['obs_dim']} "
-        f"deg={c3_diag['degenerate']} grp={c3_diag['n_groups']} ===",
+        f"status={c3_diag['status']} eigs={c3_diag['eigvals_htt']} m3_rem={c3_diag['m3_gnd_removed']} ===",
         flush=True,
     )
-    out = {"gnd_pre_diag": gdiag, "c3_diag": c3_diag, "sat_guarded": sat_guarded}
+    out = {"gnd_pre_diag": gdiag, "c3_diag": c3_diag, "sat_diag": sat_diag}
     for label, Xm, extra in [
         ("HE_Init", X_he, {}),
         ("HE_GndPre", X_pre, {}),
@@ -410,6 +570,7 @@ def run_seq(seq: str, g64_pattern: str, eig_thresh: float = 10.0) -> dict:
             "t_cm": round(float(evm["translation_error_total_m"] * 100.0), 2),
             "r_deg": round(float(evm["rotation_error_total_deg"]), 3),
             "xyz_cm": [round(float(v), 2) for v in xyz],
+            "T_camera_lidar": [[round(float(v), 6) for v in row] for row in Xm],
             **extra,
         }
         print(
@@ -423,13 +584,18 @@ def run_seq(seq: str, g64_pattern: str, eig_thresh: float = 10.0) -> dict:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--seqs", nargs="+", default=["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10"])
-    parser.add_argument("--eig-thresh", type=float, default=5.0)
-    parser.add_argument("--out", type=Path, default=ROOT / "outputs" / "eval_c3_degguard_all11_20261218")
+    parser.add_argument("--eig-thresh", type=float, default=1.0)
+    parser.add_argument("--out", type=Path, default=ROOT / "outputs" / "eval_c3_degguard_p0fix_all11_20261218")
     args = parser.parse_args()
 
     out_dir = args.out.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
-    summary = {"seqs": args.seqs, "eig_thresh": args.eig_thresh, "results": {}}
+    summary = {
+        "git_commit": get_git_commit(),
+        "seqs": args.seqs,
+        "config": {"eig_thresh": args.eig_thresh, "legacy_c3_fine_match": True, "coarse_wall_gate_m": 2.20},
+        "results": {},
+    }
     for seq in args.seqs:
         g64_pat = "~/PROJECT/glim/batch64/result_kitti{seq}_64/odom_lidar.txt" if seq == "00" else G64_PATTERN
         summary["results"][seq] = run_seq(seq, g64_pat, eig_thresh=args.eig_thresh)
@@ -438,7 +604,7 @@ def main():
 
     non01 = [s for s in args.seqs if s != "01"]
     urban8 = [s for s in ("00", "02", "05", "06", "07", "08", "09", "10") if s in summary["results"]]
-    print("\n==================== TWO-STAGE C3 + H_tt DEGENERACY GUARD SUMMARY ====================")
+    print("\n==================== P0-FIXED TWO-STAGE C3 + DEGGUARD SUMMARY ====================")
     for label, subset in [
         ("ALL 11 (00-10)", args.seqs),
         ("NON-HWY 10 (00,02-10)", non01),
