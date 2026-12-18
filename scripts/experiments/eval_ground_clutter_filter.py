@@ -163,6 +163,10 @@ def solve_p2plane_filtered(
             all_vid.append(idx_p[ok2] + vid_offset)
             vid_offset += len(item["plane_c"])
 
+        if not all_pc or sum(len(a) for a in all_pc) < 20:
+            last_diag = {"n_total": int(sum(len(a) for a in all_pc)), "n_groups": [0, 0, 0], "fallback": True}
+            break
+
         P_c = np.vstack(all_pc)
         C_p = np.vstack(all_c)
         N_p = np.vstack(all_n)

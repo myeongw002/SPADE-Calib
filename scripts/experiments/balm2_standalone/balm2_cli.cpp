@@ -123,6 +123,7 @@ int main(int argc, char **argv) {
   float max_range = 65.0f;
   double downsample_leaf = 0.0;
   double eigen_ratio = 1.0 / 16.0;
+  bool final_revoxel = false;
 
   for (int i = 1; i < argc; ++i) {
     std::string arg = argv[i];
@@ -133,6 +134,7 @@ int main(int argc, char **argv) {
     else if (arg == "--voxel-size" && i + 1 < argc) vox_size = std::stod(argv[++i]);
     else if (arg == "--outer-iters" && i + 1 < argc) outer_iters = std::stoi(argv[++i]);
     else if (arg == "--min-range" && i + 1 < argc) min_range = std::stof(argv[++i]);
+    else if (arg == "--final-revoxel") final_revoxel = true;
     else if (arg == "--max-range" && i + 1 < argc) max_range = std::stof(argv[++i]);
     else if (arg == "--downsample" && i + 1 < argc) downsample_leaf = std::stod(argv[++i]);
     else if (arg == "--eigen-ratio" && i + 1 < argc) eigen_ratio = std::stod(argv[++i]);
@@ -179,6 +181,53 @@ int main(int argc, char **argv) {
   eigen_value_array[2] = static_cast<float>(std::max(eigen_ratio, 1.0 / 9.0));
   eigen_value_array[3] = static_cast<float>(std::max(eigen_ratio, 1.0 / 9.0));
 
+  auto export_planes = [&](const VOX_HESS &vh) -> bool {
+    std::ofstream pfs(out_planes_path);
+    if (!pfs.is_open()) {
+      std::cerr << "Failed to write planes: " << out_planes_path << "\n";
+      return false;
+    }
+    pfs.precision(10);
+    pfs << "voxel_id,cx,cy,cz,nx,ny,nz,d,l0,l1,l2,thickness_m,planarity,n_points,n_scans\n";
+    for (size_t a = 0; a < vh.plvec_voxels.size(); ++a) {
+      const auto &sig_orig = *vh.plvec_voxels[a];
+      PointCluster sig = *vh.sig_vecs[a];
+      int n_scans = 0;
+      for (int i = 0; i < win_size; ++i) {
+        if (sig_orig[i].N != 0) {
+          PointCluster tran;
+          tran.transform(sig_orig[i], x_buf[i]);
+          sig += tran;
+          n_scans++;
+        }
+      }
+      if (sig.N < 3) continue;
+      const Eigen::Vector3d vbar = sig.v / static_cast<double>(sig.N);
+      const Eigen::Matrix3d cov = sig.P / static_cast<double>(sig.N) - vbar * vbar.transpose();
+      Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> saes(cov);
+      const Eigen::Vector3d lmbd = saes.eigenvalues();
+      const Eigen::Vector3d u0 = saes.eigenvectors().col(0);
+
+      // Transform centroid & normal back to original input world frame
+      const Eigen::Vector3d c_w = es0.R * vbar + es0.p;
+      Eigen::Vector3d n_w = (es0.R * u0).normalized();
+      const double d_w = -n_w.dot(c_w);
+      const double l0 = std::max(0.0, lmbd(0));
+      const double l1 = std::max(1e-12, lmbd(1));
+      const double l2 = std::max(1e-12, lmbd(2));
+      const double thickness = std::sqrt(l0);
+      const double planarity = l0 / l1;
+      pfs << a << ","
+          << c_w(0) << "," << c_w(1) << "," << c_w(2) << ","
+          << n_w(0) << "," << n_w(1) << "," << n_w(2) << ","
+          << d_w << ","
+          << l0 << "," << l1 << "," << l2 << ","
+          << thickness << "," << planarity << ","
+          << sig.N << "," << n_scans << "\n";
+    }
+    return true;
+  };
+
   std::vector<size_t> vox_counts;
   for (int iter = 0; iter < outer_iters; ++iter) {
     std::unordered_map<VOXEL_LOC, OCTO_TREE_ROOT *> surf_map;
@@ -204,51 +253,9 @@ int main(int argc, char **argv) {
     BALM2 opt_lsv;
     opt_lsv.damping_iter(x_buf, voxhess);
 
-    // On the final outer iteration, export converged plane surfels before freeing surf_map
-    if (iter == outer_iters - 1 && !out_planes_path.empty()) {
-      std::ofstream pfs(out_planes_path);
-      if (!pfs.is_open()) {
-        std::cerr << "Failed to write planes: " << out_planes_path << "\n";
-        return 1;
-      }
-      pfs.precision(10);
-      pfs << "voxel_id,cx,cy,cz,nx,ny,nz,d,l0,l1,l2,thickness_m,planarity,n_points,n_scans\n";
-      for (size_t a = 0; a < voxhess.plvec_voxels.size(); ++a) {
-        const auto &sig_orig = *voxhess.plvec_voxels[a];
-        PointCluster sig = *voxhess.sig_vecs[a];
-        int n_scans = 0;
-        for (int i = 0; i < win_size; ++i) {
-          if (sig_orig[i].N != 0) {
-            PointCluster tran;
-            tran.transform(sig_orig[i], x_buf[i]);
-            sig += tran;
-            n_scans++;
-          }
-        }
-        if (sig.N < 3) continue;
-        const Eigen::Vector3d vbar = sig.v / static_cast<double>(sig.N);
-        const Eigen::Matrix3d cov = sig.P / static_cast<double>(sig.N) - vbar * vbar.transpose();
-        Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> saes(cov);
-        const Eigen::Vector3d lmbd = saes.eigenvalues();
-        const Eigen::Vector3d u0 = saes.eigenvectors().col(0);
-
-        // Transform centroid & normal back to original input world frame
-        const Eigen::Vector3d c_w = es0.R * vbar + es0.p;
-        Eigen::Vector3d n_w = (es0.R * u0).normalized();
-        const double d_w = -n_w.dot(c_w);
-        const double l0 = std::max(0.0, lmbd(0));
-        const double l1 = std::max(1e-12, lmbd(1));
-        const double l2 = std::max(1e-12, lmbd(2));
-        const double thickness = std::sqrt(l0);
-        const double planarity = l0 / l1;
-        pfs << a << ","
-            << c_w(0) << "," << c_w(1) << "," << c_w(2) << ","
-            << n_w(0) << "," << n_w(1) << "," << n_w(2) << ","
-            << d_w << ","
-            << l0 << "," << l1 << "," << l2 << ","
-            << thickness << "," << planarity << ","
-            << sig.N << "," << n_scans << "\n";
-      }
+    // Default behavior: export plane surfels using T(final) statistics on T(final-1) octree
+    if (!final_revoxel && iter == outer_iters - 1 && !out_planes_path.empty()) {
+      if (!export_planes(voxhess)) return 1;
     }
 
     for (auto it = surf_map.begin(); it != surf_map.end();) {
@@ -256,6 +263,30 @@ int main(int argc, char **argv) {
       surf_map.erase(it++);
     }
     surf_map.clear();
+    malloc_trim(0);
+  }
+
+  // Optional: full re-voxelization + adaptive octree subdivision with final optimized poses T(final)
+  if (final_revoxel && !out_planes_path.empty()) {
+    std::unordered_map<VOXEL_LOC, OCTO_TREE_ROOT *> surf_map_final;
+    for (int i = 0; i < win_size; ++i) {
+      cut_voxel(surf_map_final, *pl_fulls[i], x_buf[i], i);
+    }
+    VOX_HESS voxhess_final;
+    for (auto it = surf_map_final.begin(); it != surf_map_final.end(); ++it) {
+      it->second->recut(win_size);
+      it->second->tras_opt(voxhess_final, win_size);
+    }
+    vox_counts.push_back(voxhess_final.plvec_voxels.size());
+    std::printf("[BALM2] final_revoxel scans=%d plane_voxels=%zu\n",
+                win_size, voxhess_final.plvec_voxels.size());
+    std::fflush(stdout);
+    if (!export_planes(voxhess_final)) return 1;
+    for (auto it = surf_map_final.begin(); it != surf_map_final.end();) {
+      delete it->second;
+      surf_map_final.erase(it++);
+    }
+    surf_map_final.clear();
     malloc_trim(0);
   }
 

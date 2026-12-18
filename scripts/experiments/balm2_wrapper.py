@@ -26,6 +26,7 @@ class BALM2Settings:
     downsample_leaf_m: float = 0.0
     eigen_ratio: float = 1.0 / 16.0
     export_planes: bool = True
+    final_revoxel: bool = False
     binary: Path = DEFAULT_BALM2_BIN
 
 
@@ -231,6 +232,8 @@ def run_balm2(
         ]
         if settings.export_planes:
             cmd.extend(["--out-planes", str(out_planes)])
+        if settings.final_revoxel:
+            cmd.append("--final-revoxel")
 
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
