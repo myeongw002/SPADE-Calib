@@ -1,0 +1,1913 @@
+{
+  "git_commit": "1b82b72",
+  "seqs": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "results": {
+    "00": {
+      "n_frames": 4530,
+      "k_dp": 18,
+      "max_k_cap": 45,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 2645,
+          "t_cm": 206.2,
+          "r_deg": 0.385,
+          "xyz_cm": [
+            -159.66,
+            -118.33,
+            54.99
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 2645,
+          "t_cm": 170.3,
+          "r_deg": 0.325,
+          "xyz_cm": [
+            -146.31,
+            -71.4,
+            49.98
+          ],
+          "scale_cv_pct": 44.4,
+          "scale_range_pct": 88.79
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 2635,
+          "t_cm": 51.43,
+          "r_deg": 0.266,
+          "xyz_cm": [
+            15.69,
+            -48.93,
+            2.14
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 2615,
+          "t_cm": 38.32,
+          "r_deg": 0.259,
+          "xyz_cm": [
+            -6.06,
+            -37.07,
+            7.58
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Uniform_Kdp": {
+          "K": 18,
+          "n_within_pairs": 2544,
+          "t_cm": 15.13,
+          "r_deg": 0.259,
+          "xyz_cm": [
+            -2.28,
+            -11.13,
+            9.99
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Adaptive_DP": {
+          "K": 18,
+          "n_within_pairs": 2523,
+          "t_cm": 9.42,
+          "r_deg": 0.259,
+          "xyz_cm": [
+            -2.27,
+            -5.83,
+            7.04
+          ],
+          "scale_cv_pct": 41.84,
+          "scale_range_pct": 140.44
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 18,
+        "k_dp_cm": 29,
+        "k_dp_mm": 29,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          1540,
+          1780,
+          1900,
+          2100,
+          2340,
+          2440,
+          2680,
+          2880,
+          3000,
+          3120,
+          3440,
+          3560,
+          3680,
+          3820,
+          4160,
+          4260,
+          4380,
+          4530
+        ],
+        "boundaries_cm": [
+          0,
+          580,
+          740,
+          960,
+          1140,
+          1240,
+          1420,
+          1560,
+          1660,
+          1800,
+          1960,
+          2120,
+          2340,
+          2440,
+          2700,
+          2880,
+          3000,
+          3100,
+          3200,
+          3300,
+          3440,
+          3560,
+          3680,
+          3820,
+          3960,
+          4060,
+          4160,
+          4260,
+          4380,
+          4530
+        ],
+        "boundaries_mm": [
+          0,
+          580,
+          740,
+          960,
+          1140,
+          1240,
+          1420,
+          1560,
+          1660,
+          1800,
+          1960,
+          2120,
+          2340,
+          2440,
+          2700,
+          2880,
+          3000,
+          3100,
+          3200,
+          3300,
+          3440,
+          3560,
+          3680,
+          3820,
+          3960,
+          4060,
+          4160,
+          4260,
+          4380,
+          4530
+        ],
+        "max_k_cap": 45,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 2645,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 2645,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=4": {
+            "n_within": 2635,
+            "n_crossing": 10,
+            "frac_crossing": 0.0038
+          },
+          "K=8": {
+            "n_within": 2615,
+            "n_crossing": 30,
+            "frac_crossing": 0.0113
+          },
+          "K=18": {
+            "n_within": 2523,
+            "n_crossing": 122,
+            "frac_crossing": 0.0461
+          }
+        }
+      }
+    },
+    "01": {
+      "n_frames": 1091,
+      "k_dp": 2,
+      "max_k_cap": 12,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 963,
+          "t_cm": 887.04,
+          "r_deg": 0.745,
+          "xyz_cm": [
+            886.53,
+            -27.04,
+            13.39
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 953,
+          "t_cm": 865.37,
+          "r_deg": 0.725,
+          "xyz_cm": [
+            865.23,
+            -4.7,
+            14.65
+          ],
+          "scale_cv_pct": 0.37,
+          "scale_range_pct": 0.74
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 933,
+          "t_cm": 595.75,
+          "r_deg": 0.333,
+          "xyz_cm": [
+            -591.15,
+            -69.94,
+            23.77
+          ],
+          "scale_cv_pct": 12.22,
+          "scale_range_pct": 28.55
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 893,
+          "t_cm": 4012.66,
+          "r_deg": 1.509,
+          "xyz_cm": [
+            -4012.2,
+            56.97,
+            22.04
+          ],
+          "scale_cv_pct": 37.89,
+          "scale_range_pct": 117.67
+        },
+        "Uniform_Kdp": {
+          "K": 2,
+          "n_within_pairs": 953,
+          "t_cm": 865.37,
+          "r_deg": 0.725,
+          "xyz_cm": [
+            865.23,
+            -4.7,
+            14.65
+          ],
+          "scale_cv_pct": 0.37,
+          "scale_range_pct": 0.74
+        },
+        "Adaptive_DP": {
+          "K": 2,
+          "n_within_pairs": 953,
+          "t_cm": 352.84,
+          "r_deg": 0.235,
+          "xyz_cm": [
+            -295.13,
+            179.47,
+            72.0
+          ],
+          "scale_cv_pct": 98.5,
+          "scale_range_pct": 197.01
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 2,
+        "k_dp_cm": 10,
+        "k_dp_mm": 10,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          980,
+          1091
+        ],
+        "boundaries_cm": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          660,
+          780,
+          880,
+          980,
+          1091
+        ],
+        "boundaries_mm": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          660,
+          780,
+          880,
+          980,
+          1091
+        ],
+        "max_k_cap": 12,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 963,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 953,
+            "n_crossing": 10,
+            "frac_crossing": 0.0104
+          },
+          "K=4": {
+            "n_within": 933,
+            "n_crossing": 30,
+            "frac_crossing": 0.0312
+          },
+          "K=8": {
+            "n_within": 893,
+            "n_crossing": 70,
+            "frac_crossing": 0.0727
+          }
+        }
+      }
+    },
+    "02": {
+      "n_frames": 4651,
+      "k_dp": 19,
+      "max_k_cap": 46,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 2986,
+          "t_cm": 130.47,
+          "r_deg": 0.33,
+          "xyz_cm": [
+            62.12,
+            -99.95,
+            56.33
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 2976,
+          "t_cm": 69.19,
+          "r_deg": 0.256,
+          "xyz_cm": [
+            -9.57,
+            -41.5,
+            54.53
+          ],
+          "scale_cv_pct": 26.87,
+          "scale_range_pct": 53.74
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 2966,
+          "t_cm": 128.23,
+          "r_deg": 0.281,
+          "xyz_cm": [
+            -119.61,
+            -36.78,
+            27.97
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 2946,
+          "t_cm": 51.95,
+          "r_deg": 0.285,
+          "xyz_cm": [
+            -35.82,
+            -33.87,
+            16.37
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Uniform_Kdp": {
+          "K": 19,
+          "n_within_pairs": 2856,
+          "t_cm": 35.6,
+          "r_deg": 0.26,
+          "xyz_cm": [
+            -33.05,
+            -7.78,
+            10.7
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Adaptive_DP": {
+          "K": 19,
+          "n_within_pairs": 2825,
+          "t_cm": 38.04,
+          "r_deg": 0.254,
+          "xyz_cm": [
+            -6.26,
+            -36.78,
+            7.4
+          ],
+          "scale_cv_pct": 31.69,
+          "scale_range_pct": 101.35
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 19,
+        "k_dp_cm": 31,
+        "k_dp_mm": 32,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          1660,
+          1820,
+          1980,
+          2320,
+          2460,
+          2560,
+          2660,
+          2760,
+          2860,
+          3420,
+          3520,
+          3780,
+          3980,
+          4080,
+          4200,
+          4300,
+          4400,
+          4540,
+          4651
+        ],
+        "boundaries_cm": [
+          0,
+          520,
+          620,
+          920,
+          1060,
+          1320,
+          1420,
+          1520,
+          1680,
+          1800,
+          1900,
+          2020,
+          2140,
+          2320,
+          2460,
+          2560,
+          2660,
+          2760,
+          2880,
+          3200,
+          3320,
+          3420,
+          3520,
+          3720,
+          3880,
+          3980,
+          4080,
+          4200,
+          4300,
+          4400,
+          4540,
+          4651
+        ],
+        "boundaries_mm": [
+          0,
+          520,
+          620,
+          920,
+          1040,
+          1140,
+          1320,
+          1420,
+          1520,
+          1680,
+          1800,
+          1900,
+          2020,
+          2140,
+          2320,
+          2460,
+          2560,
+          2660,
+          2760,
+          2880,
+          3200,
+          3320,
+          3420,
+          3520,
+          3720,
+          3880,
+          3980,
+          4080,
+          4200,
+          4300,
+          4400,
+          4540,
+          4651
+        ],
+        "max_k_cap": 46,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 2986,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 2976,
+            "n_crossing": 10,
+            "frac_crossing": 0.0033
+          },
+          "K=4": {
+            "n_within": 2966,
+            "n_crossing": 20,
+            "frac_crossing": 0.0067
+          },
+          "K=8": {
+            "n_within": 2946,
+            "n_crossing": 40,
+            "frac_crossing": 0.0134
+          },
+          "K=19": {
+            "n_within": 2825,
+            "n_crossing": 161,
+            "frac_crossing": 0.0539
+          }
+        }
+      }
+    },
+    "03": {
+      "n_frames": 791,
+      "k_dp": 3,
+      "max_k_cap": 12,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 681,
+          "t_cm": 46.95,
+          "r_deg": 0.118,
+          "xyz_cm": [
+            19.38,
+            -38.58,
+            18.43
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 671,
+          "t_cm": 41.27,
+          "r_deg": 0.119,
+          "xyz_cm": [
+            1.82,
+            -38.43,
+            14.94
+          ],
+          "scale_cv_pct": 0.62,
+          "scale_range_pct": 1.24
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 651,
+          "t_cm": 42.3,
+          "r_deg": 0.125,
+          "xyz_cm": [
+            -7.76,
+            -40.16,
+            10.78
+          ],
+          "scale_cv_pct": 1.18,
+          "scale_range_pct": 2.89
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 611,
+          "t_cm": 34.06,
+          "r_deg": 0.126,
+          "xyz_cm": [
+            13.9,
+            -29.99,
+            8.23
+          ],
+          "scale_cv_pct": 5.4,
+          "scale_range_pct": 17.11
+        },
+        "Uniform_Kdp": {
+          "K": 3,
+          "n_within_pairs": 661,
+          "t_cm": 56.62,
+          "r_deg": 0.154,
+          "xyz_cm": [
+            -31.92,
+            -45.9,
+            8.95
+          ],
+          "scale_cv_pct": 1.07,
+          "scale_range_pct": 2.36
+        },
+        "Adaptive_DP": {
+          "K": 3,
+          "n_within_pairs": 661,
+          "t_cm": 36.25,
+          "r_deg": 0.119,
+          "xyz_cm": [
+            19.99,
+            -29.59,
+            6.24
+          ],
+          "scale_cv_pct": 7.16,
+          "scale_range_pct": 15.86
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 3,
+        "k_dp_cm": 3,
+        "k_dp_mm": 6,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          100,
+          260,
+          791
+        ],
+        "boundaries_cm": [
+          0,
+          100,
+          260,
+          791
+        ],
+        "boundaries_mm": [
+          0,
+          100,
+          240,
+          340,
+          540,
+          640,
+          791
+        ],
+        "max_k_cap": 12,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 681,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 671,
+            "n_crossing": 10,
+            "frac_crossing": 0.0147
+          },
+          "K=3": {
+            "n_within": 661,
+            "n_crossing": 20,
+            "frac_crossing": 0.0294
+          },
+          "K=4": {
+            "n_within": 651,
+            "n_crossing": 30,
+            "frac_crossing": 0.0441
+          },
+          "K=8": {
+            "n_within": 611,
+            "n_crossing": 70,
+            "frac_crossing": 0.1028
+          }
+        }
+      }
+    },
+    "04": {
+      "n_frames": 261,
+      "k_dp": 2,
+      "max_k_cap": 12,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 213,
+          "t_cm": 618.31,
+          "r_deg": 0.592,
+          "xyz_cm": [
+            -92.28,
+            -176.98,
+            585.22
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 213,
+          "t_cm": 263.65,
+          "r_deg": 0.56,
+          "xyz_cm": [
+            4.92,
+            -65.81,
+            255.26
+          ],
+          "scale_cv_pct": 50.48,
+          "scale_range_pct": 100.95
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 193,
+          "t_cm": 244.04,
+          "r_deg": 0.639,
+          "xyz_cm": [
+            -40.5,
+            -49.82,
+            235.44
+          ],
+          "scale_cv_pct": 50.46,
+          "scale_range_pct": 101.88
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 153,
+          "t_cm": 292.88,
+          "r_deg": 0.578,
+          "xyz_cm": [
+            17.81,
+            -72.46,
+            283.22
+          ],
+          "scale_cv_pct": 49.94,
+          "scale_range_pct": 103.58
+        },
+        "Uniform_Kdp": {
+          "K": 2,
+          "n_within_pairs": 213,
+          "t_cm": 263.65,
+          "r_deg": 0.56,
+          "xyz_cm": [
+            4.92,
+            -65.81,
+            255.26
+          ],
+          "scale_cv_pct": 50.48,
+          "scale_range_pct": 100.95
+        },
+        "Adaptive_DP": {
+          "K": 2,
+          "n_within_pairs": 212,
+          "t_cm": 196.54,
+          "r_deg": 0.278,
+          "xyz_cm": [
+            20.25,
+            -53.59,
+            188.01
+          ],
+          "scale_cv_pct": 50.48,
+          "scale_range_pct": 100.95
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 2,
+        "k_dp_cm": 2,
+        "k_dp_mm": 2,
+        "unit_invariant_raw_bic": true,
+        "boundaries_m": [
+          0,
+          120,
+          261
+        ],
+        "boundaries_cm": [
+          0,
+          120,
+          261
+        ],
+        "boundaries_mm": [
+          0,
+          120,
+          261
+        ],
+        "max_k_cap": 12,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 213,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 212,
+            "n_crossing": 1,
+            "frac_crossing": 0.0047
+          },
+          "K=4": {
+            "n_within": 193,
+            "n_crossing": 20,
+            "frac_crossing": 0.0939
+          },
+          "K=8": {
+            "n_within": 153,
+            "n_crossing": 60,
+            "frac_crossing": 0.2817
+          }
+        }
+      }
+    },
+    "05": {
+      "n_frames": 2751,
+      "k_dp": 15,
+      "max_k_cap": 27,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 2049,
+          "t_cm": 244.98,
+          "r_deg": 0.29,
+          "xyz_cm": [
+            -218.83,
+            -106.97,
+            26.21
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 2039,
+          "t_cm": 200.69,
+          "r_deg": 0.331,
+          "xyz_cm": [
+            181.13,
+            -86.2,
+            6.24
+          ],
+          "scale_cv_pct": 24.83,
+          "scale_range_pct": 49.65
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 2019,
+          "t_cm": 81.68,
+          "r_deg": 0.201,
+          "xyz_cm": [
+            79.25,
+            -19.69,
+            -1.51
+          ],
+          "scale_cv_pct": 32.96,
+          "scale_range_pct": 89.56
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 1997,
+          "t_cm": 93.17,
+          "r_deg": 0.219,
+          "xyz_cm": [
+            84.41,
+            -38.09,
+            10.23
+          ],
+          "scale_cv_pct": 40.88,
+          "scale_range_pct": 131.15
+        },
+        "Uniform_Kdp": {
+          "K": 15,
+          "n_within_pairs": 1949,
+          "t_cm": 40.02,
+          "r_deg": 0.21,
+          "xyz_cm": [
+            26.7,
+            -21.68,
+            20.47
+          ],
+          "scale_cv_pct": 40.44,
+          "scale_range_pct": 131.99
+        },
+        "Adaptive_DP": {
+          "K": 15,
+          "n_within_pairs": 1972,
+          "t_cm": 31.22,
+          "r_deg": 0.213,
+          "xyz_cm": [
+            1.17,
+            -20.78,
+            23.26
+          ],
+          "scale_cv_pct": 43.35,
+          "scale_range_pct": 137.43
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 15,
+        "k_dp_cm": 15,
+        "k_dp_mm": 17,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          100,
+          280,
+          500,
+          780,
+          880,
+          1180,
+          1300,
+          1840,
+          2000,
+          2100,
+          2260,
+          2360,
+          2500,
+          2640,
+          2751
+        ],
+        "boundaries_cm": [
+          0,
+          140,
+          440,
+          540,
+          800,
+          900,
+          1200,
+          1300,
+          1840,
+          2000,
+          2100,
+          2260,
+          2400,
+          2500,
+          2640,
+          2751
+        ],
+        "boundaries_mm": [
+          0,
+          140,
+          440,
+          540,
+          800,
+          900,
+          1060,
+          1200,
+          1300,
+          1620,
+          1840,
+          2000,
+          2100,
+          2260,
+          2400,
+          2500,
+          2640,
+          2751
+        ],
+        "max_k_cap": 27,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 2049,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 2039,
+            "n_crossing": 10,
+            "frac_crossing": 0.0049
+          },
+          "K=4": {
+            "n_within": 2019,
+            "n_crossing": 30,
+            "frac_crossing": 0.0146
+          },
+          "K=8": {
+            "n_within": 1997,
+            "n_crossing": 52,
+            "frac_crossing": 0.0254
+          },
+          "K=15": {
+            "n_within": 1972,
+            "n_crossing": 77,
+            "frac_crossing": 0.0376
+          }
+        }
+      }
+    },
+    "06": {
+      "n_frames": 1091,
+      "k_dp": 4,
+      "max_k_cap": 12,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 1050,
+          "t_cm": 80.6,
+          "r_deg": 0.193,
+          "xyz_cm": [
+            21.21,
+            -56.24,
+            53.71
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 1040,
+          "t_cm": 131.22,
+          "r_deg": 0.308,
+          "xyz_cm": [
+            126.65,
+            -18.63,
+            28.84
+          ],
+          "scale_cv_pct": 12.12,
+          "scale_range_pct": 24.24
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 1020,
+          "t_cm": 57.46,
+          "r_deg": 0.187,
+          "xyz_cm": [
+            28.4,
+            -36.47,
+            34.13
+          ],
+          "scale_cv_pct": 26.1,
+          "scale_range_pct": 69.48
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 980,
+          "t_cm": 117.61,
+          "r_deg": 0.208,
+          "xyz_cm": [
+            113.39,
+            -12.21,
+            28.74
+          ],
+          "scale_cv_pct": 27.6,
+          "scale_range_pct": 71.47
+        },
+        "Uniform_Kdp": {
+          "K": 4,
+          "n_within_pairs": 1020,
+          "t_cm": 57.46,
+          "r_deg": 0.187,
+          "xyz_cm": [
+            28.4,
+            -36.47,
+            34.13
+          ],
+          "scale_cv_pct": 26.1,
+          "scale_range_pct": 69.48
+        },
+        "Adaptive_DP": {
+          "K": 4,
+          "n_within_pairs": 1033,
+          "t_cm": 104.25,
+          "r_deg": 0.214,
+          "xyz_cm": [
+            90.5,
+            -44.86,
+            25.8
+          ],
+          "scale_cv_pct": 25.54,
+          "scale_range_pct": 68.63
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 4,
+        "k_dp_cm": 6,
+        "k_dp_mm": 9,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          300,
+          500,
+          700,
+          1091
+        ],
+        "boundaries_cm": [
+          0,
+          300,
+          400,
+          580,
+          700,
+          860,
+          1091
+        ],
+        "boundaries_mm": [
+          0,
+          100,
+          300,
+          400,
+          500,
+          600,
+          700,
+          800,
+          900,
+          1091
+        ],
+        "max_k_cap": 12,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 1050,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 1040,
+            "n_crossing": 10,
+            "frac_crossing": 0.0095
+          },
+          "K=4": {
+            "n_within": 1033,
+            "n_crossing": 17,
+            "frac_crossing": 0.0162
+          },
+          "K=8": {
+            "n_within": 980,
+            "n_crossing": 70,
+            "frac_crossing": 0.0667
+          }
+        }
+      }
+    },
+    "07": {
+      "n_frames": 1091,
+      "k_dp": 7,
+      "max_k_cap": 12,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 973,
+          "t_cm": 54.91,
+          "r_deg": 0.263,
+          "xyz_cm": [
+            52.3,
+            -3.42,
+            16.38
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 963,
+          "t_cm": 60.41,
+          "r_deg": 0.28,
+          "xyz_cm": [
+            55.88,
+            11.61,
+            19.79
+          ],
+          "scale_cv_pct": 2.24,
+          "scale_range_pct": 4.48
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 943,
+          "t_cm": 30.89,
+          "r_deg": 0.257,
+          "xyz_cm": [
+            24.49,
+            -13.65,
+            12.96
+          ],
+          "scale_cv_pct": 9.16,
+          "scale_range_pct": 19.96
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 913,
+          "t_cm": 58.37,
+          "r_deg": 0.267,
+          "xyz_cm": [
+            25.67,
+            49.42,
+            17.47
+          ],
+          "scale_cv_pct": 9.57,
+          "scale_range_pct": 27.18
+        },
+        "Uniform_Kdp": {
+          "K": 7,
+          "n_within_pairs": 913,
+          "t_cm": 29.81,
+          "r_deg": 0.276,
+          "xyz_cm": [
+            26.28,
+            7.84,
+            11.69
+          ],
+          "scale_cv_pct": 8.78,
+          "scale_range_pct": 25.01
+        },
+        "Adaptive_DP": {
+          "K": 7,
+          "n_within_pairs": 913,
+          "t_cm": 33.63,
+          "r_deg": 0.258,
+          "xyz_cm": [
+            9.27,
+            27.04,
+            17.72
+          ],
+          "scale_cv_pct": 9.08,
+          "scale_range_pct": 28.4
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 7,
+        "k_dp_cm": 7,
+        "k_dp_mm": 8,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          120,
+          220,
+          320,
+          420,
+          760,
+          920,
+          1091
+        ],
+        "boundaries_cm": [
+          0,
+          120,
+          220,
+          320,
+          420,
+          760,
+          920,
+          1091
+        ],
+        "boundaries_mm": [
+          0,
+          120,
+          220,
+          320,
+          420,
+          600,
+          760,
+          920,
+          1091
+        ],
+        "max_k_cap": 12,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 973,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 963,
+            "n_crossing": 10,
+            "frac_crossing": 0.0103
+          },
+          "K=4": {
+            "n_within": 943,
+            "n_crossing": 30,
+            "frac_crossing": 0.0308
+          },
+          "K=7": {
+            "n_within": 913,
+            "n_crossing": 60,
+            "frac_crossing": 0.0617
+          },
+          "K=8": {
+            "n_within": 913,
+            "n_crossing": 60,
+            "frac_crossing": 0.0617
+          }
+        }
+      }
+    },
+    "08": {
+      "n_frames": 4061,
+      "k_dp": 11,
+      "max_k_cap": 40,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 2081,
+          "t_cm": 42.91,
+          "r_deg": 0.269,
+          "xyz_cm": [
+            2.0,
+            -40.7,
+            13.45
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 2071,
+          "t_cm": 27.56,
+          "r_deg": 0.203,
+          "xyz_cm": [
+            -15.18,
+            -20.28,
+            10.86
+          ],
+          "scale_cv_pct": 31.98,
+          "scale_range_pct": 63.95
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 2061,
+          "t_cm": 4.18,
+          "r_deg": 0.201,
+          "xyz_cm": [
+            3.2,
+            1.96,
+            1.85
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 2047,
+          "t_cm": 22.56,
+          "r_deg": 0.183,
+          "xyz_cm": [
+            18.28,
+            12.82,
+            3.28
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Uniform_Kdp": {
+          "K": 11,
+          "n_within_pairs": 2031,
+          "t_cm": 22.08,
+          "r_deg": 0.204,
+          "xyz_cm": [
+            -14.16,
+            7.57,
+            15.16
+          ],
+          "scale_cv_pct": NaN,
+          "scale_range_pct": NaN
+        },
+        "Adaptive_DP": {
+          "K": 11,
+          "n_within_pairs": 2016,
+          "t_cm": 28.74,
+          "r_deg": 0.184,
+          "xyz_cm": [
+            21.84,
+            -0.55,
+            18.67
+          ],
+          "scale_cv_pct": 39.18,
+          "scale_range_pct": 128.64
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 11,
+        "k_dp_cm": 21,
+        "k_dp_mm": 23,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          1180,
+          1660,
+          1800,
+          2000,
+          2120,
+          2640,
+          2920,
+          3420,
+          3740,
+          3840,
+          4061
+        ],
+        "boundaries_cm": [
+          0,
+          500,
+          720,
+          820,
+          1000,
+          1100,
+          1320,
+          1640,
+          1840,
+          1940,
+          2180,
+          2520,
+          2640,
+          2860,
+          2960,
+          3240,
+          3420,
+          3520,
+          3740,
+          3840,
+          3940,
+          4061
+        ],
+        "boundaries_mm": [
+          0,
+          500,
+          720,
+          820,
+          1000,
+          1100,
+          1320,
+          1640,
+          1740,
+          1840,
+          1940,
+          2180,
+          2520,
+          2640,
+          2860,
+          2960,
+          3240,
+          3420,
+          3520,
+          3640,
+          3740,
+          3840,
+          3940,
+          4061
+        ],
+        "max_k_cap": 40,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 2081,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 2071,
+            "n_crossing": 10,
+            "frac_crossing": 0.0048
+          },
+          "K=4": {
+            "n_within": 2061,
+            "n_crossing": 20,
+            "frac_crossing": 0.0096
+          },
+          "K=8": {
+            "n_within": 2047,
+            "n_crossing": 34,
+            "frac_crossing": 0.0163
+          },
+          "K=11": {
+            "n_within": 2016,
+            "n_crossing": 65,
+            "frac_crossing": 0.0312
+          }
+        }
+      }
+    },
+    "09": {
+      "n_frames": 1581,
+      "k_dp": 10,
+      "max_k_cap": 15,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 1535,
+          "t_cm": 300.44,
+          "r_deg": 0.294,
+          "xyz_cm": [
+            -18.34,
+            284.7,
+            94.18
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 1525,
+          "t_cm": 64.47,
+          "r_deg": 0.233,
+          "xyz_cm": [
+            49.67,
+            20.69,
+            35.51
+          ],
+          "scale_cv_pct": 22.57,
+          "scale_range_pct": 45.14
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 1505,
+          "t_cm": 116.92,
+          "r_deg": 0.198,
+          "xyz_cm": [
+            95.69,
+            -66.2,
+            11.46
+          ],
+          "scale_cv_pct": 21.35,
+          "scale_range_pct": 55.13
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 1465,
+          "t_cm": 64.39,
+          "r_deg": 0.184,
+          "xyz_cm": [
+            49.23,
+            -40.87,
+            7.18
+          ],
+          "scale_cv_pct": 21.03,
+          "scale_range_pct": 57.91
+        },
+        "Uniform_Kdp": {
+          "K": 10,
+          "n_within_pairs": 1445,
+          "t_cm": 25.05,
+          "r_deg": 0.2,
+          "xyz_cm": [
+            -2.23,
+            -22.13,
+            11.53
+          ],
+          "scale_cv_pct": 21.65,
+          "scale_range_pct": 58.95
+        },
+        "Adaptive_DP": {
+          "K": 10,
+          "n_within_pairs": 1445,
+          "t_cm": 40.39,
+          "r_deg": 0.213,
+          "xyz_cm": [
+            -29.25,
+            -25.75,
+            10.64
+          ],
+          "scale_cv_pct": 22.52,
+          "scale_range_pct": 69.77
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 10,
+        "k_dp_cm": 10,
+        "k_dp_mm": 12,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          260,
+          440,
+          540,
+          700,
+          880,
+          980,
+          1120,
+          1340,
+          1480,
+          1581
+        ],
+        "boundaries_cm": [
+          0,
+          260,
+          440,
+          540,
+          700,
+          880,
+          980,
+          1120,
+          1340,
+          1480,
+          1581
+        ],
+        "boundaries_mm": [
+          0,
+          260,
+          360,
+          460,
+          560,
+          700,
+          880,
+          980,
+          1100,
+          1200,
+          1340,
+          1480,
+          1581
+        ],
+        "max_k_cap": 15,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 1535,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 1525,
+            "n_crossing": 10,
+            "frac_crossing": 0.0065
+          },
+          "K=4": {
+            "n_within": 1505,
+            "n_crossing": 30,
+            "frac_crossing": 0.0195
+          },
+          "K=8": {
+            "n_within": 1465,
+            "n_crossing": 70,
+            "frac_crossing": 0.0456
+          },
+          "K=10": {
+            "n_within": 1445,
+            "n_crossing": 90,
+            "frac_crossing": 0.0586
+          }
+        }
+      }
+    },
+    "10": {
+      "n_frames": 1191,
+      "k_dp": 6,
+      "max_k_cap": 12,
+      "methods": {
+        "Global_K1": {
+          "K": 1,
+          "n_within_pairs": 998,
+          "t_cm": 124.1,
+          "r_deg": 0.228,
+          "xyz_cm": [
+            93.6,
+            -80.91,
+            9.68
+          ],
+          "scale_cv_pct": 0.0,
+          "scale_range_pct": 0.0
+        },
+        "Uniform_K2": {
+          "K": 2,
+          "n_within_pairs": 988,
+          "t_cm": 31.61,
+          "r_deg": 0.202,
+          "xyz_cm": [
+            22.74,
+            -17.28,
+            13.53
+          ],
+          "scale_cv_pct": 5.04,
+          "scale_range_pct": 10.09
+        },
+        "Uniform_K4": {
+          "K": 4,
+          "n_within_pairs": 968,
+          "t_cm": 14.01,
+          "r_deg": 0.231,
+          "xyz_cm": [
+            6.96,
+            6.94,
+            9.98
+          ],
+          "scale_cv_pct": 11.04,
+          "scale_range_pct": 29.62
+        },
+        "Uniform_K8": {
+          "K": 8,
+          "n_within_pairs": 928,
+          "t_cm": 22.91,
+          "r_deg": 0.243,
+          "xyz_cm": [
+            21.18,
+            -1.23,
+            8.65
+          ],
+          "scale_cv_pct": 10.89,
+          "scale_range_pct": 30.87
+        },
+        "Uniform_Kdp": {
+          "K": 6,
+          "n_within_pairs": 958,
+          "t_cm": 54.2,
+          "r_deg": 0.233,
+          "xyz_cm": [
+            -51.45,
+            -7.22,
+            15.46
+          ],
+          "scale_cv_pct": 11.55,
+          "scale_range_pct": 30.87
+        },
+        "Adaptive_DP": {
+          "K": 6,
+          "n_within_pairs": 958,
+          "t_cm": 28.84,
+          "r_deg": 0.226,
+          "xyz_cm": [
+            9.27,
+            -25.07,
+            10.84
+          ],
+          "scale_cv_pct": 9.55,
+          "scale_range_pct": 29.81
+        }
+      },
+      "bic_audit": {
+        "k_dp_m": 6,
+        "k_dp_cm": 7,
+        "k_dp_mm": 7,
+        "unit_invariant_raw_bic": false,
+        "boundaries_m": [
+          0,
+          200,
+          320,
+          620,
+          740,
+          880,
+          1191
+        ],
+        "boundaries_cm": [
+          0,
+          100,
+          200,
+          320,
+          620,
+          720,
+          880,
+          1191
+        ],
+        "boundaries_mm": [
+          0,
+          100,
+          200,
+          320,
+          620,
+          720,
+          880,
+          1191
+        ],
+        "max_k_cap": 12,
+        "kmax_saturated": false,
+        "crossing_stats": {
+          "K=1": {
+            "n_within": 998,
+            "n_crossing": 0,
+            "frac_crossing": 0.0
+          },
+          "K=2": {
+            "n_within": 988,
+            "n_crossing": 10,
+            "frac_crossing": 0.01
+          },
+          "K=4": {
+            "n_within": 968,
+            "n_crossing": 30,
+            "frac_crossing": 0.0301
+          },
+          "K=6": {
+            "n_within": 958,
+            "n_crossing": 40,
+            "frac_crossing": 0.0401
+          },
+          "K=8": {
+            "n_within": 928,
+            "n_crossing": 70,
+            "frac_crossing": 0.0701
+          }
+        }
+      }
+    }
+  },
+  "subsets": {
+    "All_11": {
+      "Global_K1": {
+        "t_mean_cm": 248.81,
+        "t_med_cm": 130.47,
+        "r_mean_deg": 0.337
+      },
+      "Uniform_K2": {
+        "t_mean_cm": 175.07,
+        "t_med_cm": 69.19,
+        "r_mean_deg": 0.322
+      },
+      "Uniform_K4": {
+        "t_mean_cm": 124.26,
+        "t_med_cm": 57.46,
+        "r_mean_deg": 0.265
+      },
+      "Uniform_K8": {
+        "t_mean_cm": 437.17,
+        "t_med_cm": 58.37,
+        "r_mean_deg": 0.369
+      },
+      "Uniform_Kdp": {
+        "t_mean_cm": 133.18,
+        "t_med_cm": 40.02,
+        "r_mean_deg": 0.297
+      },
+      "Adaptive_DP": {
+        "t_mean_cm": 81.83,
+        "t_med_cm": 36.25,
+        "r_mean_deg": 0.223
+      }
+    },
+    "NonHwy_10": {
+      "Global_K1": {
+        "t_mean_cm": 184.99,
+        "t_med_cm": 127.28,
+        "r_mean_deg": 0.296
+      },
+      "Uniform_K2": {
+        "t_mean_cm": 106.04,
+        "t_med_cm": 66.83,
+        "r_mean_deg": 0.282
+      },
+      "Uniform_K4": {
+        "t_mean_cm": 77.11,
+        "t_med_cm": 54.45,
+        "r_mean_deg": 0.259
+      },
+      "Uniform_K8": {
+        "t_mean_cm": 79.62,
+        "t_med_cm": 55.16,
+        "r_mean_deg": 0.255
+      },
+      "Uniform_Kdp": {
+        "t_mean_cm": 59.96,
+        "t_med_cm": 37.81,
+        "r_mean_deg": 0.254
+      },
+      "Adaptive_DP": {
+        "t_mean_cm": 54.73,
+        "t_med_cm": 34.94,
+        "r_mean_deg": 0.222
+      }
+    },
+    "Normal_9": {
+      "Global_K1": {
+        "t_mean_cm": 136.84,
+        "t_med_cm": 124.1,
+        "r_mean_deg": 0.263
+      },
+      "Uniform_K2": {
+        "t_mean_cm": 88.52,
+        "t_med_cm": 64.47,
+        "r_mean_deg": 0.251
+      },
+      "Uniform_K4": {
+        "t_mean_cm": 58.57,
+        "t_med_cm": 51.43,
+        "r_mean_deg": 0.216
+      },
+      "Uniform_K8": {
+        "t_mean_cm": 55.93,
+        "t_med_cm": 51.95,
+        "r_mean_deg": 0.219
+      },
+      "Uniform_Kdp": {
+        "t_mean_cm": 37.33,
+        "t_med_cm": 35.6,
+        "r_mean_deg": 0.22
+      },
+      "Adaptive_DP": {
+        "t_mean_cm": 38.98,
+        "t_med_cm": 33.63,
+        "r_mean_deg": 0.216
+      }
+    }
+  }
+}

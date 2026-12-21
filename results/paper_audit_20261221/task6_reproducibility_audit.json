@@ -1,0 +1,145 @@
+{
+  "seqs": {
+    "00": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64/result_kitti00_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.1,
+      "clock_type": "0.1s_synthetic",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti00_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1241,
+        376
+      ]
+    },
+    "01": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti01_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.10376,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti01_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1241,
+        376
+      ]
+    },
+    "02": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti02_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.103612,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti02_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1241,
+        376
+      ]
+    },
+    "03": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti03_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.103391,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti03_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1242,
+        375
+      ]
+    },
+    "04": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti04_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.104128,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti04_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1226,
+        370
+      ]
+    },
+    "05": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti05_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.104228,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti05_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1226,
+        370
+      ]
+    },
+    "06": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti06_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.104499,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti06_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1226,
+        370
+      ]
+    },
+    "07": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti07_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.103875,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti07_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1226,
+        370
+      ]
+    },
+    "08": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti08_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.103992,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti08_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1226,
+        370
+      ]
+    },
+    "09": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti09_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.103755,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti09_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1226,
+        370
+      ]
+    },
+    "10": {
+      "glim_used_in_1b82b72": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti10_64/odom_lidar.txt",
+      "batch64_times_exists": true,
+      "clock_dt0_s": 0.103873,
+      "clock_type": "KITTI_times_plus_1s",
+      "pycolmap_dir": "/home/myungw00/PROJECT/pycolmap/output_kitti10_ov5/sparse/0",
+      "pycolmap_cam_model_id": 1,
+      "pycolmap_wh": [
+        1226,
+        370
+      ]
+    }
+  },
+  "findings": [
+    "KITTI 00 used batch64/result_kitti00_64 (0.1s synthetic clock) in 1b82b72, even though batch64_times/result_kitti00_64 (KITTI times.txt+1s) already exists on disk (Dec 18 15:28).",
+    "KITTI 01-10 all used batch64_times (KITTI times.txt + 1s clock) consistently.",
+    "All 11 sequences use Camera2 PyCOLMAP sparse/0 (output_kitti{seq}_ov5/sparse/0) and identical KITTI calib.txt P2 intrinsics.",
+    "GT extrinsic (d.xgt) is strictly isolated to evaluate_camera_lidar() / pack_eval() and explicit oracle diagnostic scripts (diagnose_tridepth_motion.py); zero GT enters HE, DP, BALM2, GndPre, C3, J1, J5, or DT solvers.",
+    "However, compare_kitti_he.inputs() loads GT poses/calib into the input bundle; production GT-file-independent loading is implemented in run_custom_calib.py.",
+    "In eval_core_ablation_af_all11.py, all 12 conditions share the exact same BALM2 subwindows, planes, raw M3 trees, and R3 DT keyframes (Global C3 rescales identical windows to s_glob).",
+    "No external initial extrinsic is used anywhere (100% targetless Multi-Scale HE from t0=0)."
+  ]
+}

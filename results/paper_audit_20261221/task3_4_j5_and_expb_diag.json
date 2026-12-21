@@ -1,0 +1,1062 @@
+{
+  "git_commit": "1b82b72",
+  "results": {
+    "00": {
+      "d_sol_D_vs_F2_cm": 0.68,
+      "d_rot_D_vs_F2_deg": 0.013,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 8.89,
+        "dr_move_deg": 0.033,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 3115,
+            "n_obs": 10904,
+            "cost_P_init": 1280.76,
+            "cost_P_final": 518.35,
+            "cost_M_init": 3402.39,
+            "cost_M_final": 2398.74,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 2.6e-05,
+            "depth_shift_cm": {
+              "signed_med": 3.58,
+              "abs_med": 6.12,
+              "abs_p90": 22.5,
+              "abs_max": 120.09
+            },
+            "H_fixed_t_marg_eigs": [
+              177951.8,
+              325754.0,
+              682939.3
+            ],
+            "H_schur_t_marg_eigs": [
+              21246.3,
+              61668.9,
+              268100.2
+            ],
+            "info_retention_ratio": [
+              0.1194,
+              0.1893,
+              0.3926
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.093,
+              -0.019,
+              0.995
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 3123,
+            "n_obs": 10830,
+            "cost_P_init": 1098.31,
+            "cost_P_final": 516.9,
+            "cost_M_init": 3284.89,
+            "cost_M_final": 2397.5,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 4.6e-05,
+            "depth_shift_cm": {
+              "signed_med": 0.87,
+              "abs_med": 4.48,
+              "abs_p90": 19.84,
+              "abs_max": 117.34
+            },
+            "H_fixed_t_marg_eigs": [
+              165567.1,
+              327035.6,
+              691200.3
+            ],
+            "H_schur_t_marg_eigs": [
+              21227.2,
+              63079.0,
+              273050.6
+            ],
+            "info_retention_ratio": [
+              0.1282,
+              0.1929,
+              0.395
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.087,
+              -0.019,
+              0.996
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 762,
+            "sens_1m_cm": 5.02,
+            "acc_vs_plane_cm": 15.87
+          },
+          "high_rot_ge4": {
+            "n": 248,
+            "sens_1m_cm": 43.46,
+            "acc_vs_plane_cm": 14.93
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 881,
+            "acc_vs_plane_cm": 26.15
+          },
+          "off_axis_ge20deg": {
+            "n": 1264,
+            "acc_vs_plane_cm": 13.05
+          }
+        }
+      }
+    },
+    "01": {
+      "d_sol_D_vs_F2_cm": 0.0,
+      "d_rot_D_vs_F2_deg": 0.0,
+      "j5_diagnostic": {
+        "executed": false,
+        "fallback_reason": "c3_degenerate"
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 5,
+            "sens_1m_cm": 3.77,
+            "acc_vs_plane_cm": 28.63
+          },
+          "high_rot_ge4": {
+            "n": 0,
+            "sens_1m_cm": null,
+            "acc_vs_plane_cm": null
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 0,
+            "acc_vs_plane_cm": null
+          },
+          "off_axis_ge20deg": {
+            "n": 0,
+            "acc_vs_plane_cm": null
+          }
+        }
+      }
+    },
+    "02": {
+      "d_sol_D_vs_F2_cm": 10.45,
+      "d_rot_D_vs_F2_deg": 0.349,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 5.48,
+        "dr_move_deg": 0.023,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 3763,
+            "n_obs": 9670,
+            "cost_P_init": 766.11,
+            "cost_P_final": 491.26,
+            "cost_M_init": 3110.28,
+            "cost_M_final": 2162.63,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 4.8e-05,
+            "depth_shift_cm": {
+              "signed_med": 1.97,
+              "abs_med": 4.46,
+              "abs_p90": 20.13,
+              "abs_max": 707.98
+            },
+            "H_fixed_t_marg_eigs": [
+              65988.4,
+              400652.0,
+              731620.8
+            ],
+            "H_schur_t_marg_eigs": [
+              14389.2,
+              96413.6,
+              314551.7
+            ],
+            "info_retention_ratio": [
+              0.2181,
+              0.2406,
+              0.4299
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.002,
+              -0.018,
+              1.0
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 3797,
+            "n_obs": 9749,
+            "cost_P_init": 707.01,
+            "cost_P_final": 488.88,
+            "cost_M_init": 3045.71,
+            "cost_M_final": 2168.63,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 1.4e-05,
+            "depth_shift_cm": {
+              "signed_med": 0.32,
+              "abs_med": 3.49,
+              "abs_p90": 17.78,
+              "abs_max": 713.24
+            },
+            "H_fixed_t_marg_eigs": [
+              65054.0,
+              397327.6,
+              745760.1
+            ],
+            "H_schur_t_marg_eigs": [
+              14379.7,
+              96800.0,
+              320247.4
+            ],
+            "info_retention_ratio": [
+              0.221,
+              0.2436,
+              0.4294
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.002,
+              -0.018,
+              1.0
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 1063,
+            "sens_1m_cm": 3.95,
+            "acc_vs_plane_cm": 19.05
+          },
+          "high_rot_ge4": {
+            "n": 242,
+            "sens_1m_cm": 22.21,
+            "acc_vs_plane_cm": 13.92
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 1251,
+            "acc_vs_plane_cm": 33.47
+          },
+          "off_axis_ge20deg": {
+            "n": 1575,
+            "acc_vs_plane_cm": 10.76
+          }
+        }
+      }
+    },
+    "03": {
+      "d_sol_D_vs_F2_cm": 0.54,
+      "d_rot_D_vs_F2_deg": 0.016,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 3.92,
+        "dr_move_deg": 0.139,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 800,
+            "n_obs": 3822,
+            "cost_P_init": 299.87,
+            "cost_P_final": 84.97,
+            "cost_M_init": 927.99,
+            "cost_M_final": 767.67,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 1e-06,
+            "depth_shift_cm": {
+              "signed_med": 3.07,
+              "abs_med": 5.24,
+              "abs_p90": 19.92,
+              "abs_max": 80.68
+            },
+            "H_fixed_t_marg_eigs": [
+              20798.3,
+              74962.7,
+              193992.3
+            ],
+            "H_schur_t_marg_eigs": [
+              5031.3,
+              6665.3,
+              91721.4
+            ],
+            "info_retention_ratio": [
+              0.2419,
+              0.0889,
+              0.4728
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.43,
+              0.026,
+              0.902
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 807,
+            "n_obs": 3849,
+            "cost_P_init": 268.71,
+            "cost_P_final": 89.89,
+            "cost_M_init": 873.77,
+            "cost_M_final": 754.52,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 1.4e-05,
+            "depth_shift_cm": {
+              "signed_med": 0.38,
+              "abs_med": 3.3,
+              "abs_p90": 18.65,
+              "abs_max": 84.72
+            },
+            "H_fixed_t_marg_eigs": [
+              21269.0,
+              71423.7,
+              198096.4
+            ],
+            "H_schur_t_marg_eigs": [
+              5065.8,
+              6878.2,
+              93557.0
+            ],
+            "info_retention_ratio": [
+              0.2382,
+              0.0963,
+              0.4723
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.356,
+              0.024,
+              0.934
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 261,
+            "sens_1m_cm": 3.59,
+            "acc_vs_plane_cm": 13.05
+          },
+          "high_rot_ge4": {
+            "n": 23,
+            "sens_1m_cm": 20.08,
+            "acc_vs_plane_cm": 15.21
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 165,
+            "acc_vs_plane_cm": 19.02
+          },
+          "off_axis_ge20deg": {
+            "n": 309,
+            "acc_vs_plane_cm": 14.95
+          }
+        }
+      }
+    },
+    "04": {
+      "d_sol_D_vs_F2_cm": 0.0,
+      "d_rot_D_vs_F2_deg": 0.0,
+      "j5_diagnostic": {
+        "executed": false,
+        "fallback_reason": "insufficient_obs",
+        "n_tracks": 75,
+        "n_obs": 233,
+        "outer_logs": []
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 7,
+            "sens_1m_cm": 2.67,
+            "acc_vs_plane_cm": 29.23
+          },
+          "high_rot_ge4": {
+            "n": 0,
+            "sens_1m_cm": null,
+            "acc_vs_plane_cm": null
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 12,
+            "acc_vs_plane_cm": 29.23
+          },
+          "off_axis_ge20deg": {
+            "n": 55,
+            "acc_vs_plane_cm": 35.68
+          }
+        }
+      }
+    },
+    "05": {
+      "d_sol_D_vs_F2_cm": 0.01,
+      "d_rot_D_vs_F2_deg": 0.001,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 5.71,
+        "dr_move_deg": 0.065,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 2047,
+            "n_obs": 7898,
+            "cost_P_init": 1116.71,
+            "cost_P_final": 265.37,
+            "cost_M_init": 2080.98,
+            "cost_M_final": 1473.59,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 2.2e-05,
+            "depth_shift_cm": {
+              "signed_med": 5.04,
+              "abs_med": 7.54,
+              "abs_p90": 29.27,
+              "abs_max": 253.07
+            },
+            "H_fixed_t_marg_eigs": [
+              103084.9,
+              163056.0,
+              557887.7
+            ],
+            "H_schur_t_marg_eigs": [
+              16684.0,
+              22901.1,
+              214305.0
+            ],
+            "info_retention_ratio": [
+              0.1618,
+              0.1404,
+              0.3841
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.118,
+              0.036,
+              -0.992
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 2006,
+            "n_obs": 7535,
+            "cost_P_init": 903.58,
+            "cost_P_final": 268.74,
+            "cost_M_init": 1813.27,
+            "cost_M_final": 1392.53,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 1.3e-05,
+            "depth_shift_cm": {
+              "signed_med": 0.8,
+              "abs_med": 4.8,
+              "abs_p90": 26.56,
+              "abs_max": 229.59
+            },
+            "H_fixed_t_marg_eigs": [
+              90501.1,
+              147480.4,
+              562879.8
+            ],
+            "H_schur_t_marg_eigs": [
+              14933.0,
+              22924.0,
+              217093.6
+            ],
+            "info_retention_ratio": [
+              0.165,
+              0.1554,
+              0.3857
+            ],
+            "weakest_dir_cam_xyz": [
+              0.059,
+              -0.035,
+              0.998
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 522,
+            "sens_1m_cm": 3.58,
+            "acc_vs_plane_cm": 16.25
+          },
+          "high_rot_ge4": {
+            "n": 228,
+            "sens_1m_cm": 40.41,
+            "acc_vs_plane_cm": 16.41
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 600,
+            "acc_vs_plane_cm": 26.16
+          },
+          "off_axis_ge20deg": {
+            "n": 696,
+            "acc_vs_plane_cm": 13.01
+          }
+        }
+      }
+    },
+    "06": {
+      "d_sol_D_vs_F2_cm": 0.42,
+      "d_rot_D_vs_F2_deg": 0.013,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 3.58,
+        "dr_move_deg": 0.22,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 630,
+            "n_obs": 2164,
+            "cost_P_init": 272.74,
+            "cost_P_final": 243.75,
+            "cost_M_init": 957.42,
+            "cost_M_final": 528.53,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 5e-06,
+            "depth_shift_cm": {
+              "signed_med": 2.9,
+              "abs_med": 4.76,
+              "abs_p90": 19.32,
+              "abs_max": 111.47
+            },
+            "H_fixed_t_marg_eigs": [
+              39345.6,
+              113624.0,
+              132378.7
+            ],
+            "H_schur_t_marg_eigs": [
+              14193.7,
+              41469.5,
+              63697.8
+            ],
+            "info_retention_ratio": [
+              0.3607,
+              0.365,
+              0.4812
+            ],
+            "weakest_dir_cam_xyz": [
+              0.973,
+              -0.001,
+              0.231
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 634,
+            "n_obs": 2183,
+            "cost_P_init": 209.11,
+            "cost_P_final": 220.57,
+            "cost_M_init": 839.64,
+            "cost_M_final": 523.88,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 6e-06,
+            "depth_shift_cm": {
+              "signed_med": 0.08,
+              "abs_med": 2.61,
+              "abs_p90": 16.96,
+              "abs_max": 92.18
+            },
+            "H_fixed_t_marg_eigs": [
+              39145.3,
+              111374.6,
+              130506.7
+            ],
+            "H_schur_t_marg_eigs": [
+              14029.7,
+              41689.0,
+              62499.3
+            ],
+            "info_retention_ratio": [
+              0.3584,
+              0.3743,
+              0.4789
+            ],
+            "weakest_dir_cam_xyz": [
+              0.974,
+              0.004,
+              0.226
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 201,
+            "sens_1m_cm": 4.59,
+            "acc_vs_plane_cm": 15.71
+          },
+          "high_rot_ge4": {
+            "n": 0,
+            "sens_1m_cm": null,
+            "acc_vs_plane_cm": null
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 213,
+            "acc_vs_plane_cm": 15.97
+          },
+          "off_axis_ge20deg": {
+            "n": 113,
+            "acc_vs_plane_cm": 10.18
+          }
+        }
+      }
+    },
+    "07": {
+      "d_sol_D_vs_F2_cm": 0.27,
+      "d_rot_D_vs_F2_deg": 0.029,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 7.24,
+        "dr_move_deg": 0.26,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 1458,
+            "n_obs": 5461,
+            "cost_P_init": 1049.52,
+            "cost_P_final": 305.25,
+            "cost_M_init": 2124.93,
+            "cost_M_final": 1187.74,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 6e-06,
+            "depth_shift_cm": {
+              "signed_med": -5.17,
+              "abs_med": 7.26,
+              "abs_p90": 25.5,
+              "abs_max": 132.54
+            },
+            "H_fixed_t_marg_eigs": [
+              145646.0,
+              205200.2,
+              248381.4
+            ],
+            "H_schur_t_marg_eigs": [
+              13608.0,
+              36248.9,
+              95696.4
+            ],
+            "info_retention_ratio": [
+              0.0934,
+              0.1767,
+              0.3853
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.153,
+              -0.012,
+              0.988
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 1429,
+            "n_obs": 5271,
+            "cost_P_init": 771.42,
+            "cost_P_final": 299.94,
+            "cost_M_init": 1594.41,
+            "cost_M_final": 1127.05,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 1.1e-05,
+            "depth_shift_cm": {
+              "signed_med": -0.03,
+              "abs_med": 3.84,
+              "abs_p90": 18.53,
+              "abs_max": 132.02
+            },
+            "H_fixed_t_marg_eigs": [
+              134586.7,
+              192223.0,
+              255837.7
+            ],
+            "H_schur_t_marg_eigs": [
+              13419.3,
+              35076.9,
+              95030.7
+            ],
+            "info_retention_ratio": [
+              0.0997,
+              0.1825,
+              0.3714
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.146,
+              -0.012,
+              0.989
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 513,
+            "sens_1m_cm": 3.62,
+            "acc_vs_plane_cm": 17.09
+          },
+          "high_rot_ge4": {
+            "n": 79,
+            "sens_1m_cm": 70.72,
+            "acc_vs_plane_cm": 22.68
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 236,
+            "acc_vs_plane_cm": 19.04
+          },
+          "off_axis_ge20deg": {
+            "n": 866,
+            "acc_vs_plane_cm": 17.24
+          }
+        }
+      }
+    },
+    "08": {
+      "d_sol_D_vs_F2_cm": 3.91,
+      "d_rot_D_vs_F2_deg": 0.353,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 4.02,
+        "dr_move_deg": 0.069,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 1915,
+            "n_obs": 6273,
+            "cost_P_init": 437.41,
+            "cost_P_final": 325.28,
+            "cost_M_init": 2161.59,
+            "cost_M_final": 1407.67,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 6e-06,
+            "depth_shift_cm": {
+              "signed_med": -1.35,
+              "abs_med": 4.43,
+              "abs_p90": 21.32,
+              "abs_max": 164.67
+            },
+            "H_fixed_t_marg_eigs": [
+              41804.5,
+              198637.6,
+              515558.8
+            ],
+            "H_schur_t_marg_eigs": [
+              14627.4,
+              65005.6,
+              227010.0
+            ],
+            "info_retention_ratio": [
+              0.3499,
+              0.3273,
+              0.4403
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.083,
+              0.02,
+              -0.996
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 1924,
+            "n_obs": 6354,
+            "cost_P_init": 432.91,
+            "cost_P_final": 330.65,
+            "cost_M_init": 2132.78,
+            "cost_M_final": 1424.41,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 1.7e-05,
+            "depth_shift_cm": {
+              "signed_med": -0.28,
+              "abs_med": 3.4,
+              "abs_p90": 21.07,
+              "abs_max": 165.07
+            },
+            "H_fixed_t_marg_eigs": [
+              42600.5,
+              203937.9,
+              523986.6
+            ],
+            "H_schur_t_marg_eigs": [
+              14672.9,
+              66023.1,
+              232443.0
+            ],
+            "info_retention_ratio": [
+              0.3444,
+              0.3237,
+              0.4436
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.083,
+              0.019,
+              -0.996
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 690,
+            "sens_1m_cm": 3.78,
+            "acc_vs_plane_cm": 13.78
+          },
+          "high_rot_ge4": {
+            "n": 57,
+            "sens_1m_cm": 25.73,
+            "acc_vs_plane_cm": 23.23
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 589,
+            "acc_vs_plane_cm": 21.3
+          },
+          "off_axis_ge20deg": {
+            "n": 634,
+            "acc_vs_plane_cm": 12.07
+          }
+        }
+      }
+    },
+    "09": {
+      "d_sol_D_vs_F2_cm": 0.43,
+      "d_rot_D_vs_F2_deg": 0.011,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 4.23,
+        "dr_move_deg": 0.073,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 976,
+            "n_obs": 2591,
+            "cost_P_init": 200.08,
+            "cost_P_final": 83.74,
+            "cost_M_init": 553.9,
+            "cost_M_final": 395.51,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 1.6e-05,
+            "depth_shift_cm": {
+              "signed_med": 5.65,
+              "abs_med": 7.13,
+              "abs_p90": 25.11,
+              "abs_max": 83.82
+            },
+            "H_fixed_t_marg_eigs": [
+              25186.3,
+              28820.1,
+              222686.7
+            ],
+            "H_schur_t_marg_eigs": [
+              6362.5,
+              9358.5,
+              68837.8
+            ],
+            "info_retention_ratio": [
+              0.2526,
+              0.3247,
+              0.3091
+            ],
+            "weakest_dir_cam_xyz": [
+              0.977,
+              0.025,
+              0.212
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 987,
+            "n_obs": 2610,
+            "cost_P_init": 201.72,
+            "cost_P_final": 83.8,
+            "cost_M_init": 526.02,
+            "cost_M_final": 398.72,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 1.2e-05,
+            "depth_shift_cm": {
+              "signed_med": 0.64,
+              "abs_med": 4.56,
+              "abs_p90": 21.98,
+              "abs_max": 84.36
+            },
+            "H_fixed_t_marg_eigs": [
+              25382.1,
+              30651.0,
+              225365.2
+            ],
+            "H_schur_t_marg_eigs": [
+              6488.3,
+              9527.8,
+              71220.2
+            ],
+            "info_retention_ratio": [
+              0.2556,
+              0.3108,
+              0.316
+            ],
+            "weakest_dir_cam_xyz": [
+              0.977,
+              0.024,
+              0.212
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 207,
+            "sens_1m_cm": 3.4,
+            "acc_vs_plane_cm": 17.04
+          },
+          "high_rot_ge4": {
+            "n": 226,
+            "sens_1m_cm": 54.51,
+            "acc_vs_plane_cm": 17.62
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 365,
+            "acc_vs_plane_cm": 24.3
+          },
+          "off_axis_ge20deg": {
+            "n": 308,
+            "acc_vs_plane_cm": 13.55
+          }
+        }
+      }
+    },
+    "10": {
+      "d_sol_D_vs_F2_cm": 0.07,
+      "d_rot_D_vs_F2_deg": 0.003,
+      "j5_diagnostic": {
+        "executed": true,
+        "fallback_reason": null,
+        "dt_move_cm": 6.78,
+        "dr_move_deg": 0.034,
+        "outer_logs": [
+          {
+            "outer_iter": 0,
+            "n_tracks": 1647,
+            "n_obs": 5715,
+            "cost_P_init": 793.78,
+            "cost_P_final": 304.7,
+            "cost_M_init": 1566.1,
+            "cost_M_final": 1261.56,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 3.8e-05,
+            "depth_shift_cm": {
+              "signed_med": 0.82,
+              "abs_med": 2.51,
+              "abs_p90": 13.19,
+              "abs_max": 123.35
+            },
+            "H_fixed_t_marg_eigs": [
+              119962.2,
+              244464.6,
+              480837.6
+            ],
+            "H_schur_t_marg_eigs": [
+              20630.1,
+              32922.1,
+              169939.7
+            ],
+            "info_retention_ratio": [
+              0.172,
+              0.1347,
+              0.3534
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.223,
+              0.031,
+              -0.974
+            ]
+          },
+          {
+            "outer_iter": 1,
+            "n_tracks": 1643,
+            "n_obs": 5683,
+            "cost_P_init": 629.34,
+            "cost_P_final": 276.31,
+            "cost_M_init": 1583.46,
+            "cost_M_final": 1238.28,
+            "lm_accepted_iters": 15,
+            "last_dx_norm": 7e-06,
+            "depth_shift_cm": {
+              "signed_med": 0.46,
+              "abs_med": 2.61,
+              "abs_p90": 13.96,
+              "abs_max": 128.87
+            },
+            "H_fixed_t_marg_eigs": [
+              120888.6,
+              254497.8,
+              477282.4
+            ],
+            "H_schur_t_marg_eigs": [
+              20150.6,
+              32199.9,
+              168125.8
+            ],
+            "info_retention_ratio": [
+              0.1667,
+              0.1265,
+              0.3523
+            ],
+            "weakest_dir_cam_xyz": [
+              -0.191,
+              0.03,
+              -0.981
+            ]
+          }
+        ]
+      },
+      "expb_controlled": {
+        "matched_bin_par4_10_d8_20": {
+          "low_rot_lt2": {
+            "n": 728,
+            "sens_1m_cm": 2.57,
+            "acc_vs_plane_cm": 13.58
+          },
+          "high_rot_ge4": {
+            "n": 18,
+            "sens_1m_cm": 13.98,
+            "acc_vs_plane_cm": 29.13
+          }
+        },
+        "bearing_stratification": {
+          "near_epipole_lt12deg": {
+            "n": 441,
+            "acc_vs_plane_cm": 17.23
+          },
+          "off_axis_ge20deg": {
+            "n": 836,
+            "acc_vs_plane_cm": 9.91
+          }
+        }
+      }
+    }
+  }
+}

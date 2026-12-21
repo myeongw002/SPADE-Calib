@@ -324,6 +324,41 @@ The archived 2026-11-07 baseline is **plane-only**. The newer scene-wide + plane
 - docs/legacy_inventory.md — Experiment script inventory
 - docs/migration_plan.md — Future development gates
 
+## Paper Validation & Core Ablation Audit (KITTI 00–10)
+
+Lightweight reproducibility summaries and diagnostic scripts for the 12-condition
+core ablation, `J5_LatentTriD` observability/Schur diagnostic, controlled `EXP-B`
+low-rotation vs high-rotation analysis, and Multi-scale `Uniform` vs `Adaptive DP`
+/ `Effective-N BIC` unit-invariance audit (base solver commit: `1b82b72`, no
+hyperparameter tuning, all 11 KITTI sequences `00–10` preserved including failed
+sequences `01` and `04`).
+
+### Reproducible Commands
+
+```bash
+# 1. Full 12-condition Core Ablation & 12 paired comparisons (reuses existing summary.json)
+python3 scripts/experiments/analyze_core_ablation_12cond.py
+# Input : outputs/eval_core_ablation_af_all11_20261221/summary.json
+# Output: results/paper_audit_20261221/ablation_12cond_per_seq.csv
+#         results/paper_audit_20261221/ablation_12cond_subsets.csv
+#         results/paper_audit_20261221/task1_2_ablation_and_paired.json
+
+# 2. J5 Latent Tri-Depth diagnostic (Schur complement, H1-H5) & controlled EXP-B
+python3 scripts/experiments/diagnose_j5_and_expb_all11.py
+# Input : KITTI 00-10 GLIM + PyCOLMAP + BALM2 caches (same as eval_core_ablation_af_all11.py)
+# Output: results/paper_audit_20261221/task3_4_j5_and_expb_diag.json
+
+# 3. Multi-scale Uniform (K=1,2,4,8,K_dp) vs Adaptive DP + Effective-N BIC unit-invariance check
+python3 scripts/experiments/eval_multiscale_uniform_vs_dp.py
+# Input : KITTI 00-10 GLIM + PyCOLMAP motion pairs
+# Output: results/paper_audit_20261221/task5_multiscale_dp_and_bic.json
+#         results/paper_audit_20261221/task5_multiscale_dp_per_seq.csv
+```
+
+- **Environment / reproducibility audit**: `results/paper_audit_20261221/task6_reproducibility_audit.json`
+  (documents GLIM paths, `KITTI 00` legacy `batch64` 0.1s clock vs `01–10` `batch64_times` `times.txt+1s`, PyCOLMAP `PINHOLE` cameras, and GT isolation to evaluation/oracle diagnostics only).
+- **Strongest & simplest baseline**: `D_MultiHE_Surf_DT` (All 11: `31.37 cm` mean / `2.97 cm` median / `0.138°`; Non-Highway 10: `4.34 cm` / `2.64 cm` / `0.128°`; `<5 cm: 8/11`).
+
 ## Limitations and permissions
 
 Output reproducibility does not prove Extrinsic accuracy or correct physical plane correspondences. Camera masks are not independent of the original SfM depth alignment.

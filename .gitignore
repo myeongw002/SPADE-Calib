@@ -21,7 +21,8 @@ data/*
 !data/README.md
 datasets/
 outputs/
-results/
+results/*
+!results/paper_audit_20261221/
 runs/
 cache/
 artifacts/
