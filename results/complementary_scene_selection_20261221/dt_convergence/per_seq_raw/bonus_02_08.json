@@ -1,0 +1,234 @@
+{
+  "02": {
+    "n_dt_tot": 4883,
+    "rfixed": false,
+    "trials": {
+      "max_nfev_45": {
+        "status": 0,
+        "success": false,
+        "message": "The maximum number of function evaluations is exceeded.",
+        "nfev": 45,
+        "optimality": 0.1330692089014123,
+        "cost_init": 0.4154241931265722,
+        "cost_final": 0.4070794562232023,
+        "cost_ratio": 0.9799127324757723,
+        "res_x": [
+          0.0036107527511560398,
+          -7.152115211683967e-05,
+          -0.00048134191144458483,
+          -0.011883707945693668,
+          0.04812911396661167,
+          0.040942041578840446
+        ],
+        "cand_t_cm": 1.946,
+        "cand_r_deg": 0.062,
+        "cand_xyz_cm": [
+          -1.421,
+          1.267,
+          -0.403
+        ],
+        "delta_t_cm": 6.43
+      },
+      "max_nfev_100": {
+        "status": 2,
+        "success": true,
+        "message": "`ftol` termination condition is satisfied.",
+        "nfev": 55,
+        "optimality": 0.008434176983828721,
+        "cost_init": 0.4154241931265722,
+        "cost_final": 0.40707317216279176,
+        "cost_ratio": 0.979897605623474,
+        "res_x": [
+          0.0035258690710693766,
+          -5.072616521385269e-05,
+          -0.0003621883765052471,
+          -0.012003658005864786,
+          0.04776016222011939,
+          0.040762066258248277
+        ],
+        "cand_t_cm": 1.935,
+        "cand_r_deg": 0.0599,
+        "cand_xyz_cm": [
+          -1.433,
+          1.231,
+          -0.421
+        ],
+        "delta_t_cm": 6.393
+      },
+      "max_nfev_250": {
+        "status": 2,
+        "success": true,
+        "message": "`ftol` termination condition is satisfied.",
+        "nfev": 55,
+        "optimality": 0.008434176983828721,
+        "cost_init": 0.4154241931265722,
+        "cost_final": 0.40707317216279176,
+        "cost_ratio": 0.979897605623474,
+        "res_x": [
+          0.0035258690710693766,
+          -5.072616521385269e-05,
+          -0.0003621883765052471,
+          -0.012003658005864786,
+          0.04776016222011939,
+          0.040762066258248277
+        ],
+        "cand_t_cm": 1.935,
+        "cand_r_deg": 0.0599,
+        "cand_xyz_cm": [
+          -1.433,
+          1.231,
+          -0.421
+        ],
+        "delta_t_cm": 6.393
+      },
+      "jac3pt_ds_0.001": {
+        "status": 2,
+        "success": true,
+        "message": "`ftol` termination condition is satisfied.",
+        "nfev": 29,
+        "cost_init": 0.4154241931265722,
+        "cost_final": 0.4071106026407307,
+        "cand_t_cm": 2.026,
+        "cand_r_deg": 0.0663,
+        "cand_xyz_cm": [
+          -1.848,
+          0.792,
+          -0.249
+        ],
+        "delta_t_cm": 6.283
+      },
+      "jac3pt_ds_0.01": {
+        "status": 2,
+        "success": true,
+        "message": "`ftol` termination condition is satisfied.",
+        "nfev": 57,
+        "cost_init": 0.4154241931265722,
+        "cost_final": 0.40707225836669375,
+        "cand_t_cm": 1.97,
+        "cand_r_deg": 0.0605,
+        "cand_xyz_cm": [
+          -1.44,
+          1.274,
+          -0.426
+        ],
+        "delta_t_cm": 6.424
+      }
+    }
+  },
+  "08": {
+    "n_dt_tot": 6969,
+    "rfixed": false,
+    "trials": {
+      "max_nfev_45": {
+        "status": 0,
+        "success": false,
+        "message": "The maximum number of function evaluations is exceeded.",
+        "nfev": 45,
+        "optimality": 0.020204646658630542,
+        "cost_init": 0.34128261255940207,
+        "cost_final": 0.3350425322695064,
+        "cost_ratio": 0.9817157978160709,
+        "res_x": [
+          0.0043658600957773965,
+          -0.00039533362265330266,
+          0.004004074889791618,
+          -0.00860933355826153,
+          0.03285032890177648,
+          -0.006918783341830785
+        ],
+        "cand_t_cm": 2.661,
+        "cand_r_deg": 0.2441,
+        "cand_xyz_cm": [
+          0.691,
+          2.067,
+          1.526
+        ],
+        "delta_t_cm": 3.466
+      },
+      "max_nfev_100": {
+        "status": 2,
+        "success": true,
+        "message": "`ftol` termination condition is satisfied.",
+        "nfev": 46,
+        "optimality": 0.013348997670911062,
+        "cost_init": 0.34128261255940207,
+        "cost_final": 0.3350425145383883,
+        "cost_ratio": 0.9817157458617155,
+        "res_x": [
+          0.0043663750854668285,
+          -0.00039498301264815277,
+          0.004003857588096727,
+          -0.00860933355834322,
+          0.0328434029188298,
+          -0.006920966059615135
+        ],
+        "cand_t_cm": 2.66,
+        "cand_r_deg": 0.2441,
+        "cand_xyz_cm": [
+          0.691,
+          2.067,
+          1.525
+        ],
+        "delta_t_cm": 3.465
+      },
+      "max_nfev_250": {
+        "status": 2,
+        "success": true,
+        "message": "`ftol` termination condition is satisfied.",
+        "nfev": 46,
+        "optimality": 0.013348997670911062,
+        "cost_init": 0.34128261255940207,
+        "cost_final": 0.3350425145383883,
+        "cost_ratio": 0.9817157458617155,
+        "res_x": [
+          0.0043663750854668285,
+          -0.00039498301264815277,
+          0.004003857588096727,
+          -0.00860933355834322,
+          0.0328434029188298,
+          -0.006920966059615135
+        ],
+        "cand_t_cm": 2.66,
+        "cand_r_deg": 0.2441,
+        "cand_xyz_cm": [
+          0.691,
+          2.067,
+          1.525
+        ],
+        "delta_t_cm": 3.465
+      },
+      "jac3pt_ds_0.001": {
+        "status": 3,
+        "success": true,
+        "message": "`xtol` termination condition is satisfied.",
+        "nfev": 31,
+        "cost_init": 0.34128261255940207,
+        "cost_final": 0.3350476833721429,
+        "cand_t_cm": 2.586,
+        "cand_r_deg": 0.243,
+        "cand_xyz_cm": [
+          0.68,
+          1.989,
+          1.506
+        ],
+        "delta_t_cm": 3.399
+      },
+      "jac3pt_ds_0.01": {
+        "status": 3,
+        "success": true,
+        "message": "`xtol` termination condition is satisfied.",
+        "nfev": 29,
+        "cost_init": 0.34128261255940207,
+        "cost_final": 0.33504293555202447,
+        "cand_t_cm": 2.667,
+        "cand_r_deg": 0.2452,
+        "cand_xyz_cm": [
+          0.665,
+          2.083,
+          1.527
+        ],
+        "delta_t_cm": 3.487
+      }
+    }
+  }
+}

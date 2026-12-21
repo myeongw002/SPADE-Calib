@@ -1,0 +1,7192 @@
+{
+  "seq": "07",
+  "git_commit": "a17f88b",
+  "cache_key": "7e4475687a3afb6c",
+  "n_candidates": 1101,
+  "n_valid_dt": 1101,
+  "n_f_surface": 328,
+  "n_f_unused": 773,
+  "f_surface_source": "computed_from_multi_items",
+  "surface_info": {
+    "n_corresp": 11269,
+    "n_groups": [
+      3682,
+      1183,
+      6404
+    ],
+    "fallback_mode": "normal",
+    "eig_tt": [
+      71538.82287869143,
+      313688.25045282557,
+      471211.38855952397
+    ],
+    "eig_tm": [
+      69678.4624174285,
+      85535.01452700207,
+      400714.25448590855
+    ],
+    "eig_rr": [
+      3160152.6182133816,
+      75073418.90744165,
+      120693051.1495393
+    ],
+    "eig_tm_raw": [
+      696.784624174282,
+      855.3501452700385,
+      4007.1425448591153
+    ],
+    "cond_tm": 5.750905524942796,
+    "eff_rank": 3,
+    "m3_gnd_removed": 6084,
+    "scale_marg_eig_tm": [
+      35403.84172580021,
+      82187.79888515061,
+      263205.32082867564
+    ]
+  },
+  "total_select_time_s": 1.103,
+  "jaccard_vs_C0": {
+    "D0_LEGACY": 0.0,
+    "G0_EDGE_COUNT": 0.0667,
+    "G1_GEOMETRY_DIVERSITY": 0.0213,
+    "G2_DT_DOPT": 0.3333,
+    "G3_DT_EOPT": 0.2973,
+    "SEL_C0_COMP_EOPT": 1.0,
+    "SEL_C1_COMP_DOPT": 0.3333,
+    "SEL_C2_WEAK_DIRECTION": 0.0909,
+    "SEL_C3_COMP_UNUSED": 0.5,
+    "SEL_C4_COMP_ALL": 1.0,
+    "SEL_C5_COMP_MIXED": 0.6552,
+    "SEL_C0_COMP_EOPT_a0.1": 0.4545,
+    "SEL_C1_COMP_DOPT_a0.1": 0.2973,
+    "SEL_C0_COMP_EOPT_a10": 0.4118,
+    "SEL_C1_COMP_DOPT_a10": 0.3714,
+    "SEL_C0_COMP_EOPT_JACB": 0.3714,
+    "R0_SINGLE": 1.0,
+    "R1_GEOMETRY_ONLY": 0.3333,
+    "R2_MULTIHYPOTHESIS": 0.3714,
+    "R3_CONFIDENCE": 0.5,
+    "G0_EDGE_COUNT_NMS": 0.0435,
+    "G2_DT_DOPT_NMS": 0.1707,
+    "G3_DT_EOPT_NMS": 0.1707,
+    "SEL_C0_COMP_EOPT_NMS": 0.2,
+    "SEL_C1_COMP_DOPT_NMS": 0.1707,
+    "SEL_C2_WEAK_DIR_NMS": 0.1429,
+    "SEL_C3_COMP_UNUSED_NMS": 0.1707
+  },
+  "jaccard_vs_D0": {
+    "D0_LEGACY": 1.0,
+    "G0_EDGE_COUNT": 0.0213,
+    "G1_GEOMETRY_DIVERSITY": 0.0,
+    "G2_DT_DOPT": 0.0213,
+    "G3_DT_EOPT": 0.0,
+    "SEL_C0_COMP_EOPT": 0.0,
+    "SEL_C1_COMP_DOPT": 0.0,
+    "SEL_C2_WEAK_DIRECTION": 0.0213,
+    "SEL_C3_COMP_UNUSED": 0.0,
+    "SEL_C4_COMP_ALL": 0.0,
+    "SEL_C5_COMP_MIXED": 0.0,
+    "SEL_C0_COMP_EOPT_a0.1": 0.0,
+    "SEL_C1_COMP_DOPT_a0.1": 0.0,
+    "SEL_C0_COMP_EOPT_a10": 0.0,
+    "SEL_C1_COMP_DOPT_a10": 0.0213,
+    "SEL_C0_COMP_EOPT_JACB": 0.0,
+    "R0_SINGLE": 0.0,
+    "R1_GEOMETRY_ONLY": 0.0213,
+    "R2_MULTIHYPOTHESIS": 0.0213,
+    "R3_CONFIDENCE": 0.0,
+    "G0_EDGE_COUNT_NMS": 0.0213,
+    "G2_DT_DOPT_NMS": 0.0435,
+    "G3_DT_EOPT_NMS": 0.0213,
+    "SEL_C0_COMP_EOPT_NMS": 0.0,
+    "SEL_C1_COMP_DOPT_NMS": 0.0435,
+    "SEL_C2_WEAK_DIR_NMS": 0.0435,
+    "SEL_C3_COMP_UNUSED_NMS": 0.0
+  },
+  "plans": {
+    "D0_LEGACY": {
+      "method": "D0_LEGACY",
+      "selected_frame_ids": [
+        15,
+        61,
+        107,
+        153,
+        200,
+        246,
+        292,
+        338,
+        384,
+        430,
+        476,
+        522,
+        569,
+        615,
+        661,
+        707,
+        753,
+        799,
+        845,
+        891,
+        938,
+        984,
+        1030,
+        1076
+      ],
+      "n_candidates": 1091,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "uniform linspace over [min(15, N//10), N-15]",
+      "fallback_note": "",
+      "select_time_s": 0.0,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 7,
+        "n_in_f_unused": 17,
+        "frac_f_surface": 0.2917,
+        "temporal": {
+          "min_gap": 46,
+          "median_gap": 46.0,
+          "span": 1061,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          75296.3433,
+          82092.2191,
+          191106.9286
+        ],
+        "dt_only_cond_tm": 2.54,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 34.7054,
+        "joint_eig_tm": [
+          177243.4659,
+          262393.9383,
+          581893.1414
+        ],
+        "joint_cond_tm": 3.28,
+        "joint_eff_rank": 3,
+        "joint_logdet": 37.8369
+      }
+    },
+    "G0_EDGE_COUNT": {
+      "method": "G0_EDGE_COUNT",
+      "selected_frame_ids": [
+        592,
+        591,
+        726,
+        727,
+        728,
+        724,
+        725,
+        730,
+        729,
+        723,
+        731,
+        722,
+        593,
+        228,
+        596,
+        721,
+        1018,
+        720,
+        153,
+        1019,
+        152,
+        597,
+        732,
+        86
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "top n_active_dt",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 592,
+          "score": 580.0
+        },
+        {
+          "step": 1,
+          "frame_id": 591,
+          "score": 565.0
+        },
+        {
+          "step": 2,
+          "frame_id": 726,
+          "score": 529.0
+        },
+        {
+          "step": 3,
+          "frame_id": 727,
+          "score": 526.0
+        },
+        {
+          "step": 4,
+          "frame_id": 728,
+          "score": 526.0
+        },
+        {
+          "step": 5,
+          "frame_id": 724,
+          "score": 526.0
+        },
+        {
+          "step": 6,
+          "frame_id": 725,
+          "score": 522.0
+        },
+        {
+          "step": 7,
+          "frame_id": 730,
+          "score": 521.0
+        },
+        {
+          "step": 8,
+          "frame_id": 729,
+          "score": 516.0
+        },
+        {
+          "step": 9,
+          "frame_id": 723,
+          "score": 516.0
+        },
+        {
+          "step": 10,
+          "frame_id": 731,
+          "score": 509.0
+        },
+        {
+          "step": 11,
+          "frame_id": 722,
+          "score": 508.0
+        },
+        {
+          "step": 12,
+          "frame_id": 593,
+          "score": 505.0
+        },
+        {
+          "step": 13,
+          "frame_id": 228,
+          "score": 505.0
+        },
+        {
+          "step": 14,
+          "frame_id": 596,
+          "score": 503.0
+        },
+        {
+          "step": 15,
+          "frame_id": 721,
+          "score": 500.0
+        },
+        {
+          "step": 16,
+          "frame_id": 1018,
+          "score": 497.0
+        },
+        {
+          "step": 17,
+          "frame_id": 720,
+          "score": 493.0
+        },
+        {
+          "step": 18,
+          "frame_id": 153,
+          "score": 491.0
+        },
+        {
+          "step": 19,
+          "frame_id": 1019,
+          "score": 488.0
+        },
+        {
+          "step": 20,
+          "frame_id": 152,
+          "score": 488.0
+        },
+        {
+          "step": 21,
+          "frame_id": 597,
+          "score": 487.0
+        },
+        {
+          "step": 22,
+          "frame_id": 732,
+          "score": 486.0
+        },
+        {
+          "step": 23,
+          "frame_id": 86,
+          "score": 480.0
+        }
+      ],
+      "select_time_s": 0.0006,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 3,
+        "n_in_f_unused": 21,
+        "frac_f_surface": 0.125,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 1.0,
+          "span": 933,
+          "pct_gap_le_5": 0.7826
+        },
+        "dt_only_eig_tm": [
+          110213.0243,
+          122348.1473,
+          186748.1311
+        ],
+        "dt_only_cond_tm": 1.69,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 35.4623,
+        "joint_eig_tm": [
+          212945.5117,
+          259523.7069,
+          604464.2279
+        ],
+        "joint_cond_tm": 2.84,
+        "joint_eff_rank": 3,
+        "joint_logdet": 38.0475
+      }
+    },
+    "G1_GEOMETRY_DIVERSITY": {
+      "method": "G1_GEOMETRY_DIVERSITY",
+      "selected_frame_ids": [
+        441,
+        234,
+        1026,
+        75,
+        592,
+        775,
+        150,
+        1094,
+        931,
+        854,
+        513,
+        354,
+        693,
+        474,
+        630,
+        10,
+        193,
+        111,
+        983,
+        281,
+        550,
+        809,
+        401,
+        43
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "quality * (0.6 * feat_div + 0.4) * (1 - exp(-|dt|/25))",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 441,
+          "score": 0.7693947480563437
+        },
+        {
+          "step": 1,
+          "frame_id": 234,
+          "score": 0.4447122432697073
+        },
+        {
+          "step": 2,
+          "frame_id": 1026,
+          "score": 0.38787560026816154
+        },
+        {
+          "step": 3,
+          "frame_id": 75,
+          "score": 0.3617523809480902
+        },
+        {
+          "step": 4,
+          "frame_id": 592,
+          "score": 0.35878160334706416
+        },
+        {
+          "step": 5,
+          "frame_id": 775,
+          "score": 0.34955781644631884
+        },
+        {
+          "step": 6,
+          "frame_id": 150,
+          "score": 0.34011078403969286
+        },
+        {
+          "step": 7,
+          "frame_id": 1094,
+          "score": 0.33759820572967436
+        },
+        {
+          "step": 8,
+          "frame_id": 931,
+          "score": 0.3168927571172586
+        },
+        {
+          "step": 9,
+          "frame_id": 854,
+          "score": 0.31385946924095454
+        },
+        {
+          "step": 10,
+          "frame_id": 513,
+          "score": 0.3085150838550455
+        },
+        {
+          "step": 11,
+          "frame_id": 354,
+          "score": 0.2778815329101002
+        },
+        {
+          "step": 12,
+          "frame_id": 693,
+          "score": 0.26623959929230506
+        },
+        {
+          "step": 13,
+          "frame_id": 474,
+          "score": 0.26543584452758495
+        },
+        {
+          "step": 14,
+          "frame_id": 630,
+          "score": 0.265280253364115
+        },
+        {
+          "step": 15,
+          "frame_id": 10,
+          "score": 0.2575470061996379
+        },
+        {
+          "step": 16,
+          "frame_id": 193,
+          "score": 0.2573328434415849
+        },
+        {
+          "step": 17,
+          "frame_id": 111,
+          "score": 0.24708316288414767
+        },
+        {
+          "step": 18,
+          "frame_id": 983,
+          "score": 0.2457308456363607
+        },
+        {
+          "step": 19,
+          "frame_id": 281,
+          "score": 0.2392978609837819
+        },
+        {
+          "step": 20,
+          "frame_id": 550,
+          "score": 0.23818928741245035
+        },
+        {
+          "step": 21,
+          "frame_id": 809,
+          "score": 0.23390153977298406
+        },
+        {
+          "step": 22,
+          "frame_id": 401,
+          "score": 0.21794250380171737
+        },
+        {
+          "step": 23,
+          "frame_id": 43,
+          "score": 0.21702012379645988
+        }
+      ],
+      "select_time_s": 0.0021,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 7,
+        "n_in_f_unused": 17,
+        "frac_f_surface": 0.2917,
+        "temporal": {
+          "min_gap": 32,
+          "median_gap": 42.0,
+          "span": 1084,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          101289.975,
+          126891.4091,
+          231921.4037
+        ],
+        "dt_only_cond_tm": 2.29,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 35.631,
+        "joint_eig_tm": [
+          234476.1089,
+          296489.1264,
+          640860.116
+        ],
+        "joint_cond_tm": 2.73,
+        "joint_eff_rank": 3,
+        "joint_logdet": 38.3354
+      }
+    },
+    "G2_DT_DOPT": {
+      "method": "G2_DT_DOPT",
+      "selected_frame_ids": [
+        1016,
+        872,
+        1015,
+        1018,
+        591,
+        379,
+        1014,
+        1025,
+        871,
+        443,
+        870,
+        140,
+        228,
+        696,
+        1020,
+        852,
+        292,
+        51,
+        538,
+        432,
+        1013,
+        854,
+        139,
+        873
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "DT-only Schur logdet(H_t + 1e-06*I) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 1016,
+          "primary": 28.62800406130552,
+          "lam_min": 8962.359673950872,
+          "logdet": 28.62800406130552,
+          "trace": 44891.19526666094,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 872,
+          "primary": 31.144381512645815,
+          "lam_min": 20123.916738311553,
+          "logdet": 31.144381512645815,
+          "trace": 114692.60726934469,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 1015,
+          "primary": 32.621272684245874,
+          "lam_min": 33468.67102634805,
+          "logdet": 32.621272684245874,
+          "trace": 175677.40432197077,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1018,
+          "primary": 33.3486585171964,
+          "lam_min": 46271.57482479964,
+          "logdet": 33.3486585171964,
+          "trace": 218024.76365961332,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 591,
+          "primary": 33.894079064717154,
+          "lam_min": 59342.35308476738,
+          "logdet": 33.894079064717154,
+          "trace": 255551.36064478435,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 379,
+          "primary": 34.37481965506224,
+          "lam_min": 74862.04528083844,
+          "logdet": 34.37481965506224,
+          "trace": 296253.0934227612,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 1014,
+          "primary": 34.78320855605175,
+          "lam_min": 85223.58895395113,
+          "logdet": 34.78320855605175,
+          "trace": 337915.9381698492,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 1025,
+          "primary": 35.12597844446061,
+          "lam_min": 94766.65274515424,
+          "logdet": 35.12597844446061,
+          "trace": 383640.1638562627,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 871,
+          "primary": 35.4596012726026,
+          "lam_min": 98987.22805098702,
+          "logdet": 35.4596012726026,
+          "trace": 440040.990947569,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 443,
+          "primary": 35.749254056085036,
+          "lam_min": 114202.90801915182,
+          "logdet": 35.749254056085036,
+          "trace": 477013.623085125,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 870,
+          "primary": 35.99593567291441,
+          "lam_min": 118631.90908195544,
+          "logdet": 35.99593567291441,
+          "trace": 525938.9377106957,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 140,
+          "primary": 36.227574509300794,
+          "lam_min": 125165.48945703736,
+          "logdet": 36.227574509300794,
+          "trace": 573266.8861100709,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 228,
+          "primary": 36.429699335639896,
+          "lam_min": 137531.4038727418,
+          "logdet": 36.429699335639896,
+          "trace": 609422.6501912199,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 696,
+          "primary": 36.6104002670417,
+          "lam_min": 147768.7568395351,
+          "logdet": 36.6104002670417,
+          "trace": 639617.3132535004,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 1020,
+          "primary": 36.77883379155238,
+          "lam_min": 157310.95178024986,
+          "logdet": 36.77883379155238,
+          "trace": 674018.8346506904,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 852,
+          "primary": 36.93635600800274,
+          "lam_min": 167712.2311023842,
+          "logdet": 36.93635600800274,
+          "trace": 710930.255417676,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 292,
+          "primary": 37.08493619789408,
+          "lam_min": 171820.81634293235,
+          "logdet": 37.08493619789408,
+          "trace": 750138.1240064425,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 51,
+          "primary": 37.22544391926256,
+          "lam_min": 182637.54081992627,
+          "logdet": 37.22544391926256,
+          "trace": 781543.4168669211,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 538,
+          "primary": 37.3609172388532,
+          "lam_min": 193108.55318991668,
+          "logdet": 37.3609172388532,
+          "trace": 819875.9528025936,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 432,
+          "primary": 37.486752968686886,
+          "lam_min": 202410.0535167788,
+          "logdet": 37.486752968686886,
+          "trace": 852712.7956770739,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 1013,
+          "primary": 37.60645803805237,
+          "lam_min": 210329.75955059504,
+          "logdet": 37.60645803805237,
+          "trace": 884823.4242358229,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 854,
+          "primary": 37.72164646186347,
+          "lam_min": 216970.3877202098,
+          "logdet": 37.72164646186347,
+          "trace": 922549.337456022,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 139,
+          "primary": 37.83241370402722,
+          "lam_min": 221089.04587564242,
+          "logdet": 37.83241370402722,
+          "trace": 960074.3651055748,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 873,
+          "primary": 37.938153720156855,
+          "lam_min": 225625.77608208414,
+          "logdet": 37.938153720156855,
+          "trace": 1003788.0170709663,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0356,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 9,
+        "n_in_f_unused": 15,
+        "frac_f_surface": 0.375,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 11.0,
+          "span": 974,
+          "pct_gap_le_5": 0.4783
+        },
+        "dt_only_eig_tm": [
+          225625.7761,
+          252470.8434,
+          525691.3975
+        ],
+        "dt_only_cond_tm": 2.33,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.9382,
+        "joint_eig_tm": [
+          369294.3501,
+          593979.7931,
+          895689.2359
+        ],
+        "joint_cond_tm": 2.43,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.8193
+      }
+    },
+    "G3_DT_EOPT": {
+      "method": "G3_DT_EOPT",
+      "selected_frame_ids": [
+        1016,
+        852,
+        1018,
+        1015,
+        591,
+        379,
+        696,
+        1014,
+        432,
+        589,
+        694,
+        1017,
+        45,
+        825,
+        1020,
+        378,
+        50,
+        872,
+        443,
+        48,
+        1019,
+        51,
+        695,
+        43
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "DT-only Schur lambda_min(H_t) [D-opt warmup; min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 1016,
+          "primary": 8962.359673950872,
+          "lam_min": 8962.359673950872,
+          "logdet": 28.62800406130552,
+          "trace": 44891.19526666094,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 852,
+          "primary": 22443.976875807526,
+          "lam_min": 22443.976875807526,
+          "logdet": 30.73383105622127,
+          "trace": 87552.4941630673,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 1018,
+          "primary": 34850.080615586776,
+          "lam_min": 34850.080615586776,
+          "logdet": 31.87818296674543,
+          "trace": 126377.739969394,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1015,
+          "primary": 45936.7848303307,
+          "lam_min": 45936.7848303307,
+          "logdet": 32.84911056921463,
+          "trace": 175392.1487005334,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 591,
+          "primary": 59406.07805609908,
+          "lam_min": 59406.07805609908,
+          "logdet": 33.46212219833474,
+          "trace": 213645.47757188647,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 379,
+          "primary": 72764.69986735536,
+          "lam_min": 72764.69986735536,
+          "logdet": 34.06680633560862,
+          "trace": 259063.1747677583,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 696,
+          "primary": 86060.77006849296,
+          "lam_min": 86060.77006849296,
+          "logdet": 34.39125204812574,
+          "trace": 286954.56766011624,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 1014,
+          "primary": 97334.88727662957,
+          "lam_min": 97334.88727662957,
+          "logdet": 34.75527230878507,
+          "trace": 324612.6593835136,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 432,
+          "primary": 107004.94165276347,
+          "lam_min": 107004.94165276347,
+          "logdet": 35.05121305206817,
+          "trace": 358506.57711046154,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 589,
+          "primary": 116860.01541143768,
+          "lam_min": 116860.01541143768,
+          "logdet": 35.26427500298785,
+          "trace": 384407.0655851647,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 694,
+          "primary": 126739.80510573859,
+          "lam_min": 126739.80510573859,
+          "logdet": 35.446848972295264,
+          "trace": 407551.6919345491,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 1017,
+          "primary": 135827.306570348,
+          "lam_min": 135827.306570348,
+          "logdet": 35.64490654929207,
+          "trace": 435317.3984187833,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 45,
+          "primary": 144615.983013831,
+          "lam_min": 144615.983013831,
+          "logdet": 35.82865576752437,
+          "trace": 462613.2435692823,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 825,
+          "primary": 154106.62003147302,
+          "lam_min": 154106.62003147302,
+          "logdet": 36.03273134759658,
+          "trace": 494833.8388596388,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 1020,
+          "primary": 164592.29963452072,
+          "lam_min": 164592.29963452072,
+          "logdet": 36.227894229224006,
+          "trace": 528465.3642233443,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 378,
+          "primary": 174303.3127170503,
+          "lam_min": 174303.3127170503,
+          "logdet": 36.38521874372412,
+          "trace": 556659.7587254714,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 50,
+          "primary": 184137.30156906982,
+          "lam_min": 184137.30156906982,
+          "logdet": 36.531563843179015,
+          "trace": 584322.9517766046,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 872,
+          "primary": 192847.76175781843,
+          "lam_min": 192847.76175781843,
+          "logdet": 36.873733272095286,
+          "trace": 662814.585714916,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 443,
+          "primary": 204735.41465655764,
+          "lam_min": 204735.41465655764,
+          "logdet": 37.03679029737391,
+          "trace": 697668.4342042606,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 48,
+          "primary": 215712.55738060092,
+          "lam_min": 215712.55738060092,
+          "logdet": 37.15446726289945,
+          "trace": 723956.8267515455,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 1019,
+          "primary": 226081.3284834901,
+          "lam_min": 226081.3284834901,
+          "logdet": 37.268710904390815,
+          "trace": 751783.5468490061,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 51,
+          "primary": 235816.9877831345,
+          "lam_min": 235816.9877831345,
+          "logdet": 37.392261000388345,
+          "trace": 782755.439323874,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 695,
+          "primary": 244721.19089441397,
+          "lam_min": 244721.19089441397,
+          "logdet": 37.47416216031109,
+          "trace": 803437.1323838929,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 43,
+          "primary": 252864.3655752233,
+          "lam_min": 252864.3655752233,
+          "logdet": 37.56271518923538,
+          "trace": 826770.7505341421,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.036,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 9,
+        "n_in_f_unused": 15,
+        "frac_f_surface": 0.375,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 2.0,
+          "span": 977,
+          "pct_gap_le_5": 0.6087
+        },
+        "dt_only_eig_tm": [
+          252864.3656,
+          255558.5037,
+          318347.8813
+        ],
+        "dt_only_cond_tm": 1.26,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.5627,
+        "joint_eig_tm": [
+          384960.9109,
+          397522.1167,
+          830376.8065
+        ],
+        "joint_cond_tm": 2.16,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.3835
+      }
+    },
+    "SEL_C0_COMP_EOPT": {
+      "method": "SEL_C0_COMP_EOPT",
+      "selected_frame_ids": [
+        872,
+        228,
+        379,
+        1016,
+        1015,
+        236,
+        443,
+        538,
+        1018,
+        378,
+        235,
+        1002,
+        1014,
+        51,
+        41,
+        229,
+        442,
+        852,
+        40,
+        591,
+        377,
+        234,
+        104,
+        1003
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 94737.15436707076,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 228,
+          "primary": 118271.2375351538,
+          "lam_min": 118271.2375351538,
+          "logdet": 36.60779711466112,
+          "trace": 749637.0264523118,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 379,
+          "primary": 143343.67204785737,
+          "lam_min": 143343.67204785737,
+          "logdet": 36.91488970097331,
+          "trace": 805766.6588261204,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1016,
+          "primary": 166602.42310606004,
+          "lam_min": 166602.42310606004,
+          "logdet": 37.28364344981843,
+          "trace": 881455.8565362358,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 1015,
+          "primary": 188299.8499964409,
+          "lam_min": 188299.8499964409,
+          "logdet": 37.60805728790591,
+          "trace": 959137.669854265,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 236,
+          "primary": 206889.30739750064,
+          "lam_min": 206889.30739750064,
+          "logdet": 37.80281765023999,
+          "trace": 1010206.3883875709,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 443,
+          "primary": 222847.64947649487,
+          "lam_min": 222847.64947649487,
+          "logdet": 37.953314038633785,
+          "trace": 1048102.1890419371,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 538,
+          "primary": 240435.55414413873,
+          "lam_min": 240435.55414413873,
+          "logdet": 38.12765566586994,
+          "trace": 1099867.012268715,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 1018,
+          "primary": 255894.79840795352,
+          "lam_min": 255894.79840795352,
+          "logdet": 38.30125568402518,
+          "trace": 1157256.6259185288,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 378,
+          "primary": 270162.09646982135,
+          "lam_min": 270162.09646982135,
+          "logdet": 38.40249037697881,
+          "trace": 1191695.8708339825,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 235,
+          "primary": 282313.37591457326,
+          "lam_min": 282313.37591457326,
+          "logdet": 38.52434592819527,
+          "trace": 1233777.6001316663,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 1002,
+          "primary": 294394.04732180474,
+          "lam_min": 294394.04732180474,
+          "logdet": 38.639534870110744,
+          "trace": 1274179.3109399795,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 1014,
+          "primary": 307624.9259251193,
+          "lam_min": 307624.9259251193,
+          "logdet": 38.76821030700911,
+          "trace": 1325074.551931846,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 51,
+          "primary": 319754.75868521025,
+          "lam_min": 319754.75868521025,
+          "logdet": 38.85772844418388,
+          "trace": 1360154.609782448,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 41,
+          "primary": 332992.179167599,
+          "lam_min": 332992.179167599,
+          "logdet": 38.928303712120126,
+          "trace": 1389506.3084827196,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 229,
+          "primary": 344027.37767219543,
+          "lam_min": 344027.37767219543,
+          "logdet": 39.002308520557634,
+          "trace": 1419296.203372959,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 442,
+          "primary": 354313.56369615335,
+          "lam_min": 354313.56369615335,
+          "logdet": 39.07329434840534,
+          "trace": 1449659.0535677657,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 852,
+          "primary": 364407.27586471837,
+          "lam_min": 364407.27586471837,
+          "logdet": 39.16994222132409,
+          "trace": 1491490.133383281,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 40,
+          "primary": 375913.87585819367,
+          "lam_min": 375913.87585819367,
+          "logdet": 39.226813031596514,
+          "trace": 1517850.6070982646,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 591,
+          "primary": 385785.74259232974,
+          "lam_min": 385785.74259232974,
+          "logdet": 39.30588464345763,
+          "trace": 1555905.7553841495,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 377,
+          "primary": 396161.35920521285,
+          "lam_min": 396161.35920521285,
+          "logdet": 39.365178018952406,
+          "trace": 1584339.005561782,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 234,
+          "primary": 405676.8128729227,
+          "lam_min": 405676.8128729227,
+          "logdet": 39.43347458604338,
+          "trace": 1617111.3446799554,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 104,
+          "primary": 416051.5633099649,
+          "lam_min": 416051.5633099649,
+          "logdet": 39.481897949444274,
+          "trace": 1640152.0809671462,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1003,
+          "primary": 426232.41033486853,
+          "lam_min": 426232.41033486853,
+          "logdet": 39.57734487917402,
+          "trace": 1687243.3309250663,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0365,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 8,
+        "n_in_f_unused": 16,
+        "frac_f_surface": 0.3333,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 5.0,
+          "span": 978,
+          "pct_gap_le_5": 0.5217
+        },
+        "dt_only_eig_tm": [
+          196154.8752,
+          255899.2725,
+          368809.9777
+        ],
+        "dt_only_cond_tm": 1.88,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.4572,
+        "joint_eig_tm": [
+          426232.4103,
+          441699.7276,
+          819311.193
+        ],
+        "joint_cond_tm": 1.92,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.5773
+      }
+    },
+    "SEL_C1_COMP_DOPT": {
+      "method": "SEL_C1_COMP_DOPT",
+      "selected_frame_ids": [
+        872,
+        1015,
+        1016,
+        871,
+        1025,
+        379,
+        140,
+        870,
+        228,
+        1018,
+        1003,
+        873,
+        1014,
+        538,
+        139,
+        236,
+        443,
+        928,
+        1026,
+        194,
+        852,
+        1032,
+        31,
+        1020
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): Schur logdet(H_t + 1e-06*I) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 36.187191519700484,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 1015,
+          "primary": 36.70202599320224,
+          "lam_min": 117997.73205309194,
+          "logdet": 36.70202599320224,
+          "trace": 768381.0274344261,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 1016,
+          "primary": 37.06880922193962,
+          "lam_min": 138038.42508853506,
+          "logdet": 37.06880922193962,
+          "trace": 841021.1639152798,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 871,
+          "primary": 37.370798704508665,
+          "lam_min": 146093.13931485053,
+          "logdet": 37.370798704508665,
+          "trace": 926897.0226279194,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 1025,
+          "primary": 37.64610899185513,
+          "lam_min": 154955.80057293034,
+          "logdet": 37.64610899185513,
+          "trace": 996166.4428979985,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 379,
+          "primary": 37.88642630748118,
+          "lam_min": 183041.54724943056,
+          "logdet": 37.88642630748118,
+          "trace": 1052736.4719317616,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 140,
+          "primary": 38.095954488851135,
+          "lam_min": 191364.06595618362,
+          "logdet": 38.095954488851135,
+          "trace": 1116045.7356224684,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 870,
+          "primary": 38.28159773453248,
+          "lam_min": 197219.96206055488,
+          "logdet": 38.28159773453248,
+          "trace": 1192797.1653669528,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 228,
+          "primary": 38.45665039774462,
+          "lam_min": 217672.2014022744,
+          "logdet": 38.45665039774462,
+          "trace": 1245742.539862182,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 1018,
+          "primary": 38.608042583462336,
+          "lam_min": 232834.94115944864,
+          "logdet": 38.608042583462336,
+          "trace": 1299519.2865875827,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 1003,
+          "primary": 38.74531462033065,
+          "lam_min": 245058.82901281916,
+          "logdet": 38.74531462033065,
+          "trace": 1350000.3008605996,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 873,
+          "primary": 38.87799208913583,
+          "lam_min": 251524.2217000481,
+          "logdet": 38.87799208913583,
+          "trace": 1408196.774476041,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 1014,
+          "primary": 38.99585496253091,
+          "lam_min": 264381.1171898847,
+          "logdet": 38.99585496253091,
+          "trace": 1456784.6226011505,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 538,
+          "primary": 39.10786194147923,
+          "lam_min": 278229.9313073403,
+          "logdet": 39.10786194147923,
+          "trace": 1503198.9190797717,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 139,
+          "primary": 39.20936699111819,
+          "lam_min": 284330.77690707747,
+          "logdet": 39.20936699111819,
+          "trace": 1551668.1025377903,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 236,
+          "primary": 39.30542413803665,
+          "lam_min": 297729.3959855682,
+          "logdet": 39.30542413803665,
+          "trace": 1593644.0321305343,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 443,
+          "primary": 39.39482985431996,
+          "lam_min": 315864.20064998535,
+          "logdet": 39.39482985431996,
+          "trace": 1629204.2890659785,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 928,
+          "primary": 39.48067488365203,
+          "lam_min": 324534.7783863575,
+          "logdet": 39.48067488365203,
+          "trace": 1674004.0389607446,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 1026,
+          "primary": 39.56215984228438,
+          "lam_min": 329641.11614147853,
+          "logdet": 39.56215984228438,
+          "trace": 1717712.1004139069,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 194,
+          "primary": 39.63828798468529,
+          "lam_min": 334841.7312378414,
+          "logdet": 39.63828798468529,
+          "trace": 1761328.3139538546,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 852,
+          "primary": 39.7119710337716,
+          "lam_min": 345362.17783593363,
+          "logdet": 39.7119710337716,
+          "trace": 1801237.0549556776,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 1032,
+          "primary": 39.78151772965843,
+          "lam_min": 349887.5589163441,
+          "logdet": 39.78151772965843,
+          "trace": 1842185.657898047,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 31,
+          "primary": 39.848763942857,
+          "lam_min": 352232.2310962565,
+          "logdet": 39.848763942857,
+          "trace": 1888785.6930181452,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1020,
+          "primary": 39.91459991877478,
+          "lam_min": 361683.510062537,
+          "logdet": 39.91459991877478,
+          "trace": 1927041.5644164807,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0369,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 9,
+        "n_in_f_unused": 15,
+        "frac_f_surface": 0.375,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 8.0,
+          "span": 1001,
+          "pct_gap_le_5": 0.4348
+        },
+        "dt_only_eig_tm": [
+          200893.0542,
+          217527.2134,
+          599318.6349
+        ],
+        "dt_only_cond_tm": 2.98,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.8042,
+        "joint_eig_tm": [
+          361683.5101,
+          659985.8596,
+          905372.1948
+        ],
+        "joint_cond_tm": 2.5,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.9146
+      }
+    },
+    "SEL_C2_WEAK_DIRECTION": {
+      "method": "SEL_C2_WEAK_DIRECTION",
+      "selected_frame_ids": [
+        872,
+        1025,
+        871,
+        140,
+        873,
+        1026,
+        870,
+        1032,
+        874,
+        1003,
+        194,
+        1036,
+        31,
+        292,
+        32,
+        1033,
+        875,
+        1028,
+        876,
+        1024,
+        1027,
+        538,
+        1034,
+        1016
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): lambda_min(V_w^T H_t V_w) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 117723.03568245482,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 1025,
+          "primary": 152523.57551706783,
+          "lam_min": 104065.93525055659,
+          "logdet": 36.644033351464586,
+          "trace": 763020.0662697793,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 871,
+          "primary": 185250.18102787304,
+          "lam_min": 110072.30459380239,
+          "logdet": 36.960185191364545,
+          "trace": 849027.1053742941,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 140,
+          "primary": 217094.9824782074,
+          "lam_min": 119253.55001046143,
+          "logdet": 37.27670075620826,
+          "trace": 918230.4935302233,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 873,
+          "primary": 246694.7908242315,
+          "lam_min": 126382.19261711162,
+          "logdet": 37.494937937028254,
+          "trace": 982688.8329950657,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 1026,
+          "primary": 274753.9588594675,
+          "lam_min": 133477.3033133944,
+          "logdet": 37.704118638216485,
+          "trace": 1038927.1214474378,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 870,
+          "primary": 302827.1911079503,
+          "lam_min": 139057.93892457697,
+          "logdet": 37.88774871486489,
+          "trace": 1113063.3265862993,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 1032,
+          "primary": 330140.94652503653,
+          "lam_min": 145211.9580570342,
+          "logdet": 38.05269228066723,
+          "trace": 1163607.1592895202,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 874,
+          "primary": 355532.19764545903,
+          "lam_min": 149107.24798877115,
+          "logdet": 38.167117459589726,
+          "trace": 1209070.8135654158,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 1003,
+          "primary": 381433.5608146823,
+          "lam_min": 163387.22448735824,
+          "logdet": 38.35314765472454,
+          "trace": 1263512.2330841785,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 194,
+          "primary": 405946.67787303793,
+          "lam_min": 170933.90096950516,
+          "logdet": 38.478729093278986,
+          "trace": 1311775.2382108986,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 1036,
+          "primary": 430294.3444320835,
+          "lam_min": 174547.2736090012,
+          "logdet": 38.58111790607765,
+          "trace": 1352840.7376283226,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 31,
+          "primary": 454876.54882255365,
+          "lam_min": 176984.82083672355,
+          "logdet": 38.668541447706644,
+          "trace": 1399620.4994933596,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 292,
+          "primary": 478701.89977554895,
+          "lam_min": 179725.4919778337,
+          "logdet": 38.758866273667046,
+          "trace": 1440820.2800895344,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 32,
+          "primary": 502387.99351791205,
+          "lam_min": 184415.29275519526,
+          "logdet": 38.843936888744906,
+          "trace": 1482131.893880867,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 1033,
+          "primary": 525684.9900178718,
+          "lam_min": 190042.9519441449,
+          "logdet": 38.93581064739097,
+          "trace": 1521994.8972129803,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 875,
+          "primary": 549112.929646354,
+          "lam_min": 193376.75696508604,
+          "logdet": 39.00633947098848,
+          "trace": 1560703.3342413334,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 1028,
+          "primary": 572462.445481943,
+          "lam_min": 197860.06232371496,
+          "logdet": 39.09017349493241,
+          "trace": 1601334.0151739134,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 876,
+          "primary": 595743.770206172,
+          "lam_min": 201800.32493978666,
+          "logdet": 39.15827816736908,
+          "trace": 1639642.7683482892,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 1024,
+          "primary": 618852.9902039203,
+          "lam_min": 208335.496459472,
+          "logdet": 39.24277941648038,
+          "trace": 1679834.1419814094,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 1027,
+          "primary": 641367.9130006018,
+          "lam_min": 213629.00551174922,
+          "logdet": 39.318635715424186,
+          "trace": 1719260.8852346563,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 538,
+          "primary": 663547.8217777752,
+          "lam_min": 227255.98287317852,
+          "logdet": 39.418744698836235,
+          "trace": 1763029.6914719082,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 1034,
+          "primary": 685890.4071543331,
+          "lam_min": 232170.03023332407,
+          "logdet": 39.484457486213316,
+          "trace": 1799249.8508706298,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1016,
+          "primary": 707850.7620166072,
+          "lam_min": 250168.59521043763,
+          "logdet": 39.61308479939207,
+          "trace": 1857289.6656988102,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0353,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 12,
+        "n_in_f_unused": 12,
+        "frac_f_surface": 0.5,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 1.0,
+          "span": 1005,
+          "pct_gap_le_5": 0.6522
+        },
+        "dt_only_eig_tm": [
+          117805.4899,
+          160025.2307,
+          693835.6291
+        ],
+        "dt_only_cond_tm": 5.89,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.1099,
+        "joint_eig_tm": [
+          250168.5952,
+          721743.0746,
+          885377.9959
+        ],
+        "joint_cond_tm": 3.54,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.6131
+      }
+    },
+    "SEL_C3_COMP_UNUSED": {
+      "method": "SEL_C3_COMP_UNUSED",
+      "selected_frame_ids": [
+        538,
+        1016,
+        928,
+        379,
+        139,
+        1018,
+        235,
+        443,
+        179,
+        228,
+        1014,
+        102,
+        104,
+        224,
+        377,
+        1002,
+        591,
+        442,
+        929,
+        41,
+        619,
+        51,
+        229,
+        1022
+      ],
+      "n_candidates": 773,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "F_unused only; H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 538,
+          "primary": 92514.17306481376,
+          "lam_min": 92514.17306481376,
+          "logdet": 35.926184035346694,
+          "trace": 619977.690850084,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 1016,
+          "primary": 116120.69889611067,
+          "lam_min": 116120.69889611067,
+          "logdet": 36.42424605869135,
+          "trace": 699410.516928634,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 928,
+          "primary": 133565.12707680964,
+          "lam_min": 133565.12707680964,
+          "logdet": 36.73160568866345,
+          "trace": 758741.9046192977,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 379,
+          "primary": 149889.6899128615,
+          "lam_min": 149889.6899128615,
+          "logdet": 37.04247348157602,
+          "trace": 816785.5122521555,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 139,
+          "primary": 170093.25961189566,
+          "lam_min": 170093.25961189566,
+          "logdet": 37.30010933936886,
+          "trace": 879639.3024038826,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 1018,
+          "primary": 186486.47692603868,
+          "lam_min": 186486.47692603868,
+          "logdet": 37.52856550374749,
+          "trace": 940560.0175385827,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 235,
+          "primary": 200278.232147783,
+          "lam_min": 200278.232147783,
+          "logdet": 37.71690281391512,
+          "trace": 988072.9412608407,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 443,
+          "primary": 214640.15513922193,
+          "lam_min": 214640.15513922193,
+          "logdet": 37.86652188144734,
+          "trace": 1025806.3264179878,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 179,
+          "primary": 228814.7875082392,
+          "lam_min": 228814.7875082392,
+          "logdet": 38.031242382392264,
+          "trace": 1072964.3736389596,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 228,
+          "primary": 243301.88994991235,
+          "lam_min": 243301.88994991235,
+          "logdet": 38.202958260872904,
+          "trace": 1125888.7829590673,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 1014,
+          "primary": 259331.70374057462,
+          "lam_min": 259331.70374057462,
+          "logdet": 38.346102586264685,
+          "trace": 1177391.6363714722,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 102,
+          "primary": 271111.2847949743,
+          "lam_min": 271111.2847949743,
+          "logdet": 38.449663312935485,
+          "trace": 1214275.9487921153,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 104,
+          "primary": 282681.8258291761,
+          "lam_min": 282681.8258291761,
+          "logdet": 38.52821468921593,
+          "trace": 1240254.6582806786,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 224,
+          "primary": 293231.8606621517,
+          "lam_min": 293231.8606621517,
+          "logdet": 38.62593390121502,
+          "trace": 1275313.1020354885,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 377,
+          "primary": 304041.08858589444,
+          "lam_min": 304041.08858589444,
+          "logdet": 38.708459948173726,
+          "trace": 1305791.110476457,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 1002,
+          "primary": 314218.44931792223,
+          "lam_min": 314218.44931792223,
+          "logdet": 38.80419046624648,
+          "trace": 1343274.3044757266,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 591,
+          "primary": 324239.70545493485,
+          "lam_min": 324239.70545493485,
+          "logdet": 38.89762198945496,
+          "trace": 1382372.2495031222,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 442,
+          "primary": 334302.9955399928,
+          "lam_min": 334302.9955399928,
+          "logdet": 38.96874146082291,
+          "trace": 1412368.6331985903,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 929,
+          "primary": 344104.22449425794,
+          "lam_min": 344104.22449425794,
+          "logdet": 39.062249742393504,
+          "trace": 1452578.344807568,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 41,
+          "primary": 355142.331553143,
+          "lam_min": 355142.331553143,
+          "logdet": 39.12526377249673,
+          "trace": 1480868.0254399537,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 619,
+          "primary": 366377.32164673175,
+          "lam_min": 366377.32164673175,
+          "logdet": 39.194499003639244,
+          "trace": 1509268.4427845925,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 51,
+          "primary": 376899.3546764216,
+          "lam_min": 376899.3546764216,
+          "logdet": 39.268960758029436,
+          "trace": 1543406.0475034644,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 229,
+          "primary": 386183.07837217,
+          "lam_min": 386183.07837217,
+          "logdet": 39.33186282009662,
+          "trace": 1571879.1877040598,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1022,
+          "primary": 395845.8758424018,
+          "lam_min": 395845.8758424018,
+          "logdet": 39.399174993794865,
+          "trace": 1604131.4962846683,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0249,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 0,
+        "n_in_f_unused": 24,
+        "frac_f_surface": 0.0,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 12.0,
+          "span": 981,
+          "pct_gap_le_5": 0.3913
+        },
+        "dt_only_eig_tm": [
+          188513.8612,
+          232599.4267,
+          333834.7092
+        ],
+        "dt_only_cond_tm": 1.77,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.2224,
+        "joint_eig_tm": [
+          395845.8758,
+          406878.9343,
+          801406.6861
+        ],
+        "joint_cond_tm": 2.02,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.3992
+      }
+    },
+    "SEL_C4_COMP_ALL": {
+      "method": "SEL_C4_COMP_ALL",
+      "selected_frame_ids": [
+        872,
+        228,
+        379,
+        1016,
+        1015,
+        236,
+        443,
+        538,
+        1018,
+        378,
+        235,
+        1002,
+        1014,
+        51,
+        41,
+        229,
+        442,
+        852,
+        40,
+        591,
+        377,
+        234,
+        104,
+        1003
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "All F_raw; H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [E-opt]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 94737.15436707076,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 228,
+          "primary": 118271.2375351538,
+          "lam_min": 118271.2375351538,
+          "logdet": 36.60779711466112,
+          "trace": 749637.0264523118,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 379,
+          "primary": 143343.67204785737,
+          "lam_min": 143343.67204785737,
+          "logdet": 36.91488970097331,
+          "trace": 805766.6588261204,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1016,
+          "primary": 166602.42310606004,
+          "lam_min": 166602.42310606004,
+          "logdet": 37.28364344981843,
+          "trace": 881455.8565362358,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 1015,
+          "primary": 188299.8499964409,
+          "lam_min": 188299.8499964409,
+          "logdet": 37.60805728790591,
+          "trace": 959137.669854265,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 236,
+          "primary": 206889.30739750064,
+          "lam_min": 206889.30739750064,
+          "logdet": 37.80281765023999,
+          "trace": 1010206.3883875709,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 443,
+          "primary": 222847.64947649487,
+          "lam_min": 222847.64947649487,
+          "logdet": 37.953314038633785,
+          "trace": 1048102.1890419371,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 538,
+          "primary": 240435.55414413873,
+          "lam_min": 240435.55414413873,
+          "logdet": 38.12765566586994,
+          "trace": 1099867.012268715,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 1018,
+          "primary": 255894.79840795352,
+          "lam_min": 255894.79840795352,
+          "logdet": 38.30125568402518,
+          "trace": 1157256.6259185288,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 378,
+          "primary": 270162.09646982135,
+          "lam_min": 270162.09646982135,
+          "logdet": 38.40249037697881,
+          "trace": 1191695.8708339825,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 235,
+          "primary": 282313.37591457326,
+          "lam_min": 282313.37591457326,
+          "logdet": 38.52434592819527,
+          "trace": 1233777.6001316663,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 1002,
+          "primary": 294394.04732180474,
+          "lam_min": 294394.04732180474,
+          "logdet": 38.639534870110744,
+          "trace": 1274179.3109399795,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 1014,
+          "primary": 307624.9259251193,
+          "lam_min": 307624.9259251193,
+          "logdet": 38.76821030700911,
+          "trace": 1325074.551931846,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 51,
+          "primary": 319754.75868521025,
+          "lam_min": 319754.75868521025,
+          "logdet": 38.85772844418388,
+          "trace": 1360154.609782448,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 41,
+          "primary": 332992.179167599,
+          "lam_min": 332992.179167599,
+          "logdet": 38.928303712120126,
+          "trace": 1389506.3084827196,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 229,
+          "primary": 344027.37767219543,
+          "lam_min": 344027.37767219543,
+          "logdet": 39.002308520557634,
+          "trace": 1419296.203372959,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 442,
+          "primary": 354313.56369615335,
+          "lam_min": 354313.56369615335,
+          "logdet": 39.07329434840534,
+          "trace": 1449659.0535677657,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 852,
+          "primary": 364407.27586471837,
+          "lam_min": 364407.27586471837,
+          "logdet": 39.16994222132409,
+          "trace": 1491490.133383281,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 40,
+          "primary": 375913.87585819367,
+          "lam_min": 375913.87585819367,
+          "logdet": 39.226813031596514,
+          "trace": 1517850.6070982646,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 591,
+          "primary": 385785.74259232974,
+          "lam_min": 385785.74259232974,
+          "logdet": 39.30588464345763,
+          "trace": 1555905.7553841495,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 377,
+          "primary": 396161.35920521285,
+          "lam_min": 396161.35920521285,
+          "logdet": 39.365178018952406,
+          "trace": 1584339.005561782,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 234,
+          "primary": 405676.8128729227,
+          "lam_min": 405676.8128729227,
+          "logdet": 39.43347458604338,
+          "trace": 1617111.3446799554,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 104,
+          "primary": 416051.5633099649,
+          "lam_min": 416051.5633099649,
+          "logdet": 39.481897949444274,
+          "trace": 1640152.0809671462,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1003,
+          "primary": 426232.41033486853,
+          "lam_min": 426232.41033486853,
+          "logdet": 39.57734487917402,
+          "trace": 1687243.3309250663,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0369,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 8,
+        "n_in_f_unused": 16,
+        "frac_f_surface": 0.3333,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 5.0,
+          "span": 978,
+          "pct_gap_le_5": 0.5217
+        },
+        "dt_only_eig_tm": [
+          196154.8752,
+          255899.2725,
+          368809.9777
+        ],
+        "dt_only_cond_tm": 1.88,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.4572,
+        "joint_eig_tm": [
+          426232.4103,
+          441699.7276,
+          819311.193
+        ],
+        "joint_cond_tm": 1.92,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.5773
+      }
+    },
+    "SEL_C5_COMP_MIXED": {
+      "method": "SEL_C5_COMP_MIXED",
+      "selected_frame_ids": [
+        872,
+        1015,
+        236,
+        1003,
+        378,
+        40,
+        42,
+        1001,
+        234,
+        852,
+        1013,
+        150,
+        379,
+        1016,
+        1018,
+        443,
+        538,
+        1014,
+        228,
+        235,
+        41,
+        102,
+        104,
+        377
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "Balanced 12 F_surface + 12 F_unused; H_S + 1.0*sum(H_i) E-opt",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "half": "used",
+          "step": 0,
+          "frame_id": 872,
+          "primary": 94737.15436707076,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 1,
+          "frame_id": 1015,
+          "primary": 117997.73205309194,
+          "lam_min": 117997.73205309194,
+          "logdet": 36.70202599320224,
+          "trace": 768381.0274344261,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 2,
+          "frame_id": 236,
+          "primary": 138057.93220121987,
+          "lam_min": 138057.93220121987,
+          "logdet": 36.995709604233625,
+          "trace": 824355.9199111055,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 3,
+          "frame_id": 1003,
+          "primary": 153616.25623500498,
+          "lam_min": 153616.25623500498,
+          "logdet": 37.284730030418956,
+          "trace": 885698.9720696345,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 4,
+          "frame_id": 378,
+          "primary": 170350.54705960592,
+          "lam_min": 170350.54705960592,
+          "logdet": 37.451649339907654,
+          "trace": 923842.4586193259,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 5,
+          "frame_id": 40,
+          "primary": 183865.47687070284,
+          "lam_min": 183865.47687070284,
+          "logdet": 37.581214291299446,
+          "trace": 956564.7186885644,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 6,
+          "frame_id": 42,
+          "primary": 196646.9365045263,
+          "lam_min": 196646.9365045263,
+          "logdet": 37.69100096967806,
+          "trace": 985407.4508596467,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 7,
+          "frame_id": 1001,
+          "primary": 208363.66091908314,
+          "lam_min": 208363.66091908314,
+          "logdet": 37.81104644384538,
+          "trace": 1018729.2027613214,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 8,
+          "frame_id": 234,
+          "primary": 219567.24936302516,
+          "lam_min": 219567.24936302516,
+          "logdet": 37.94780990318113,
+          "trace": 1057892.4399201646,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 9,
+          "frame_id": 852,
+          "primary": 230468.30708990962,
+          "lam_min": 230468.30708990962,
+          "logdet": 38.09356694835015,
+          "trace": 1102437.2811779543,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 10,
+          "frame_id": 1013,
+          "primary": 240755.9675026659,
+          "lam_min": 240755.9675026659,
+          "logdet": 38.219817564569915,
+          "trace": 1143793.8367955787,
+          "warmup_dopt": false
+        },
+        {
+          "half": "used",
+          "step": 11,
+          "frame_id": 150,
+          "primary": 251758.60410988118,
+          "lam_min": 251758.60410988118,
+          "logdet": 38.30029882137009,
+          "trace": 1166203.2286985836,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 0,
+          "frame_id": 379,
+          "primary": 271272.34423992503,
+          "lam_min": 271272.34423992503,
+          "logdet": 38.46397701734853,
+          "trace": 1219181.4334390638,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 1,
+          "frame_id": 1016,
+          "primary": 294859.21862674394,
+          "lam_min": 294859.21862674394,
+          "logdet": 38.643264259856956,
+          "trace": 1282510.8055109412,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 2,
+          "frame_id": 1018,
+          "primary": 309645.4049603973,
+          "lam_min": 309645.4049603973,
+          "logdet": 38.77689945073842,
+          "trace": 1335206.8938235277,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 3,
+          "frame_id": 443,
+          "primary": 323405.63165951165,
+          "lam_min": 323405.63165951165,
+          "logdet": 38.874744484235514,
+          "trace": 1370664.181025473,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 4,
+          "frame_id": 538,
+          "primary": 339983.3781548101,
+          "lam_min": 339983.3781548101,
+          "logdet": 38.998107599693824,
+          "trace": 1418945.4112591636,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 5,
+          "frame_id": 1014,
+          "primary": 354110.08483709523,
+          "lam_min": 354110.08483709523,
+          "logdet": 39.10651396388097,
+          "trace": 1467334.4779186477,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 6,
+          "frame_id": 228,
+          "primary": 368461.64964903746,
+          "lam_min": 368461.64964903746,
+          "logdet": 39.214586841572924,
+          "trace": 1514415.1461270652,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 7,
+          "frame_id": 235,
+          "primary": 380207.9735188821,
+          "lam_min": 380207.9735188821,
+          "logdet": 39.30080974220948,
+          "trace": 1552772.6995396782,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 8,
+          "frame_id": 41,
+          "primary": 392677.65202710166,
+          "lam_min": 392677.65202710166,
+          "logdet": 39.35812904961672,
+          "trace": 1580286.1720630403,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 9,
+          "frame_id": 102,
+          "primary": 403777.5052614931,
+          "lam_min": 403777.5052614931,
+          "logdet": 39.425962654980474,
+          "trace": 1613531.2794308302,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 10,
+          "frame_id": 104,
+          "primary": 414330.67108777957,
+          "lam_min": 414330.67108777957,
+          "logdet": 39.475085220461736,
+          "trace": 1636684.0453276972,
+          "warmup_dopt": false
+        },
+        {
+          "half": "unused",
+          "step": 11,
+          "frame_id": 377,
+          "primary": 424395.8821431711,
+          "lam_min": 424395.8821431711,
+          "logdet": 39.53006850344394,
+          "trace": 1664418.3190855414,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0196,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 12,
+        "n_in_f_unused": 12,
+        "frac_f_surface": 0.5,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 2.0,
+          "span": 978,
+          "pct_gap_le_5": 0.5217
+        },
+        "dt_only_eig_tm": [
+          186562.5056,
+          250190.2155,
+          354072.4017
+        ],
+        "dt_only_cond_tm": 1.9,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.3438,
+        "joint_eig_tm": [
+          424395.8821,
+          425739.8673,
+          814282.5696
+        ],
+        "joint_cond_tm": 1.92,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.5301
+      }
+    },
+    "SEL_C0_COMP_EOPT_a0.1": {
+      "method": "SEL_C0_COMP_EOPT",
+      "selected_frame_ids": [
+        872,
+        1025,
+        871,
+        1003,
+        228,
+        538,
+        140,
+        236,
+        1016,
+        379,
+        873,
+        1015,
+        928,
+        1018,
+        235,
+        1002,
+        852,
+        1020,
+        51,
+        230,
+        443,
+        541,
+        150,
+        378
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 0.1*sum(H_i): Schur lambda_min(H_t) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 74527.14517511913,
+          "lam_min": 74527.14517511913,
+          "logdet": 35.51568135791552,
+          "trace": 569749.8371753474,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 1025,
+          "primary": 77697.30199854323,
+          "lam_min": 77697.30199854323,
+          "logdet": 35.57963312897635,
+          "trace": 578047.0354459807,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 871,
+          "primary": 80486.19345756894,
+          "lam_min": 80486.19345756894,
+          "logdet": 35.64968836508933,
+          "trace": 588487.0086039889,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1003,
+          "primary": 82987.02344449455,
+          "lam_min": 82987.02344449455,
+          "logdet": 35.70184421964395,
+          "trace": 595378.2838026178,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 228,
+          "primary": 85489.94769037183,
+          "lam_min": 85489.94769037183,
+          "logdet": 35.753930736256805,
+          "trace": 602135.5393137278,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 538,
+          "primary": 87954.11999773148,
+          "lam_min": 87954.11999773148,
+          "logdet": 35.80644903919833,
+          "trace": 608745.4629765621,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 140,
+          "primary": 90323.7648027291,
+          "lam_min": 90323.7648027291,
+          "logdet": 35.85923804413754,
+          "trace": 616301.987212399,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 236,
+          "primary": 92658.49151870886,
+          "lam_min": 92658.49151870886,
+          "logdet": 35.905577018907195,
+          "trace": 622538.1793872337,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 1016,
+          "primary": 94806.0165325855,
+          "lam_min": 94806.0165325855,
+          "logdet": 35.95846145062786,
+          "trace": 630389.1645892654,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 379,
+          "primary": 96779.76735699116,
+          "lam_min": 96779.76735699116,
+          "logdet": 36.00805274191342,
+          "trace": 636728.8513465498,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 873,
+          "primary": 98951.92931661222,
+          "lam_min": 98951.92931661222,
+          "logdet": 36.060281548899255,
+          "trace": 645026.9979626494,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 1015,
+          "primary": 100841.23324480826,
+          "lam_min": 100841.23324480826,
+          "logdet": 36.1145811043144,
+          "trace": 653471.898261733,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 928,
+          "primary": 102710.14742850658,
+          "lam_min": 102710.14742850658,
+          "logdet": 36.151983473683686,
+          "trace": 659614.125174079,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 1018,
+          "primary": 104521.67356802443,
+          "lam_min": 104521.67356802443,
+          "logdet": 36.191832315670496,
+          "trace": 666454.01494389,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 235,
+          "primary": 106254.26007320589,
+          "lam_min": 106254.26007320589,
+          "logdet": 36.22788970800842,
+          "trace": 672073.5254750297,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 1002,
+          "primary": 107975.57774104895,
+          "lam_min": 107975.57774104895,
+          "logdet": 36.259024008662735,
+          "trace": 677095.3878173358,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 852,
+          "primary": 109700.33435645359,
+          "lam_min": 109700.33435645359,
+          "logdet": 36.29225379775617,
+          "trace": 682508.8744391259,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 1020,
+          "primary": 111326.36861658699,
+          "lam_min": 111326.36861658699,
+          "logdet": 36.32286870374182,
+          "trace": 688029.6901144842,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 51,
+          "primary": 112866.77034475359,
+          "lam_min": 112866.77034475359,
+          "logdet": 36.348777568289634,
+          "trace": 692310.6047115624,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 230,
+          "primary": 114397.01425510619,
+          "lam_min": 114397.01425510619,
+          "logdet": 36.37575842505886,
+          "trace": 696902.727737108,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 443,
+          "primary": 115944.65290642245,
+          "lam_min": 115944.65290642245,
+          "logdet": 36.40312376488575,
+          "trace": 700923.902240412,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 541,
+          "primary": 117524.13552069884,
+          "lam_min": 117524.13552069884,
+          "logdet": 36.43403337999759,
+          "trace": 706128.6498696266,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 150,
+          "primary": 119064.71475822783,
+          "lam_min": 119064.71475822783,
+          "logdet": 36.45164017273922,
+          "trace": 708699.0350524035,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 378,
+          "primary": 120539.8598654424,
+          "lam_min": 120539.8598654424,
+          "logdet": 36.477059077476106,
+          "trace": 712868.9339541028,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0355,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 11,
+        "n_in_f_unused": 13,
+        "frac_f_surface": 0.4583,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 5.0,
+          "span": 974,
+          "pct_gap_le_5": 0.5217
+        },
+        "dt_only_eig_tm": [
+          198390.1084,
+          227888.0576,
+          502659.6394
+        ],
+        "dt_only_cond_tm": 2.53,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.6623,
+        "joint_eig_tm": [
+          120539.8599,
+          122721.1341,
+          469607.94
+        ],
+        "joint_cond_tm": 3.9,
+        "joint_eff_rank": 3,
+        "joint_logdet": 36.4771
+      }
+    },
+    "SEL_C1_COMP_DOPT_a0.1": {
+      "method": "SEL_C1_COMP_DOPT",
+      "selected_frame_ids": [
+        872,
+        871,
+        1015,
+        870,
+        1025,
+        1016,
+        873,
+        140,
+        379,
+        228,
+        538,
+        1003,
+        236,
+        1018,
+        1026,
+        874,
+        194,
+        139,
+        1032,
+        235,
+        928,
+        1014,
+        31,
+        875
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 0.1*sum(H_i): Schur logdet(H_t + 1e-06*I) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 35.51568135791552,
+          "lam_min": 74527.14517511913,
+          "logdet": 35.51568135791552,
+          "trace": 569749.8371753474,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 871,
+          "primary": 35.586963225090344,
+          "lam_min": 77491.3128632754,
+          "logdet": 35.586963225090344,
+          "trace": 580215.6808471703,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 1015,
+          "primary": 35.65278702485118,
+          "lam_min": 79347.9668020893,
+          "logdet": 35.65278702485118,
+          "trace": 588900.3972091415,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 870,
+          "primary": 35.71503338616939,
+          "lam_min": 81665.14577540575,
+          "logdet": 35.71503338616939,
+          "trace": 599327.1861872093,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 1025,
+          "primary": 35.77474185266042,
+          "lam_min": 84441.46668703128,
+          "logdet": 35.77474185266042,
+          "trace": 607506.0409437608,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 1016,
+          "primary": 35.83139627320533,
+          "lam_min": 86642.97432835666,
+          "logdet": 35.83139627320533,
+          "trace": 615417.6001578802,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 873,
+          "primary": 35.88711205073295,
+          "lam_min": 88647.66993040574,
+          "logdet": 35.88711205073295,
+          "trace": 623819.1700804275,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 140,
+          "primary": 35.938772127321315,
+          "lam_min": 90505.09241529791,
+          "logdet": 35.938772127321315,
+          "trace": 631332.1752333071,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 379,
+          "primary": 35.98918929718059,
+          "lam_min": 92890.38347815673,
+          "logdet": 35.98918929718059,
+          "trace": 637686.8639142464,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 228,
+          "primary": 36.035895924210465,
+          "lam_min": 95554.61893801966,
+          "logdet": 36.035895924210465,
+          "trace": 644318.8464263177,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 538,
+          "primary": 36.08138944869788,
+          "lam_min": 97875.2362875408,
+          "logdet": 36.08138944869788,
+          "trace": 650720.8879728375,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 1003,
+          "primary": 36.12522235301456,
+          "lam_min": 100155.24510671772,
+          "logdet": 36.12522235301456,
+          "trace": 657420.4805731619,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 236,
+          "primary": 36.16612814953926,
+          "lam_min": 102425.2930491244,
+          "logdet": 36.16612814953926,
+          "trace": 663492.6633827558,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 1018,
+          "primary": 36.20619736266079,
+          "lam_min": 104259.21652643016,
+          "logdet": 36.20619736266079,
+          "trace": 670330.4269959189,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 1026,
+          "primary": 36.24531484427716,
+          "lam_min": 105543.26247832403,
+          "logdet": 36.24531484427716,
+          "trace": 676876.7275107267,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 874,
+          "primary": 36.28369485838231,
+          "lam_min": 106507.48627959564,
+          "logdet": 36.28369485838231,
+          "trace": 683502.636034244,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 194,
+          "primary": 36.319661791427166,
+          "lam_min": 107536.94107822212,
+          "logdet": 36.319661791427166,
+          "trace": 689601.4736706992,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 139,
+          "primary": 36.35479235761634,
+          "lam_min": 108454.30400474215,
+          "logdet": 36.35479235761634,
+          "trace": 696183.6834469432,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 1032,
+          "primary": 36.38888236545877,
+          "lam_min": 109234.89325016698,
+          "logdet": 36.38888236545877,
+          "trace": 702208.0624832738,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 235,
+          "primary": 36.422059234800514,
+          "lam_min": 110945.77357046434,
+          "logdet": 36.422059234800514,
+          "trace": 707694.8002126829,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 928,
+          "primary": 36.454556394837034,
+          "lam_min": 112267.42949062018,
+          "logdet": 36.454556394837034,
+          "trace": 713653.5924111439,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 1014,
+          "primary": 36.48651461051406,
+          "lam_min": 113607.47586473436,
+          "logdet": 36.48651461051406,
+          "trace": 719768.8879241222,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 31,
+          "primary": 36.5174767882719,
+          "lam_min": 114034.48319183875,
+          "logdet": 36.5174767882719,
+          "trace": 726007.010734526,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 875,
+          "primary": 36.547506887069225,
+          "lam_min": 114518.08824076754,
+          "logdet": 36.547506887069225,
+          "trace": 731699.1080840498,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0364,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 9,
+        "n_in_f_unused": 15,
+        "frac_f_surface": 0.375,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 6.0,
+          "span": 1001,
+          "pct_gap_le_5": 0.4783
+        },
+        "dt_only_eig_tm": [
+          174561.7431,
+          197009.056,
+          631909.0974
+        ],
+        "dt_only_cond_tm": 3.62,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.6175,
+        "joint_eig_tm": [
+          114518.0882,
+          134983.8548,
+          482197.1651
+        ],
+        "joint_cond_tm": 4.21,
+        "joint_eff_rank": 3,
+        "joint_logdet": 36.5475
+      }
+    },
+    "SEL_C0_COMP_EOPT_a10": {
+      "method": "SEL_C0_COMP_EOPT",
+      "selected_frame_ids": [
+        1016,
+        379,
+        236,
+        1015,
+        228,
+        591,
+        378,
+        1018,
+        1014,
+        852,
+        443,
+        694,
+        538,
+        150,
+        224,
+        696,
+        1021,
+        432,
+        50,
+        377,
+        43,
+        1022,
+        51,
+        1020
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 10.0*sum(H_i): Schur lambda_min(H_t) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 1016,
+          "primary": 228604.46078526624,
+          "lam_min": 228604.46078526624,
+          "logdet": 38.30774514933117,
+          "trace": 1217863.9106172672,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 379,
+          "primary": 419761.0403488503,
+          "lam_min": 419761.0403488503,
+          "logdet": 39.72096055354078,
+          "trace": 1758458.1999493705,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 236,
+          "primary": 598755.853246832,
+          "lam_min": 598755.853246832,
+          "logdet": 40.38953186595514,
+          "trace": 2156051.1752617764,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1015,
+          "primary": 766337.1914032112,
+          "lam_min": 766337.1914032112,
+          "logdet": 41.13197618158022,
+          "trace": 2743394.212068037,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 228,
+          "primary": 905119.3884872524,
+          "lam_min": 905119.3884872524,
+          "logdet": 41.532354287837535,
+          "trace": 3121543.6034064516,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 591,
+          "primary": 1034202.2224146577,
+          "lam_min": 1034202.2224146577,
+          "logdet": 41.886006990466264,
+          "trace": 3503034.076115611,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 378,
+          "primary": 1157117.9431194556,
+          "lam_min": 1157117.9431194556,
+          "logdet": 42.12345456550017,
+          "trace": 3777476.219721893,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 1018,
+          "primary": 1273948.8536407365,
+          "lam_min": 1273948.8536407365,
+          "logdet": 42.43243858825234,
+          "trace": 4189091.8729436235,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 1014,
+          "primary": 1377730.3983017341,
+          "lam_min": 1377730.3983017341,
+          "logdet": 42.69161212743677,
+          "trace": 4578894.125504825,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 852,
+          "primary": 1474242.0911228398,
+          "lam_min": 1474242.0911228398,
+          "logdet": 42.94766568088506,
+          "trace": 4967542.669227134,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 443,
+          "primary": 1631591.2589015197,
+          "lam_min": 1631591.2589015197,
+          "logdet": 43.15059541058615,
+          "trace": 5311193.286600768,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 694,
+          "primary": 1726742.3627820741,
+          "lam_min": 1726742.3627820741,
+          "logdet": 43.27669720345335,
+          "trace": 5535319.651197421,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 538,
+          "primary": 1832486.828104134,
+          "lam_min": 1832486.828104134,
+          "logdet": 43.49503960823497,
+          "trace": 5947183.594326347,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 150,
+          "primary": 1944820.2140000889,
+          "lam_min": 1944820.2140000889,
+          "logdet": 43.60754755716093,
+          "trace": 6170145.944584192,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 224,
+          "primary": 2043109.7196383683,
+          "lam_min": 2043109.7196383683,
+          "logdet": 43.73306280966703,
+          "trace": 6434296.4057871625,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 696,
+          "primary": 2138966.2355732196,
+          "lam_min": 2138966.2355732196,
+          "logdet": 43.84684747430431,
+          "trace": 6681966.798347246,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 1021,
+          "primary": 2232580.645300558,
+          "lam_min": 2232580.645300558,
+          "logdet": 43.966867300693906,
+          "trace": 6954061.895322346,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 432,
+          "primary": 2325418.7148790197,
+          "lam_min": 2325418.7148790197,
+          "logdet": 44.09925646794288,
+          "trace": 7270523.622263931,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 50,
+          "primary": 2415353.3987379284,
+          "lam_min": 2415353.3987379284,
+          "logdet": 44.21069020734438,
+          "trace": 7543542.774185914,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 377,
+          "primary": 2503525.7189612514,
+          "lam_min": 2503525.7189612514,
+          "logdet": 44.301290470710896,
+          "trace": 7776482.990181268,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 43,
+          "primary": 2591875.9812995316,
+          "lam_min": 2591875.9812995316,
+          "logdet": 44.394382126558824,
+          "trace": 8019106.783014905,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 1022,
+          "primary": 2674710.0003169198,
+          "lam_min": 2674710.0003169198,
+          "logdet": 44.49604368091686,
+          "trace": 8297604.348143717,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 51,
+          "primary": 2765046.285049138,
+          "lam_min": 2765046.285049138,
+          "logdet": 44.60703158548388,
+          "trace": 8610320.545358136,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1020,
+          "primary": 2855411.6125783157,
+          "lam_min": 2855411.6125783157,
+          "logdet": 44.723797332915176,
+          "trace": 8956007.863811377,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0359,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 7,
+        "n_in_f_unused": 17,
+        "frac_f_surface": 0.2917,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 7.0,
+          "span": 979,
+          "pct_gap_le_5": 0.4783
+        },
+        "dt_only_eig_tm": [
+          220184.7576,
+          265908.5438,
+          310659.7015
+        ],
+        "dt_only_cond_tm": 1.41,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.4396,
+        "joint_eig_tm": [
+          2855411.6126,
+          2900055.4612,
+          3200540.79
+        ],
+        "joint_cond_tm": 1.12,
+        "joint_eff_rank": 3,
+        "joint_logdet": 44.7238
+      }
+    },
+    "SEL_C1_COMP_DOPT_a10": {
+      "method": "SEL_C1_COMP_DOPT",
+      "selected_frame_ids": [
+        1015,
+        872,
+        1016,
+        379,
+        1025,
+        1018,
+        871,
+        1014,
+        443,
+        870,
+        140,
+        228,
+        591,
+        538,
+        1003,
+        1020,
+        852,
+        292,
+        873,
+        51,
+        139,
+        854,
+        928,
+        1013
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 10.0*sum(H_i): Schur logdet(H_t + 1e-06*I) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 1015,
+          "primary": 38.33786326454161,
+          "lam_min": 199278.52262022466,
+          "logdet": 38.33786326454161,
+          "trace": 1257727.3076309806,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 872,
+          "primary": 40.188057161737305,
+          "lam_min": 381678.4443875187,
+          "logdet": 40.188057161737305,
+          "trace": 2168450.4318679217,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 1016,
+          "primary": 41.01930412784995,
+          "lam_min": 542625.7182167899,
+          "logdet": 41.01930412784995,
+          "trace": 2748834.248284512,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 379,
+          "primary": 41.52363124614059,
+          "lam_min": 744206.5085126717,
+          "logdet": 41.52363124614059,
+          "trace": 3187845.3896527034,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 1025,
+          "primary": 41.98098806066885,
+          "lam_min": 829302.0914630281,
+          "logdet": 41.98098806066885,
+          "trace": 3710397.5698758326,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 1018,
+          "primary": 42.315854955748044,
+          "lam_min": 950584.469164724,
+          "logdet": 42.315854955748044,
+          "trace": 4124750.535121299,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 871,
+          "primary": 42.631945175571744,
+          "lam_min": 983897.0310575007,
+          "logdet": 42.631945175571744,
+          "trace": 4688180.444203325,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 1014,
+          "primary": 42.90524131974166,
+          "lam_min": 1086369.4813206305,
+          "logdet": 42.90524131974166,
+          "trace": 5107823.542940788,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 443,
+          "primary": 43.14330087095979,
+          "lam_min": 1250967.6468574498,
+          "logdet": 43.14330087095979,
+          "trace": 5462938.58533955,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 870,
+          "primary": 43.36936044123968,
+          "lam_min": 1290396.0771585742,
+          "logdet": 43.36936044123968,
+          "trace": 5982085.3626891,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 140,
+          "primary": 43.58437937035731,
+          "lam_min": 1347701.2398074353,
+          "logdet": 43.58437937035731,
+          "trace": 6460135.874700069,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 228,
+          "primary": 43.7710508053542,
+          "lam_min": 1486343.10042558,
+          "logdet": 43.7710508053542,
+          "trace": 6832261.575554563,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 591,
+          "primary": 43.94058633779194,
+          "lam_min": 1599648.4776337685,
+          "logdet": 43.94058633779194,
+          "trace": 7197088.2816068325,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 538,
+          "primary": 44.09176254315851,
+          "lam_min": 1710140.6845884854,
+          "logdet": 44.09176254315851,
+          "trace": 7580665.748754859,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 1003,
+          "primary": 44.23211779919992,
+          "lam_min": 1794566.7242062904,
+          "logdet": 44.23211779919992,
+          "trace": 7953086.540549128,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 1020,
+          "primary": 44.363423888295685,
+          "lam_min": 1881101.9704364,
+          "logdet": 44.363423888295685,
+          "trace": 8296431.162792431,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 852,
+          "primary": 44.4890869950458,
+          "lam_min": 1979035.7481153186,
+          "logdet": 44.4890869950458,
+          "trace": 8660069.225506399,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 292,
+          "primary": 44.60807196360237,
+          "lam_min": 2018238.549757579,
+          "logdet": 44.60807196360237,
+          "trace": 9048089.610357063,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 873,
+          "primary": 44.72216464508117,
+          "lam_min": 2059082.5263580272,
+          "logdet": 44.72216464508117,
+          "trace": 9489206.386963353,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 51,
+          "primary": 44.833889842576426,
+          "lam_min": 2170953.068533343,
+          "logdet": 44.833889842576426,
+          "trace": 9803803.084820505,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 139,
+          "primary": 44.93852820759711,
+          "lam_min": 2214346.892221446,
+          "logdet": 44.93852820759711,
+          "trace": 10185593.298136052,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 854,
+          "primary": 45.0391991163056,
+          "lam_min": 2278749.8202072834,
+          "logdet": 45.0391991163056,
+          "trace": 10562951.115639282,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 928,
+          "primary": 45.135248091740166,
+          "lam_min": 2347233.417151111,
+          "logdet": 45.135248091740166,
+          "trace": 10927391.738429178,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1013,
+          "primary": 45.22825569982358,
+          "lam_min": 2429295.6728427196,
+          "logdet": 45.22825569982358,
+          "trace": 11245884.059315026,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0347,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 10,
+        "n_in_f_unused": 14,
+        "frac_f_surface": 0.4167,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 10.0,
+          "span": 974,
+          "pct_gap_le_5": 0.4783
+        },
+        "dt_only_eig_tm": [
+          220909.8684,
+          242999.8573,
+          549589.7572
+        ],
+        "dt_only_cond_tm": 2.49,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.9233,
+        "joint_eig_tm": [
+          2429295.6728,
+          3239784.5759,
+          5576803.8105
+        ],
+        "joint_cond_tm": 2.3,
+        "joint_eff_rank": 3,
+        "joint_logdet": 45.2283
+      }
+    },
+    "SEL_C0_COMP_EOPT_JACB": {
+      "method": "SEL_C0_COMP_EOPT",
+      "selected_frame_ids": [
+        538,
+        228,
+        1015,
+        235,
+        1014,
+        379,
+        1003,
+        541,
+        443,
+        1016,
+        540,
+        150,
+        442,
+        236,
+        591,
+        103,
+        539,
+        1006,
+        151,
+        825,
+        1029,
+        592,
+        378,
+        48
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 538,
+          "primary": 126749.76516410695,
+          "lam_min": 126749.76516410695,
+          "logdet": 36.70653678002476,
+          "trace": 762695.7543363791,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 228,
+          "primary": 186814.16195323362,
+          "lam_min": 186814.16195323362,
+          "logdet": 37.52897381097463,
+          "trace": 924764.3421726394,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 1015,
+          "primary": 227330.34577654567,
+          "lam_min": 227330.34577654567,
+          "logdet": 37.984621929927094,
+          "trace": 1045611.7010161711,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 235,
+          "primary": 267890.5475591852,
+          "lam_min": 267890.5475591852,
+          "logdet": 38.39411843832167,
+          "trace": 1173770.9782340513,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 1014,
+          "primary": 299223.819959096,
+          "lam_min": 299223.819959096,
+          "logdet": 38.630928597286385,
+          "trace": 1259720.3388551173,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 379,
+          "primary": 331423.3148832562,
+          "lam_min": 331423.3148832562,
+          "logdet": 38.92451629242994,
+          "trace": 1375563.7483570846,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 1003,
+          "primary": 372849.77330898616,
+          "lam_min": 372849.77330898616,
+          "logdet": 39.20013544160499,
+          "trace": 1489786.1809070446,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 541,
+          "primary": 403444.1375411627,
+          "lam_min": 403444.1375411627,
+          "logdet": 39.421335868805244,
+          "trace": 1592803.4472116507,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 443,
+          "primary": 434634.72928263637,
+          "lam_min": 434634.72928263637,
+          "logdet": 39.5730364310481,
+          "trace": 1662824.1081020965,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 1016,
+          "primary": 460807.991240334,
+          "lam_min": 460807.991240334,
+          "logdet": 39.75599481213489,
+          "trace": 1760418.2502911587,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 540,
+          "primary": 487848.1722726986,
+          "lam_min": 487848.1722726986,
+          "logdet": 39.90824963420767,
+          "trace": 1845510.2389076133,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 150,
+          "primary": 517122.3564720814,
+          "lam_min": 517122.3564720814,
+          "logdet": 40.01021193989178,
+          "trace": 1901869.2253995156,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 442,
+          "primary": 543661.3425462525,
+          "lam_min": 543661.3425462525,
+          "logdet": 40.125845037637575,
+          "trace": 1970385.8307723668,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 236,
+          "primary": 569551.5558816607,
+          "lam_min": 569551.5558816607,
+          "logdet": 40.2635732595804,
+          "trace": 2057590.9556497037,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 591,
+          "primary": 595489.566770459,
+          "lam_min": 595489.566770459,
+          "logdet": 40.368736775047694,
+          "trace": 2128195.1770236082,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 103,
+          "primary": 620774.0793033735,
+          "lam_min": 620774.0793033735,
+          "logdet": 40.464648383827054,
+          "trace": 2194510.395369627,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 539,
+          "primary": 646001.7312314947,
+          "lam_min": 646001.7312314947,
+          "logdet": 40.58912475133167,
+          "trace": 2283397.8498909776,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 1006,
+          "primary": 671056.3425843734,
+          "lam_min": 671056.3425843734,
+          "logdet": 40.68887778767335,
+          "trace": 2357253.787993017,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 151,
+          "primary": 696901.1036246024,
+          "lam_min": 696901.1036246024,
+          "logdet": 40.76278617251671,
+          "trace": 2411556.871795768,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 825,
+          "primary": 720998.9244829132,
+          "lam_min": 720998.9244829132,
+          "logdet": 40.84688599272739,
+          "trace": 2479019.9376926776,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 1029,
+          "primary": 745467.9146078448,
+          "lam_min": 745467.9146078448,
+          "logdet": 40.9515026263729,
+          "trace": 2562946.5939839925,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 592,
+          "primary": 769278.3992174119,
+          "lam_min": 769278.3992174119,
+          "logdet": 41.024780544291794,
+          "trace": 2623545.5530126737,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 378,
+          "primary": 793911.1638277345,
+          "lam_min": 793911.1638277345,
+          "logdet": 41.10582770513946,
+          "trace": 2695957.634625266,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 48,
+          "primary": 817807.2052161995,
+          "lam_min": 817807.2052161995,
+          "logdet": 41.174095185526376,
+          "trace": 2756701.8458000906,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0358,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 9,
+        "n_in_f_unused": 15,
+        "frac_f_surface": 0.375,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 7.0,
+          "span": 981,
+          "pct_gap_le_5": 0.4783
+        },
+        "dt_only_eig_tm": [
+          407088.1501,
+          651564.5045,
+          807085.923
+        ],
+        "dt_only_cond_tm": 1.98,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 39.9051,
+        "joint_eig_tm": [
+          817807.2052,
+          876426.3528,
+          1062468.2878
+        ],
+        "joint_cond_tm": 1.3,
+        "joint_eff_rank": 3,
+        "joint_logdet": 41.1741
+      }
+    },
+    "R0_SINGLE": {
+      "method": "R0_SINGLE",
+      "selected_frame_ids": [
+        872,
+        228,
+        379,
+        1016,
+        1015,
+        236,
+        443,
+        538,
+        1018,
+        378,
+        235,
+        1002,
+        1014,
+        51,
+        41,
+        229,
+        442,
+        852,
+        40,
+        591,
+        377,
+        234,
+        104,
+        1003
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 94737.15436707076,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 228,
+          "primary": 118271.2375351538,
+          "lam_min": 118271.2375351538,
+          "logdet": 36.60779711466112,
+          "trace": 749637.0264523118,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 379,
+          "primary": 143343.67204785737,
+          "lam_min": 143343.67204785737,
+          "logdet": 36.91488970097331,
+          "trace": 805766.6588261204,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1016,
+          "primary": 166602.42310606004,
+          "lam_min": 166602.42310606004,
+          "logdet": 37.28364344981843,
+          "trace": 881455.8565362358,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 1015,
+          "primary": 188299.8499964409,
+          "lam_min": 188299.8499964409,
+          "logdet": 37.60805728790591,
+          "trace": 959137.669854265,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 236,
+          "primary": 206889.30739750064,
+          "lam_min": 206889.30739750064,
+          "logdet": 37.80281765023999,
+          "trace": 1010206.3883875709,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 443,
+          "primary": 222847.64947649487,
+          "lam_min": 222847.64947649487,
+          "logdet": 37.953314038633785,
+          "trace": 1048102.1890419371,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 538,
+          "primary": 240435.55414413873,
+          "lam_min": 240435.55414413873,
+          "logdet": 38.12765566586994,
+          "trace": 1099867.012268715,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 1018,
+          "primary": 255894.79840795352,
+          "lam_min": 255894.79840795352,
+          "logdet": 38.30125568402518,
+          "trace": 1157256.6259185288,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 378,
+          "primary": 270162.09646982135,
+          "lam_min": 270162.09646982135,
+          "logdet": 38.40249037697881,
+          "trace": 1191695.8708339825,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 235,
+          "primary": 282313.37591457326,
+          "lam_min": 282313.37591457326,
+          "logdet": 38.52434592819527,
+          "trace": 1233777.6001316663,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 1002,
+          "primary": 294394.04732180474,
+          "lam_min": 294394.04732180474,
+          "logdet": 38.639534870110744,
+          "trace": 1274179.3109399795,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 1014,
+          "primary": 307624.9259251193,
+          "lam_min": 307624.9259251193,
+          "logdet": 38.76821030700911,
+          "trace": 1325074.551931846,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 51,
+          "primary": 319754.75868521025,
+          "lam_min": 319754.75868521025,
+          "logdet": 38.85772844418388,
+          "trace": 1360154.609782448,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 41,
+          "primary": 332992.179167599,
+          "lam_min": 332992.179167599,
+          "logdet": 38.928303712120126,
+          "trace": 1389506.3084827196,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 229,
+          "primary": 344027.37767219543,
+          "lam_min": 344027.37767219543,
+          "logdet": 39.002308520557634,
+          "trace": 1419296.203372959,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 442,
+          "primary": 354313.56369615335,
+          "lam_min": 354313.56369615335,
+          "logdet": 39.07329434840534,
+          "trace": 1449659.0535677657,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 852,
+          "primary": 364407.27586471837,
+          "lam_min": 364407.27586471837,
+          "logdet": 39.16994222132409,
+          "trace": 1491490.133383281,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 40,
+          "primary": 375913.87585819367,
+          "lam_min": 375913.87585819367,
+          "logdet": 39.226813031596514,
+          "trace": 1517850.6070982646,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 591,
+          "primary": 385785.74259232974,
+          "lam_min": 385785.74259232974,
+          "logdet": 39.30588464345763,
+          "trace": 1555905.7553841495,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 377,
+          "primary": 396161.35920521285,
+          "lam_min": 396161.35920521285,
+          "logdet": 39.365178018952406,
+          "trace": 1584339.005561782,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 234,
+          "primary": 405676.8128729227,
+          "lam_min": 405676.8128729227,
+          "logdet": 39.43347458604338,
+          "trace": 1617111.3446799554,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 104,
+          "primary": 416051.5633099649,
+          "lam_min": 416051.5633099649,
+          "logdet": 39.481897949444274,
+          "trace": 1640152.0809671462,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1003,
+          "primary": 426232.41033486853,
+          "lam_min": 426232.41033486853,
+          "logdet": 39.57734487917402,
+          "trace": 1687243.3309250663,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0365,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 8,
+        "n_in_f_unused": 16,
+        "frac_f_surface": 0.3333,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 5.0,
+          "span": 978,
+          "pct_gap_le_5": 0.5217
+        },
+        "dt_only_eig_tm": [
+          196154.8752,
+          255899.2725,
+          368809.9777
+        ],
+        "dt_only_cond_tm": 1.88,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.4572,
+        "joint_eig_tm": [
+          426232.4103,
+          441699.7276,
+          819311.193
+        ],
+        "joint_cond_tm": 1.92,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.5773
+      }
+    },
+    "R1_GEOMETRY_ONLY": {
+      "method": "SEL_C0_COMP_EOPT",
+      "selected_frame_ids": [
+        235,
+        379,
+        140,
+        1015,
+        380,
+        443,
+        1016,
+        292,
+        48,
+        1014,
+        591,
+        382,
+        1003,
+        80,
+        150,
+        1019,
+        378,
+        442,
+        51,
+        47,
+        1020,
+        291,
+        1018,
+        1013
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 235,
+          "primary": 225181.90013782558,
+          "lam_min": 225181.90013782558,
+          "logdet": 38.201111844085645,
+          "trace": 1131730.9117537756,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 379,
+          "primary": 341394.6788721524,
+          "lam_min": 341394.6788721524,
+          "logdet": 39.547382707188355,
+          "trace": 1841429.388057781,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 140,
+          "primary": 531018.7858709218,
+          "lam_min": 531018.7858709218,
+          "logdet": 40.38848545290793,
+          "trace": 2233721.463827235,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1015,
+          "primary": 643679.62237549,
+          "lam_min": 643679.62237549,
+          "logdet": 40.90294132498704,
+          "trace": 2587065.7202691874,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 380,
+          "primary": 755073.3868369875,
+          "lam_min": 755073.3868369875,
+          "logdet": 41.37537046616921,
+          "trace": 3092157.7749625617,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 443,
+          "primary": 878447.5635704297,
+          "lam_min": 878447.5635704297,
+          "logdet": 41.72502404871819,
+          "trace": 3405545.505097529,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 1016,
+          "primary": 986572.3792870409,
+          "lam_min": 986572.3792870409,
+          "logdet": 42.03812516366552,
+          "trace": 3742606.7843911517,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 292,
+          "primary": 1085020.8479360335,
+          "lam_min": 1085020.8479360335,
+          "logdet": 42.2551636341802,
+          "trace": 4004010.7572190682,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 48,
+          "primary": 1177420.975895116,
+          "lam_min": 1177420.975895116,
+          "logdet": 42.45200133184874,
+          "trace": 4264437.267047877,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 1014,
+          "primary": 1267335.6622178045,
+          "lam_min": 1267335.6622178045,
+          "logdet": 42.65373077900633,
+          "trace": 4544053.749599538,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 591,
+          "primary": 1355674.7840627306,
+          "lam_min": 1355674.7840627306,
+          "logdet": 42.8145888578778,
+          "trace": 4782305.420405755,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 382,
+          "primary": 1442774.8866906355,
+          "lam_min": 1442774.8866906355,
+          "logdet": 43.0237731504125,
+          "trace": 5162678.093182557,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 1003,
+          "primary": 1536729.5121609317,
+          "lam_min": 1536729.5121609317,
+          "logdet": 43.19661352427586,
+          "trace": 5450766.055999909,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 80,
+          "primary": 1625714.05210193,
+          "lam_min": 1625714.05210193,
+          "logdet": 43.3339033051374,
+          "trace": 5690673.755973034,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 150,
+          "primary": 1711376.5586091466,
+          "lam_min": 1711376.5586091466,
+          "logdet": 43.46760961523321,
+          "trace": 5946609.687088729,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 1019,
+          "primary": 1794016.5140557508,
+          "lam_min": 1794016.5140557508,
+          "logdet": 43.60103837942336,
+          "trace": 6214463.823872767,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 378,
+          "primary": 1877468.6011012588,
+          "lam_min": 1877468.6011012588,
+          "logdet": 43.74371649740033,
+          "trace": 6538200.443726459,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 442,
+          "primary": 1966249.483586924,
+          "lam_min": 1966249.483586924,
+          "logdet": 43.85581000653887,
+          "trace": 6772473.780106818,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 51,
+          "primary": 2049794.4496408552,
+          "lam_min": 2049794.4496408552,
+          "logdet": 43.968393667568684,
+          "trace": 7023789.320684932,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 47,
+          "primary": 2132236.121723446,
+          "lam_min": 2132236.121723446,
+          "logdet": 44.064070622443765,
+          "trace": 7237728.318423549,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 1020,
+          "primary": 2213601.726559726,
+          "lam_min": 2213601.726559726,
+          "logdet": 44.17258658397999,
+          "trace": 7504170.252390856,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 291,
+          "primary": 2295116.931690458,
+          "lam_min": 2295116.931690458,
+          "logdet": 44.262568107615195,
+          "trace": 7728509.475517261,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 1018,
+          "primary": 2376124.3790852576,
+          "lam_min": 2376124.3790852576,
+          "logdet": 44.36225702345827,
+          "trace": 7988785.863834405,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1013,
+          "primary": 2456394.2289359816,
+          "lam_min": 2456394.2289359816,
+          "logdet": 44.45821689255992,
+          "trace": 8246284.030402953,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0352,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 12,
+        "n_in_f_unused": 12,
+        "frac_f_surface": 0.5,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 2.0,
+          "span": 973,
+          "pct_gap_le_5": 0.5652
+        },
+        "dt_only_eig_tm": [
+          1873899.1158,
+          2291320.5284,
+          3108234.7967
+        ],
+        "dt_only_cond_tm": 1.66,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 44.0377,
+        "joint_eig_tm": [
+          2456394.2289,
+          2566677.1498,
+          3223212.6517
+        ],
+        "joint_cond_tm": 1.31,
+        "joint_eff_rank": 3,
+        "joint_logdet": 44.4582
+      }
+    },
+    "R2_MULTIHYPOTHESIS": {
+      "method": "R2_MULTIHYPOTHESIS",
+      "selected_frame_ids": [
+        872,
+        379,
+        1006,
+        1015,
+        1002,
+        228,
+        538,
+        443,
+        1022,
+        1018,
+        591,
+        1016,
+        1014,
+        150,
+        235,
+        1019,
+        1007,
+        1020,
+        233,
+        592,
+        1013,
+        229,
+        107,
+        929
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "p25 across 13 GT-free hypotheses; H_S + 1.0*sum(H_i) E-opt",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "q_lam_min": 67949.58328684143,
+          "mean_logdet": 35.5043205895836,
+          "min_lam_min": 12705.031507441576
+        },
+        {
+          "step": 1,
+          "frame_id": 379,
+          "q_lam_min": 85831.26839237293,
+          "mean_logdet": 35.933979983347335,
+          "min_lam_min": 24224.81416368319
+        },
+        {
+          "step": 2,
+          "frame_id": 1006,
+          "q_lam_min": 102424.55830345393,
+          "mean_logdet": 36.31317587323906,
+          "min_lam_min": 40587.51978216419
+        },
+        {
+          "step": 3,
+          "frame_id": 1015,
+          "q_lam_min": 118397.27368223324,
+          "mean_logdet": 36.67428640152554,
+          "min_lam_min": 58761.548427094116
+        },
+        {
+          "step": 4,
+          "frame_id": 1002,
+          "q_lam_min": 131667.85645651957,
+          "mean_logdet": 36.89714911262782,
+          "min_lam_min": 67645.02663821996
+        },
+        {
+          "step": 5,
+          "frame_id": 228,
+          "q_lam_min": 144045.92774045645,
+          "mean_logdet": 37.10976688259214,
+          "min_lam_min": 80894.6846059116
+        },
+        {
+          "step": 6,
+          "frame_id": 538,
+          "q_lam_min": 155062.9274193579,
+          "mean_logdet": 37.32320221571428,
+          "min_lam_min": 90131.05527685182
+        },
+        {
+          "step": 7,
+          "frame_id": 443,
+          "q_lam_min": 169384.88291689238,
+          "mean_logdet": 37.486591212671094,
+          "min_lam_min": 101289.30302096692
+        },
+        {
+          "step": 8,
+          "frame_id": 1022,
+          "q_lam_min": 180663.2650104681,
+          "mean_logdet": 37.61402576014915,
+          "min_lam_min": 105537.78259594852
+        },
+        {
+          "step": 9,
+          "frame_id": 1018,
+          "q_lam_min": 192094.6601693009,
+          "mean_logdet": 37.75732117369621,
+          "min_lam_min": 115829.58817963267
+        },
+        {
+          "step": 10,
+          "frame_id": 591,
+          "q_lam_min": 201562.40367179486,
+          "mean_logdet": 37.87082112175433,
+          "min_lam_min": 123145.73171906063
+        },
+        {
+          "step": 11,
+          "frame_id": 1016,
+          "q_lam_min": 211213.7908339519,
+          "mean_logdet": 38.01943720917461,
+          "min_lam_min": 131968.44938803767
+        },
+        {
+          "step": 12,
+          "frame_id": 1014,
+          "q_lam_min": 221794.79856130655,
+          "mean_logdet": 38.14760997697474,
+          "min_lam_min": 141492.35179471472
+        },
+        {
+          "step": 13,
+          "frame_id": 150,
+          "q_lam_min": 230962.7485203258,
+          "mean_logdet": 38.232160914998595,
+          "min_lam_min": 147397.2435536703
+        },
+        {
+          "step": 14,
+          "frame_id": 235,
+          "q_lam_min": 244529.7480895597,
+          "mean_logdet": 38.359331515707,
+          "min_lam_min": 154764.06514825695
+        },
+        {
+          "step": 15,
+          "frame_id": 1019,
+          "q_lam_min": 253493.6202119328,
+          "mean_logdet": 38.45292227587798,
+          "min_lam_min": 164775.89052744812
+        },
+        {
+          "step": 16,
+          "frame_id": 1007,
+          "q_lam_min": 262288.4876239484,
+          "mean_logdet": 38.52973081468226,
+          "min_lam_min": 171598.20016061552
+        },
+        {
+          "step": 17,
+          "frame_id": 1020,
+          "q_lam_min": 271043.3939477979,
+          "mean_logdet": 38.607924552404945,
+          "min_lam_min": 178746.99791554484
+        },
+        {
+          "step": 18,
+          "frame_id": 233,
+          "q_lam_min": 279717.2989678805,
+          "mean_logdet": 38.69401395480883,
+          "min_lam_min": 193854.2254632873
+        },
+        {
+          "step": 19,
+          "frame_id": 592,
+          "q_lam_min": 288786.12202305556,
+          "mean_logdet": 38.7497427236933,
+          "min_lam_min": 202159.9584792707
+        },
+        {
+          "step": 20,
+          "frame_id": 1013,
+          "q_lam_min": 297261.5922264973,
+          "mean_logdet": 38.82671902937812,
+          "min_lam_min": 210288.68215832874
+        },
+        {
+          "step": 21,
+          "frame_id": 229,
+          "q_lam_min": 305955.4959917764,
+          "mean_logdet": 38.89121330066638,
+          "min_lam_min": 215814.24468626903
+        },
+        {
+          "step": 22,
+          "frame_id": 107,
+          "q_lam_min": 314620.47696644295,
+          "mean_logdet": 38.94709844401507,
+          "min_lam_min": 223489.05909403085
+        },
+        {
+          "step": 23,
+          "frame_id": 929,
+          "q_lam_min": 323668.3703533994,
+          "mean_logdet": 39.02119532348846,
+          "min_lam_min": 229740.1768241581
+        }
+      ],
+      "select_time_s": 0.4429,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 6,
+        "n_in_f_unused": 18,
+        "frac_f_surface": 0.25,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 4.0,
+          "span": 915,
+          "pct_gap_le_5": 0.5652
+        },
+        "dt_only_eig_tm": [
+          216469.8204,
+          243059.031,
+          369862.14
+        ],
+        "dt_only_cond_tm": 1.71,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.5072,
+        "joint_eig_tm": [
+          396714.0099,
+          444494.1049,
+          829609.5656
+        ],
+        "joint_cond_tm": 2.09,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.5244
+      }
+    },
+    "R3_CONFIDENCE": {
+      "method": "SEL_C0_COMP_EOPT",
+      "selected_frame_ids": [
+        872,
+        228,
+        1016,
+        1015,
+        1003,
+        379,
+        928,
+        538,
+        1018,
+        1002,
+        235,
+        224,
+        102,
+        236,
+        1014,
+        51,
+        1012,
+        929,
+        378,
+        179,
+        443,
+        103,
+        50,
+        591
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [min_gap=0]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 87413.30270364626,
+          "lam_min": 87413.30270364626,
+          "logdet": 35.85387758831895,
+          "trace": 621001.3451276438,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 228,
+          "primary": 98403.18539743288,
+          "lam_min": 98403.18539743288,
+          "logdet": 36.047911375807615,
+          "trace": 647273.3548683345,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 1016,
+          "primary": 108432.9575161057,
+          "lam_min": 108432.9575161057,
+          "logdet": 36.29030724717521,
+          "trace": 684992.6130905692,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1015,
+          "primary": 118259.78121332286,
+          "lam_min": 118259.78121332286,
+          "logdet": 36.53961043449884,
+          "trace": 727973.4071915215,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 1003,
+          "primary": 128244.0365114261,
+          "lam_min": 128244.0365114261,
+          "logdet": 36.69905962377654,
+          "trace": 757682.2458986985,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 379,
+          "primary": 138414.77541077207,
+          "lam_min": 138414.77541077207,
+          "logdet": 36.85701847714867,
+          "trace": 783584.700132636,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 928,
+          "primary": 148269.17349742205,
+          "lam_min": 148269.17349742205,
+          "logdet": 36.989485633114526,
+          "trace": 812253.5292001057,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 538,
+          "primary": 157652.94038692434,
+          "lam_min": 157652.94038692434,
+          "logdet": 37.111973266162174,
+          "trace": 836784.8275616069,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 1018,
+          "primary": 166104.8425158121,
+          "lam_min": 166104.8425158121,
+          "logdet": 37.245782234607816,
+          "trace": 869411.1755360774,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 1002,
+          "primary": 173526.18466963805,
+          "lam_min": 173526.18466963805,
+          "logdet": 37.33594147963801,
+          "trace": 890241.7417443937,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 235,
+          "primary": 179494.52774912308,
+          "lam_min": 179494.52774912308,
+          "logdet": 37.41842319022731,
+          "trace": 909739.1373212471,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 224,
+          "primary": 185321.25882846376,
+          "lam_min": 185321.25882846376,
+          "logdet": 37.4980777998708,
+          "trace": 929483.4844403458,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 102,
+          "primary": 191603.2731096029,
+          "lam_min": 191603.2731096029,
+          "logdet": 37.579477398855595,
+          "trace": 950857.807357243,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 236,
+          "primary": 198040.50705544304,
+          "lam_min": 198040.50705544304,
+          "logdet": 37.664440040715526,
+          "trace": 972258.4356335413,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 1014,
+          "primary": 204537.60795573564,
+          "lam_min": 204537.60795573564,
+          "logdet": 37.752696498536885,
+          "trace": 998515.7269610148,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 51,
+          "primary": 211122.18424164638,
+          "lam_min": 211122.18424164638,
+          "logdet": 37.81821219136508,
+          "trace": 1016936.089868152,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 1012,
+          "primary": 216703.26477597127,
+          "lam_min": 216703.26477597127,
+          "logdet": 37.88515441759412,
+          "trace": 1037604.8963494316,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 929,
+          "primary": 221866.94163344312,
+          "lam_min": 221866.94163344312,
+          "logdet": 37.95929405379508,
+          "trace": 1060079.62526532,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 378,
+          "primary": 228504.17627254015,
+          "lam_min": 228504.17627254015,
+          "logdet": 38.01716586584774,
+          "trace": 1076413.762824591,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 179,
+          "primary": 233913.74400698088,
+          "lam_min": 233913.74400698088,
+          "logdet": 38.09100640804944,
+          "trace": 1098558.3758787403,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 443,
+          "primary": 241229.65220315245,
+          "lam_min": 241229.65220315245,
+          "logdet": 38.14151043206665,
+          "trace": 1112438.7926930292,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 103,
+          "primary": 246185.04158810558,
+          "lam_min": 246185.04158810558,
+          "logdet": 38.198828494747936,
+          "trace": 1131587.4024848784,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 50,
+          "primary": 251455.7338972989,
+          "lam_min": 251455.7338972989,
+          "logdet": 38.250618727058566,
+          "trace": 1149044.2386034497,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 591,
+          "primary": 256679.8679183114,
+          "lam_min": 256679.8679183114,
+          "logdet": 38.306487096796914,
+          "trace": 1168101.8943132877,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0341,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 6,
+        "n_in_f_unused": 18,
+        "frac_f_surface": 0.25,
+        "temporal": {
+          "min_gap": 1,
+          "median_gap": 7.0,
+          "span": 968,
+          "pct_gap_le_5": 0.4783
+        },
+        "dt_only_eig_tm": [
+          90501.8502,
+          104459.4783,
+          184672.4518
+        ],
+        "dt_only_cond_tm": 2.04,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 35.096,
+        "joint_eig_tm": [
+          256679.8679,
+          258089.0517,
+          653332.9747
+        ],
+        "joint_cond_tm": 2.55,
+        "joint_eff_rank": 3,
+        "joint_logdet": 38.3065
+      }
+    },
+    "G0_EDGE_COUNT_NMS": {
+      "method": "G0_EDGE_COUNT",
+      "selected_frame_ids": [
+        592,
+        726,
+        228,
+        1018,
+        153,
+        86,
+        128,
+        674,
+        702,
+        827,
+        454,
+        854,
+        206,
+        50,
+        553,
+        792,
+        258,
+        964,
+        431,
+        768,
+        482,
+        630,
+        287,
+        513
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "top n_active_dt (min_gap=22)",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 592,
+          "score": 580.0
+        },
+        {
+          "step": 1,
+          "frame_id": 726,
+          "score": 529.0
+        },
+        {
+          "step": 2,
+          "frame_id": 228,
+          "score": 505.0
+        },
+        {
+          "step": 3,
+          "frame_id": 1018,
+          "score": 497.0
+        },
+        {
+          "step": 4,
+          "frame_id": 153,
+          "score": 491.0
+        },
+        {
+          "step": 5,
+          "frame_id": 86,
+          "score": 480.0
+        },
+        {
+          "step": 6,
+          "frame_id": 128,
+          "score": 471.0
+        },
+        {
+          "step": 7,
+          "frame_id": 674,
+          "score": 464.0
+        },
+        {
+          "step": 8,
+          "frame_id": 702,
+          "score": 446.0
+        },
+        {
+          "step": 9,
+          "frame_id": 827,
+          "score": 431.0
+        },
+        {
+          "step": 10,
+          "frame_id": 454,
+          "score": 425.0
+        },
+        {
+          "step": 11,
+          "frame_id": 854,
+          "score": 423.0
+        },
+        {
+          "step": 12,
+          "frame_id": 206,
+          "score": 416.0
+        },
+        {
+          "step": 13,
+          "frame_id": 50,
+          "score": 406.0
+        },
+        {
+          "step": 14,
+          "frame_id": 553,
+          "score": 405.0
+        },
+        {
+          "step": 15,
+          "frame_id": 792,
+          "score": 401.0
+        },
+        {
+          "step": 16,
+          "frame_id": 258,
+          "score": 395.0
+        },
+        {
+          "step": 17,
+          "frame_id": 964,
+          "score": 394.0
+        },
+        {
+          "step": 18,
+          "frame_id": 431,
+          "score": 393.0
+        },
+        {
+          "step": 19,
+          "frame_id": 768,
+          "score": 381.0
+        },
+        {
+          "step": 20,
+          "frame_id": 482,
+          "score": 378.0
+        },
+        {
+          "step": 21,
+          "frame_id": 630,
+          "score": 376.0
+        },
+        {
+          "step": 22,
+          "frame_id": 287,
+          "score": 366.0
+        },
+        {
+          "step": 23,
+          "frame_id": 513,
+          "score": 356.0
+        }
+      ],
+      "select_time_s": 0.0009,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 6,
+        "n_in_f_unused": 18,
+        "frac_f_surface": 0.25,
+        "temporal": {
+          "min_gap": 22,
+          "median_gap": 35.0,
+          "span": 968,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          113941.988,
+          134517.401,
+          231424.7068
+        ],
+        "dt_only_cond_tm": 2.03,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 35.8049,
+        "joint_eig_tm": [
+          237338.5493,
+          303948.2899,
+          629452.1931
+        ],
+        "joint_cond_tm": 2.65,
+        "joint_eff_rank": 3,
+        "joint_logdet": 38.3545
+      }
+    },
+    "G2_DT_DOPT_NMS": {
+      "method": "G2_DT_DOPT",
+      "selected_frame_ids": [
+        1016,
+        872,
+        443,
+        591,
+        379,
+        140,
+        228,
+        292,
+        696,
+        31,
+        928,
+        538,
+        825,
+        103,
+        194,
+        622,
+        799,
+        1038,
+        65,
+        765,
+        1077,
+        730,
+        404,
+        973
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "DT-only Schur logdet(H_t + 1e-06*I) [min_gap=22]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 1016,
+          "primary": 28.62800406130552,
+          "lam_min": 8962.359673950872,
+          "logdet": 28.62800406130552,
+          "trace": 44891.19526666094,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 872,
+          "primary": 31.144381512645815,
+          "lam_min": 20123.916738311553,
+          "logdet": 31.144381512645815,
+          "trace": 114692.60726934469,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 443,
+          "primary": 32.30733879247252,
+          "lam_min": 34171.04140060126,
+          "logdet": 32.30733879247252,
+          "trace": 155305.82859500588,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 591,
+          "primary": 33.02329688913019,
+          "lam_min": 46362.74357633563,
+          "logdet": 33.02329688913019,
+          "trace": 191729.77851251524,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 379,
+          "primary": 33.62040354115996,
+          "lam_min": 51578.07309656761,
+          "logdet": 33.62040354115996,
+          "trace": 232603.1937541636,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 140,
+          "primary": 34.18934430254549,
+          "lam_min": 65224.23891520291,
+          "logdet": 34.18934430254549,
+          "trace": 284322.12294649705,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 228,
+          "primary": 34.56195668681271,
+          "lam_min": 73485.4148465507,
+          "logdet": 34.56195668681271,
+          "trace": 320363.9224040926,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 292,
+          "primary": 34.88557134836264,
+          "lam_min": 83919.31186550135,
+          "logdet": 34.88557134836264,
+          "trace": 359621.62687674013,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 696,
+          "primary": 35.1669056496053,
+          "lam_min": 97709.37507441158,
+          "logdet": 35.1669056496053,
+          "trace": 388281.2800380266,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 31,
+          "primary": 35.42685311520351,
+          "lam_min": 103809.7987294973,
+          "logdet": 35.42685311520351,
+          "trace": 430173.9676065559,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 928,
+          "primary": 35.65334078273524,
+          "lam_min": 110745.82208283785,
+          "logdet": 35.65334078273524,
+          "trace": 466447.15249849914,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 538,
+          "primary": 35.85743467899121,
+          "lam_min": 116565.53810797578,
+          "logdet": 35.85743467899121,
+          "trace": 502700.34762271383,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 825,
+          "primary": 36.0368980203475,
+          "lam_min": 123779.41193059925,
+          "logdet": 36.0368980203475,
+          "trace": 532738.4137158103,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 103,
+          "primary": 36.202110612853424,
+          "lam_min": 133791.41305003403,
+          "logdet": 36.202110612853424,
+          "trace": 559658.1730430336,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 194,
+          "primary": 36.35824088849199,
+          "lam_min": 138053.10333624817,
+          "logdet": 36.35824088849199,
+          "trace": 597309.0159271838,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 622,
+          "primary": 36.49894095408795,
+          "lam_min": 144838.25259122727,
+          "logdet": 36.49894095408795,
+          "trace": 624215.5333010033,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 799,
+          "primary": 36.62955217207793,
+          "lam_min": 150910.70599311756,
+          "logdet": 36.62955217207793,
+          "trace": 653693.4833148499,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 1038,
+          "primary": 36.75455890516103,
+          "lam_min": 154603.69723421146,
+          "logdet": 36.75455890516103,
+          "trace": 686121.0501448372,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 65,
+          "primary": 36.871268325453826,
+          "lam_min": 157325.91273935497,
+          "logdet": 36.871268325453826,
+          "trace": 715935.9555874111,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 765,
+          "primary": 36.98440587504761,
+          "lam_min": 162711.32855056398,
+          "logdet": 36.98440587504761,
+          "trace": 745741.791738691,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 1077,
+          "primary": 37.09161131800142,
+          "lam_min": 166388.36068371916,
+          "logdet": 37.09161131800142,
+          "trace": 774395.310660027,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 730,
+          "primary": 37.194936562373016,
+          "lam_min": 172708.1603700566,
+          "logdet": 37.194936562373016,
+          "trace": 796735.1934400352,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 404,
+          "primary": 37.28672326139365,
+          "lam_min": 176680.26364881225,
+          "logdet": 37.28672326139365,
+          "trace": 824494.8974639223,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 973,
+          "primary": 37.370244978650646,
+          "lam_min": 180477.88056987835,
+          "logdet": 37.370244978650646,
+          "trace": 846188.353674089,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0211,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 6,
+        "n_in_f_unused": 18,
+        "frac_f_surface": 0.25,
+        "temporal": {
+          "min_gap": 22,
+          "median_gap": 39.0,
+          "span": 1046,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          180477.8806,
+          203385.382,
+          462325.0911
+        ],
+        "dt_only_cond_tm": 2.56,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.3702,
+        "joint_eig_tm": [
+          312913.84,
+          514556.8641,
+          821292.2579
+        ],
+        "joint_cond_tm": 2.62,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.4234
+      }
+    },
+    "G3_DT_EOPT_NMS": {
+      "method": "G3_DT_EOPT",
+      "selected_frame_ids": [
+        1016,
+        852,
+        696,
+        51,
+        591,
+        228,
+        929,
+        443,
+        825,
+        113,
+        799,
+        622,
+        82,
+        480,
+        179,
+        147,
+        725,
+        1092,
+        253,
+        673,
+        972,
+        291,
+        379,
+        1038
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "DT-only Schur lambda_min(H_t) [D-opt warmup; min_gap=22]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 1016,
+          "primary": 8962.359673950872,
+          "lam_min": 8962.359673950872,
+          "logdet": 28.62800406130552,
+          "trace": 44891.19526666094,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 852,
+          "primary": 22443.976875807526,
+          "lam_min": 22443.976875807526,
+          "logdet": 30.73383105622127,
+          "trace": 87552.4941630673,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 696,
+          "primary": 32443.104567708415,
+          "lam_min": 32443.104567708415,
+          "logdet": 31.566073825210793,
+          "trace": 112978.48730458062,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 51,
+          "primary": 42663.71134689857,
+          "lam_min": 42663.71134689857,
+          "logdet": 32.316325304488515,
+          "trace": 144196.2512884832,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 591,
+          "primary": 52722.73456765721,
+          "lam_min": 52722.73456765721,
+          "logdet": 32.985078290136094,
+          "trace": 179969.63109584083,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 228,
+          "primary": 63157.255323012025,
+          "lam_min": 63157.255323012025,
+          "logdet": 33.53852330162076,
+          "trace": 217287.34242838316,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 929,
+          "primary": 72841.65269939754,
+          "lam_min": 72841.65269939754,
+          "logdet": 33.967312755697506,
+          "trace": 251115.39327171096,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 443,
+          "primary": 81014.18397422839,
+          "lam_min": 81014.18397422839,
+          "logdet": 34.34512324710596,
+          "trace": 283810.18660647026,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 825,
+          "primary": 90762.58250001314,
+          "lam_min": 90762.58250001314,
+          "logdet": 34.657619602943626,
+          "trace": 315581.4722498806,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 113,
+          "primary": 98628.60444524442,
+          "lam_min": 98628.60444524442,
+          "logdet": 34.867938714185925,
+          "trace": 338031.5678465407,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 799,
+          "primary": 107406.14099082562,
+          "lam_min": 107406.14099082562,
+          "logdet": 35.115672553811635,
+          "trace": 368846.01477519574,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 622,
+          "primary": 113220.84200666902,
+          "lam_min": 113220.84200666902,
+          "logdet": 35.32110633751755,
+          "trace": 396385.32825511234,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 82,
+          "primary": 118816.66805333196,
+          "lam_min": 118816.66805333196,
+          "logdet": 35.43480901806309,
+          "trace": 410949.1835546858,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 480,
+          "primary": 124159.01225533045,
+          "lam_min": 124159.01225533045,
+          "logdet": 35.58301673288394,
+          "trace": 431639.2283737323,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 179,
+          "primary": 130551.12424927618,
+          "lam_min": 130551.12424927618,
+          "logdet": 35.79262335530268,
+          "trace": 464756.9125072275,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 147,
+          "primary": 138610.48448898367,
+          "lam_min": 138610.48448898367,
+          "logdet": 35.91799993936887,
+          "trace": 483772.32456794794,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 725,
+          "primary": 143229.014744994,
+          "lam_min": 143229.014744994,
+          "logdet": 36.02286736400518,
+          "trace": 500700.27347769006,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 1092,
+          "primary": 149088.26465631896,
+          "lam_min": 149088.26465631896,
+          "logdet": 36.146181923237066,
+          "trace": 522219.08441780636,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 253,
+          "primary": 153987.6049739446,
+          "lam_min": 153987.6049739446,
+          "logdet": 36.24210329159257,
+          "trace": 539270.925101734,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 673,
+          "primary": 158479.24501806943,
+          "lam_min": 158479.24501806943,
+          "logdet": 36.31827209104282,
+          "trace": 552832.1029038613,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 972,
+          "primary": 162763.70117715863,
+          "lam_min": 162763.70117715863,
+          "logdet": 36.39937138416164,
+          "trace": 567929.7561676566,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 291,
+          "primary": 166797.55733373028,
+          "lam_min": 166797.55733373028,
+          "logdet": 36.55655783338243,
+          "trace": 600070.19864191,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 379,
+          "primary": 178347.63980945534,
+          "lam_min": 178347.63980945534,
+          "logdet": 36.78447895764222,
+          "trace": 646171.426802547,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 1038,
+          "primary": 185738.9536228312,
+          "lam_min": 185738.9536228312,
+          "logdet": 36.914715897114604,
+          "trace": 677170.4517380467,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0221,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 3,
+        "n_in_f_unused": 21,
+        "frac_f_surface": 0.125,
+        "temporal": {
+          "min_gap": 22,
+          "median_gap": 37.0,
+          "span": 1041,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          185738.9536,
+          196325.0565,
+          295106.4416
+        ],
+        "dt_only_cond_tm": 1.59,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 36.9147,
+        "joint_eig_tm": [
+          311699.5687,
+          371615.478,
+          726696.1504
+        ],
+        "joint_cond_tm": 2.33,
+        "joint_eff_rank": 3,
+        "joint_logdet": 38.9717
+      }
+    },
+    "SEL_C0_COMP_EOPT_NMS": {
+      "method": "SEL_C0_COMP_EOPT",
+      "selected_frame_ids": [
+        872,
+        228,
+        379,
+        1016,
+        443,
+        538,
+        102,
+        51,
+        929,
+        591,
+        179,
+        694,
+        140,
+        484,
+        619,
+        825,
+        767,
+        965,
+        1092,
+        78,
+        792,
+        993,
+        257,
+        206
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [min_gap=22]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 94737.15436707076,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 228,
+          "primary": 118271.2375351538,
+          "lam_min": 118271.2375351538,
+          "logdet": 36.60779711466112,
+          "trace": 749637.0264523118,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 379,
+          "primary": 143343.67204785737,
+          "lam_min": 143343.67204785737,
+          "logdet": 36.91488970097331,
+          "trace": 805766.6588261204,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 1016,
+          "primary": 166602.42310606004,
+          "lam_min": 166602.42310606004,
+          "logdet": 37.28364344981843,
+          "trace": 881455.8565362358,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 443,
+          "primary": 183595.99305213217,
+          "lam_min": 183595.99305213217,
+          "logdet": 37.47945279573588,
+          "trace": 921592.894602614,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 538,
+          "primary": 200031.18340977016,
+          "lam_min": 200031.18340977016,
+          "logdet": 37.68479140551629,
+          "trace": 974949.1144203902,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 102,
+          "primary": 212554.11609840393,
+          "lam_min": 212554.11609840393,
+          "logdet": 37.83047704940491,
+          "trace": 1014779.2415115136,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 51,
+          "primary": 225302.63723410387,
+          "lam_min": 225302.63723410387,
+          "logdet": 37.966150440310805,
+          "trace": 1052848.4035221233,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 929,
+          "primary": 235951.52520672398,
+          "lam_min": 235951.52520672398,
+          "logdet": 38.10076711641938,
+          "trace": 1096983.5513120703,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 591,
+          "primary": 245431.54725474038,
+          "lam_min": 245431.54725474038,
+          "logdet": 38.22276507910194,
+          "trace": 1138013.4012703286,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 179,
+          "primary": 254535.21477052706,
+          "lam_min": 254535.21477052706,
+          "logdet": 38.34479456276048,
+          "trace": 1180950.0107199443,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 694,
+          "primary": 263388.477891858,
+          "lam_min": 263388.477891858,
+          "logdet": 38.41143645894873,
+          "trace": 1201724.0629438458,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 140,
+          "primary": 272646.5490321354,
+          "lam_min": 272646.5490321354,
+          "logdet": 38.59964666415647,
+          "trace": 1265148.806662156,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 484,
+          "primary": 281505.8476531789,
+          "lam_min": 281505.8476531789,
+          "logdet": 38.669874972193455,
+          "trace": 1289091.8384651584,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 619,
+          "primary": 289792.0055298265,
+          "lam_min": 289792.0055298265,
+          "logdet": 38.744018779211686,
+          "trace": 1317094.640368164,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 825,
+          "primary": 298012.74527368485,
+          "lam_min": 298012.74527368485,
+          "logdet": 38.8274703272275,
+          "trace": 1352490.345533961,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 767,
+          "primary": 305612.78687371983,
+          "lam_min": 305612.78687371983,
+          "logdet": 38.8777016543497,
+          "trace": 1371675.3485899759,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 965,
+          "primary": 313060.54617502884,
+          "lam_min": 313060.54617502884,
+          "logdet": 38.94735437084503,
+          "trace": 1397899.600401137,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 1092,
+          "primary": 320195.40482197586,
+          "lam_min": 320195.40482197586,
+          "logdet": 39.00610199285669,
+          "trace": 1422802.6446442246,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 78,
+          "primary": 327147.8091586031,
+          "lam_min": 327147.8091586031,
+          "logdet": 39.05536767283034,
+          "trace": 1442349.5522675263,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 792,
+          "primary": 334144.8328644323,
+          "lam_min": 334144.8328644323,
+          "logdet": 39.112961928136954,
+          "trace": 1467625.926475829,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 993,
+          "primary": 341095.5574090707,
+          "lam_min": 341095.5574090707,
+          "logdet": 39.18721731888833,
+          "trace": 1499699.105185546,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 257,
+          "primary": 347687.6913195202,
+          "lam_min": 347687.6913195202,
+          "logdet": 39.23082796111194,
+          "trace": 1518354.929132314,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 206,
+          "primary": 353863.9787746249,
+          "lam_min": 353863.9787746249,
+          "logdet": 39.27856934869337,
+          "trace": 1539384.8258055076,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0211,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 6,
+        "n_in_f_unused": 18,
+        "frac_f_surface": 0.25,
+        "temporal": {
+          "min_gap": 22,
+          "median_gap": 38.0,
+          "span": 1041,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          170767.2157,
+          207183.7213,
+          359684.9495
+        ],
+        "dt_only_cond_tm": 2.11,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.0824,
+        "joint_eig_tm": [
+          353863.9788,
+          425287.5779,
+          760233.2692
+        ],
+        "joint_cond_tm": 2.15,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.2786
+      }
+    },
+    "SEL_C1_COMP_DOPT_NMS": {
+      "method": "SEL_C1_COMP_DOPT",
+      "selected_frame_ids": [
+        872,
+        1015,
+        140,
+        379,
+        228,
+        538,
+        194,
+        928,
+        443,
+        31,
+        292,
+        65,
+        591,
+        102,
+        1038,
+        825,
+        992,
+        765,
+        1077,
+        630,
+        799,
+        479,
+        403,
+        965
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): Schur logdet(H_t + 1e-06*I) [min_gap=22]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 36.187191519700484,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 1015,
+          "primary": 36.70202599320224,
+          "lam_min": 117997.73205309194,
+          "logdet": 36.70202599320224,
+          "trace": 768381.0274344261,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 140,
+          "primary": 37.039502119892234,
+          "lam_min": 127997.93979576709,
+          "logdet": 37.039502119892234,
+          "trace": 837748.525267868,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 379,
+          "primary": 37.34802959051799,
+          "lam_min": 156535.82279764116,
+          "logdet": 37.34802959051799,
+          "trace": 897442.457819155,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 228,
+          "primary": 37.59540202699446,
+          "lam_min": 179668.03709516543,
+          "logdet": 37.59540202699446,
+          "trace": 955825.979337565,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 538,
+          "primary": 37.79745256714589,
+          "lam_min": 194409.35074476237,
+          "logdet": 37.79745256714589,
+          "trace": 1008742.4095735333,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 194,
+          "primary": 37.9762411061564,
+          "lam_min": 202351.03475703046,
+          "logdet": 37.9762411061564,
+          "trace": 1062532.6587993656,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 928,
+          "primary": 38.136327854722076,
+          "lam_min": 212295.6293924457,
+          "logdet": 38.136327854722076,
+          "trace": 1114532.9556022095,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 443,
+          "primary": 38.27297823095614,
+          "lam_min": 230985.78527416417,
+          "logdet": 38.27297823095614,
+          "trace": 1151800.1185332346,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 31,
+          "primary": 38.40162371789852,
+          "lam_min": 233440.88070658979,
+          "logdet": 38.40162371789852,
+          "trace": 1204227.888318881,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 292,
+          "primary": 38.5207773772843,
+          "lam_min": 236157.84784782573,
+          "logdet": 38.5207773772843,
+          "trace": 1247531.5402249368,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 65,
+          "primary": 38.62503330100721,
+          "lam_min": 241698.0353042329,
+          "logdet": 38.62503330100721,
+          "trace": 1287740.2740369241,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 591,
+          "primary": 38.72357901177297,
+          "lam_min": 251913.10782512836,
+          "logdet": 38.72357901177297,
+          "trace": 1326707.4511926565,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 102,
+          "primary": 38.817665774829024,
+          "lam_min": 262810.1712140135,
+          "logdet": 38.817665774829024,
+          "trace": 1362800.345081163,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 1038,
+          "primary": 38.907663954825146,
+          "lam_min": 266292.2516258964,
+          "logdet": 38.907663954825146,
+          "trace": 1400780.274277932,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 825,
+          "primary": 38.989918141394824,
+          "lam_min": 276126.2631564017,
+          "logdet": 38.989918141394824,
+          "trace": 1436157.6472589802,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 992,
+          "primary": 39.0651409157679,
+          "lam_min": 280548.6024023432,
+          "logdet": 39.0651409157679,
+          "trace": 1469717.2680553058,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 765,
+          "primary": 39.139344143261326,
+          "lam_min": 288014.4555235887,
+          "logdet": 39.139344143261326,
+          "trace": 1503694.260131298,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 1077,
+          "primary": 39.207185874263175,
+          "lam_min": 290631.53160416073,
+          "logdet": 39.207185874263175,
+          "trace": 1538020.3686774203,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 630,
+          "primary": 39.2711745741833,
+          "lam_min": 296059.1166693398,
+          "logdet": 39.2711745741833,
+          "trace": 1569636.7049440448,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 799,
+          "primary": 39.331589215551205,
+          "lam_min": 302016.2524888932,
+          "logdet": 39.331589215551205,
+          "trace": 1600256.7939779437,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 479,
+          "primary": 39.386822712224664,
+          "lam_min": 309330.09046235244,
+          "logdet": 39.386822712224664,
+          "trace": 1626100.7067304188,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 403,
+          "primary": 39.43856178616769,
+          "lam_min": 311330.8659580779,
+          "logdet": 39.43856178616769,
+          "trace": 1658123.5446933215,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 965,
+          "primary": 39.489452477174915,
+          "lam_min": 317877.5218737132,
+          "logdet": 39.489452477174915,
+          "trace": 1681766.0322397244,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.021,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 7,
+        "n_in_f_unused": 17,
+        "frac_f_surface": 0.2917,
+        "temporal": {
+          "min_gap": 23,
+          "median_gap": 38.0,
+          "span": 1046,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          168229.2275,
+          192288.3707,
+          483254.4693
+        ],
+        "dt_only_cond_tm": 2.87,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.2881,
+        "joint_eig_tm": [
+          317877.5219,
+          538312.3443,
+          825576.1661
+        ],
+        "joint_cond_tm": 2.6,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.4895
+      }
+    },
+    "SEL_C2_WEAK_DIR_NMS": {
+      "method": "SEL_C2_WEAK_DIRECTION",
+      "selected_frame_ids": [
+        872,
+        1025,
+        140,
+        31,
+        194,
+        1003,
+        538,
+        292,
+        928,
+        236,
+        65,
+        1077,
+        350,
+        799,
+        765,
+        976,
+        843,
+        404,
+        630,
+        432,
+        951,
+        379,
+        591,
+        485
+      ],
+      "n_candidates": 1101,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "H_S + 1.0*sum(H_i): lambda_min(V_w^T H_t V_w) [min_gap=22]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 872,
+          "primary": 117723.03568245482,
+          "lam_min": 94737.15436707076,
+          "logdet": 36.187191519700484,
+          "trace": 684903.4319642845,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 1025,
+          "primary": 152523.57551706783,
+          "lam_min": 104065.93525055659,
+          "logdet": 36.644033351464586,
+          "trace": 763020.0662697793,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 140,
+          "primary": 182495.79163782895,
+          "lam_min": 112482.34603871101,
+          "logdet": 36.969101564880816,
+          "trace": 831884.2973948308,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 31,
+          "primary": 208907.01086788147,
+          "lam_min": 115544.62452754972,
+          "logdet": 37.18065599720684,
+          "trace": 890112.5745990202,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 194,
+          "primary": 233750.26712748167,
+          "lam_min": 122923.74569365491,
+          "logdet": 37.389685776455394,
+          "trace": 944317.1671974552,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 1003,
+          "primary": 257826.9929820928,
+          "lam_min": 135667.8063322889,
+          "logdet": 37.617384869769296,
+          "trace": 1000508.2343622532,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 538,
+          "primary": 281773.50400232564,
+          "lam_min": 153459.64000135212,
+          "logdet": 37.84173078928429,
+          "trace": 1055677.343297794,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 292,
+          "primary": 304816.85904637526,
+          "lam_min": 156129.50287729703,
+          "logdet": 37.9710583348493,
+          "trace": 1099035.0556736388,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 928,
+          "primary": 325939.505849667,
+          "lam_min": 166330.56110211648,
+          "logdet": 38.12826990222643,
+          "trace": 1149781.073981189,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 236,
+          "primary": 346167.5218465266,
+          "lam_min": 181924.86874337035,
+          "logdet": 38.2912244006059,
+          "trace": 1197439.6176696182,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 65,
+          "primary": 363982.68403470115,
+          "lam_min": 188389.9332836801,
+          "logdet": 38.402349029437005,
+          "trace": 1237610.504209619,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 1077,
+          "primary": 381557.8841716596,
+          "lam_min": 191222.03823158538,
+          "logdet": 38.488761371096885,
+          "trace": 1273527.8640868883,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 350,
+          "primary": 398593.84887620393,
+          "lam_min": 192117.55743025872,
+          "logdet": 38.555296246298575,
+          "trace": 1305556.186836664,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 799,
+          "primary": 414910.60543415626,
+          "lam_min": 198322.42182409187,
+          "logdet": 38.63521714366386,
+          "trace": 1337105.156622698,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 765,
+          "primary": 431102.952384449,
+          "lam_min": 205453.3915395567,
+          "logdet": 38.718689358255226,
+          "trace": 1370875.5338020152,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 976,
+          "primary": 447088.6418616359,
+          "lam_min": 210821.62710603757,
+          "logdet": 38.79093367091524,
+          "trace": 1399590.6798955025,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 843,
+          "primary": 463051.13393189566,
+          "lam_min": 218750.62633690046,
+          "logdet": 38.86962649944661,
+          "trace": 1430075.1430301585,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 404,
+          "primary": 478585.67645892233,
+          "lam_min": 220597.4372700198,
+          "logdet": 38.92343346823772,
+          "trace": 1458858.4450437496,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 630,
+          "primary": 493335.18688392616,
+          "lam_min": 225860.15660229238,
+          "logdet": 38.987623455693615,
+          "trace": 1489193.3888023738,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 432,
+          "primary": 507573.1637358554,
+          "lam_min": 235151.78766723134,
+          "logdet": 39.063178926588385,
+          "trace": 1519379.7256943458,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 951,
+          "primary": 520652.88051749323,
+          "lam_min": 238001.02851571157,
+          "logdet": 39.112244103310765,
+          "trace": 1541582.1205425286,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 379,
+          "primary": 533816.7938470079,
+          "lam_min": 263216.6770950105,
+          "logdet": 39.24866723591991,
+          "trace": 1592170.7942998859,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 591,
+          "primary": 546600.6688931383,
+          "lam_min": 273305.29214690236,
+          "logdet": 39.328412397958424,
+          "trace": 1629858.3730813912,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 485,
+          "primary": 558750.0157279135,
+          "lam_min": 280344.27603884705,
+          "logdet": 39.37975764414697,
+          "trace": 1653153.1142506297,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0219,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 10,
+        "n_in_f_unused": 14,
+        "frac_f_surface": 0.4167,
+        "temporal": {
+          "min_gap": 22,
+          "median_gap": 42.0,
+          "span": 1046,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          143963.0356,
+          165673.474,
+          514359.5003
+        ],
+        "dt_only_cond_tm": 3.57,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 37.0458,
+        "joint_eig_tm": [
+          280344.276,
+          546452.3907,
+          826356.4475
+        ],
+        "joint_cond_tm": 2.95,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.3798
+      }
+    },
+    "SEL_C3_COMP_UNUSED_NMS": {
+      "method": "SEL_C3_COMP_UNUSED",
+      "selected_frame_ids": [
+        538,
+        1016,
+        928,
+        379,
+        139,
+        235,
+        443,
+        179,
+        51,
+        102,
+        591,
+        694,
+        619,
+        484,
+        825,
+        273,
+        767,
+        207,
+        792,
+        1092,
+        974,
+        79,
+        873,
+        851
+      ],
+      "n_candidates": 773,
+      "n_requested": 24,
+      "n_selected": 24,
+      "shortfall": 0,
+      "objective": "F_unused only; H_S + 1.0*sum(H_i): Schur lambda_min(H_t) [min_gap=22]",
+      "fallback_note": "",
+      "step_scores": [
+        {
+          "step": 0,
+          "frame_id": 538,
+          "primary": 92514.17306481376,
+          "lam_min": 92514.17306481376,
+          "logdet": 35.926184035346694,
+          "trace": 619977.690850084,
+          "warmup_dopt": false
+        },
+        {
+          "step": 1,
+          "frame_id": 1016,
+          "primary": 116120.69889611067,
+          "lam_min": 116120.69889611067,
+          "logdet": 36.42424605869135,
+          "trace": 699410.516928634,
+          "warmup_dopt": false
+        },
+        {
+          "step": 2,
+          "frame_id": 928,
+          "primary": 133565.12707680964,
+          "lam_min": 133565.12707680964,
+          "logdet": 36.73160568866345,
+          "trace": 758741.9046192977,
+          "warmup_dopt": false
+        },
+        {
+          "step": 3,
+          "frame_id": 379,
+          "primary": 149889.6899128615,
+          "lam_min": 149889.6899128615,
+          "logdet": 37.04247348157602,
+          "trace": 816785.5122521555,
+          "warmup_dopt": false
+        },
+        {
+          "step": 4,
+          "frame_id": 139,
+          "primary": 170093.25961189566,
+          "lam_min": 170093.25961189566,
+          "logdet": 37.30010933936886,
+          "trace": 879639.3024038826,
+          "warmup_dopt": false
+        },
+        {
+          "step": 5,
+          "frame_id": 235,
+          "primary": 184241.84271659146,
+          "lam_min": 184241.84271659146,
+          "logdet": 37.505977944107016,
+          "trace": 928452.8480587804,
+          "warmup_dopt": false
+        },
+        {
+          "step": 6,
+          "frame_id": 443,
+          "primary": 199723.88396616964,
+          "lam_min": 199723.88396616964,
+          "logdet": 37.672847786845395,
+          "trace": 967274.4528979349,
+          "warmup_dopt": false
+        },
+        {
+          "step": 7,
+          "frame_id": 179,
+          "primary": 213201.16325500223,
+          "lam_min": 213201.16325500223,
+          "logdet": 37.84628833205788,
+          "trace": 1014903.6062664324,
+          "warmup_dopt": false
+        },
+        {
+          "step": 8,
+          "frame_id": 51,
+          "primary": 225406.95906330584,
+          "lam_min": 225406.95906330584,
+          "logdet": 37.976857213107195,
+          "trace": 1052853.543776473,
+          "warmup_dopt": false
+        },
+        {
+          "step": 9,
+          "frame_id": 102,
+          "primary": 236982.0020225469,
+          "lam_min": 236982.0020225469,
+          "logdet": 38.099759805325455,
+          "trace": 1091422.9235493273,
+          "warmup_dopt": false
+        },
+        {
+          "step": 10,
+          "frame_id": 591,
+          "primary": 247304.60063421034,
+          "lam_min": 247304.60063421034,
+          "logdet": 38.22197228197497,
+          "trace": 1132513.2077934972,
+          "warmup_dopt": false
+        },
+        {
+          "step": 11,
+          "frame_id": 694,
+          "primary": 256232.57769841998,
+          "lam_min": 256232.57769841998,
+          "logdet": 38.2884957786454,
+          "trace": 1152604.4820011258,
+          "warmup_dopt": false
+        },
+        {
+          "step": 12,
+          "frame_id": 619,
+          "primary": 265368.941040166,
+          "lam_min": 265368.941040166,
+          "logdet": 38.382292246154144,
+          "trace": 1182476.590449573,
+          "warmup_dopt": false
+        },
+        {
+          "step": 13,
+          "frame_id": 484,
+          "primary": 274440.6081632071,
+          "lam_min": 274440.6081632071,
+          "logdet": 38.457960921618884,
+          "trace": 1206743.5787851121,
+          "warmup_dopt": false
+        },
+        {
+          "step": 14,
+          "frame_id": 825,
+          "primary": 282188.64877664455,
+          "lam_min": 282188.64877664455,
+          "logdet": 38.556199241361526,
+          "trace": 1243502.2736313813,
+          "warmup_dopt": false
+        },
+        {
+          "step": 15,
+          "frame_id": 273,
+          "primary": 289929.0474310138,
+          "lam_min": 289929.0474310138,
+          "logdet": 38.64695135712606,
+          "trace": 1274704.585187906,
+          "warmup_dopt": false
+        },
+        {
+          "step": 16,
+          "frame_id": 767,
+          "primary": 298053.88170238567,
+          "lam_min": 298053.88170238567,
+          "logdet": 38.70275513698304,
+          "trace": 1294557.1539964955,
+          "warmup_dopt": false
+        },
+        {
+          "step": 17,
+          "frame_id": 207,
+          "primary": 305691.2318228135,
+          "lam_min": 305691.2318228135,
+          "logdet": 38.775519313617686,
+          "trace": 1320981.2021024472,
+          "warmup_dopt": false
+        },
+        {
+          "step": 18,
+          "frame_id": 792,
+          "primary": 312988.338250606,
+          "lam_min": 312988.338250606,
+          "logdet": 38.843667499998766,
+          "trace": 1347494.9725114969,
+          "warmup_dopt": false
+        },
+        {
+          "step": 19,
+          "frame_id": 1092,
+          "primary": 320029.9429201874,
+          "lam_min": 320029.9429201874,
+          "logdet": 38.906077846649765,
+          "trace": 1372780.278880856,
+          "warmup_dopt": false
+        },
+        {
+          "step": 20,
+          "frame_id": 974,
+          "primary": 326738.2473463695,
+          "lam_min": 326738.2473463695,
+          "logdet": 38.967047549134136,
+          "trace": 1397825.3951224827,
+          "warmup_dopt": false
+        },
+        {
+          "step": 21,
+          "frame_id": 79,
+          "primary": 333045.51850455423,
+          "lam_min": 333045.51850455423,
+          "logdet": 39.0036338173865,
+          "trace": 1412015.3205269314,
+          "warmup_dopt": false
+        },
+        {
+          "step": 22,
+          "frame_id": 873,
+          "primary": 339634.76389866864,
+          "lam_min": 339634.76389866864,
+          "logdet": 39.13136713366798,
+          "trace": 1470302.6421075552,
+          "warmup_dopt": false
+        },
+        {
+          "step": 23,
+          "frame_id": 851,
+          "primary": 345571.17407413514,
+          "lam_min": 345571.17407413514,
+          "logdet": 39.18973443642471,
+          "trace": 1498457.403732053,
+          "warmup_dopt": false
+        }
+      ],
+      "select_time_s": 0.0147,
+      "summary": {
+        "n_selected": 24,
+        "n_in_f_surface": 0,
+        "n_in_f_unused": 24,
+        "frac_f_surface": 0.0,
+        "temporal": {
+          "min_gap": 22,
+          "median_gap": 40.0,
+          "span": 1041,
+          "pct_gap_le_5": 0.0
+        },
+        "dt_only_eig_tm": [
+          160974.8924,
+          199404.7664,
+          342732.557
+        ],
+        "dt_only_cond_tm": 2.13,
+        "dt_only_eff_rank": 3,
+        "dt_only_logdet": 36.9368,
+        "joint_eig_tm": [
+          345571.1741,
+          405116.6872,
+          747769.5424
+        ],
+        "joint_cond_tm": 2.16,
+        "joint_eff_rank": 3,
+        "joint_logdet": 39.1897
+      }
+    }
+  }
+}

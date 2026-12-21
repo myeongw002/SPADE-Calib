@@ -23,6 +23,7 @@ datasets/
 outputs/
 results/*
 !results/paper_audit_20261221/
+!results/complementary_scene_selection_20261221/
 runs/
 cache/
 artifacts/

@@ -1,0 +1,338 @@
+{
+  "git_commit": "a17f88b",
+  "policy": "SVD SO(3) re-orthogonalization applied to X_C3 before all EXP-3/EXP-4 runs",
+  "jitter_sensitivity_1e-6m_10trials": {
+    "02": {
+      "(True,2)": 7,
+      "(False,0)": 3
+    },
+    "06": {
+      "(True,2)": 10
+    },
+    "08": {
+      "(True,2)": 6,
+      "(False,0)": 4
+    }
+  },
+  "per_seq": {
+    "00": {
+      "deg_multi": false,
+      "det_R_raw": 0.9999998087633558,
+      "ortho_err_raw": 8.062944341479493e-07,
+      "ref_D_t_cm": 2.06,
+      "ref_D_r_deg": 0.117,
+      "raw_6dec": {
+        "t_cm": 2.1002,
+        "r_deg": 0.11882,
+        "pose_diff_vs_ref_cm": 0.05689,
+        "pose_diff_vs_ref_deg": 0.00169,
+        "n_dt": 6867,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 39,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 2.0647,
+        "r_deg": 0.11781,
+        "pose_diff_vs_ref_cm": 0.00633,
+        "pose_diff_vs_ref_deg": 0.00043,
+        "n_dt": 6867,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 33,
+        "opt_message": "`ftol` termination condition is satisfied."
+      }
+    },
+    "01": {
+      "deg_multi": true,
+      "det_R_raw": 1.0000000179840252,
+      "ortho_err_raw": 1.3786120011629169e-06,
+      "ref_D_t_cm": 301.67,
+      "ref_D_r_deg": 0.235,
+      "raw_6dec": {
+        "t_cm": 301.6656,
+        "r_deg": 0.23504,
+        "pose_diff_vs_ref_cm": 0.0,
+        "pose_diff_vs_ref_deg": 0.0,
+        "n_dt": 5721,
+        "opt_success": false,
+        "opt_status": 0,
+        "nfev": 135,
+        "opt_message": "The maximum number of function evaluations is exceeded."
+      },
+      "svd_orth": {
+        "t_cm": 301.6656,
+        "r_deg": 0.23504,
+        "pose_diff_vs_ref_cm": 0.0,
+        "pose_diff_vs_ref_deg": 0.0,
+        "n_dt": 5721,
+        "opt_success": false,
+        "opt_status": 0,
+        "nfev": 135,
+        "opt_message": "The maximum number of function evaluations is exceeded."
+      }
+    },
+    "02": {
+      "deg_multi": false,
+      "det_R_raw": 0.99999990131003,
+      "ortho_err_raw": 1.3783042065234278e-06,
+      "ref_D_t_cm": 5.73,
+      "ref_D_r_deg": 0.174,
+      "raw_6dec": {
+        "t_cm": 6.0659,
+        "r_deg": 0.20346,
+        "pose_diff_vs_ref_cm": 10.45913,
+        "pose_diff_vs_ref_deg": 0.35364,
+        "n_dt": 4928,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 57,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 5.7311,
+        "r_deg": 0.17439,
+        "pose_diff_vs_ref_cm": 0.0,
+        "pose_diff_vs_ref_deg": 0.0,
+        "n_dt": 4883,
+        "opt_success": false,
+        "opt_status": 0,
+        "nfev": 90,
+        "opt_message": "The maximum number of function evaluations is exceeded."
+      }
+    },
+    "03": {
+      "deg_multi": false,
+      "det_R_raw": 1.000000830093308,
+      "ortho_err_raw": 1.4650155096685563e-06,
+      "ref_D_t_cm": 2.06,
+      "ref_D_r_deg": 0.116,
+      "raw_6dec": {
+        "t_cm": 2.0315,
+        "r_deg": 0.11569,
+        "pose_diff_vs_ref_cm": 0.02802,
+        "pose_diff_vs_ref_deg": 0.00158,
+        "n_dt": 6533,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 38,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 2.05,
+        "r_deg": 0.11515,
+        "pose_diff_vs_ref_cm": 0.01559,
+        "pose_diff_vs_ref_deg": 0.00097,
+        "n_dt": 6533,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 37,
+        "opt_message": "`ftol` termination condition is satisfied."
+      }
+    },
+    "04": {
+      "deg_multi": false,
+      "det_R_raw": 1.0000004856199747,
+      "ortho_err_raw": 7.567387730017055e-07,
+      "ref_D_t_cm": 17.86,
+      "ref_D_r_deg": 0.062,
+      "raw_6dec": {
+        "t_cm": 17.8744,
+        "r_deg": 0.0641,
+        "pose_diff_vs_ref_cm": 0.08789,
+        "pose_diff_vs_ref_deg": 0.00294,
+        "n_dt": 3014,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 48,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 17.8831,
+        "r_deg": 0.06159,
+        "pose_diff_vs_ref_cm": 0.06102,
+        "pose_diff_vs_ref_deg": 0.0019,
+        "n_dt": 3014,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 49,
+        "opt_message": "`ftol` termination condition is satisfied."
+      }
+    },
+    "05": {
+      "deg_multi": false,
+      "det_R_raw": 1.0000001123015225,
+      "ortho_err_raw": 1.3909793227798728e-06,
+      "ref_D_t_cm": 2.31,
+      "ref_D_r_deg": 0.147,
+      "raw_6dec": {
+        "t_cm": 2.3354,
+        "r_deg": 0.14672,
+        "pose_diff_vs_ref_cm": 0.07387,
+        "pose_diff_vs_ref_deg": 0.00184,
+        "n_dt": 7081,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 44,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 2.3363,
+        "r_deg": 0.14668,
+        "pose_diff_vs_ref_cm": 0.07154,
+        "pose_diff_vs_ref_deg": 0.00175,
+        "n_dt": 7081,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 43,
+        "opt_message": "`ftol` termination condition is satisfied."
+      }
+    },
+    "06": {
+      "deg_multi": false,
+      "det_R_raw": 0.9999995835625144,
+      "ortho_err_raw": 1.5130138050811307e-06,
+      "ref_D_t_cm": 1.81,
+      "ref_D_r_deg": 0.164,
+      "raw_6dec": {
+        "t_cm": 1.7443,
+        "r_deg": 0.18505,
+        "pose_diff_vs_ref_cm": 0.45486,
+        "pose_diff_vs_ref_deg": 0.02193,
+        "n_dt": 8080,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 45,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 1.7409,
+        "r_deg": 0.18517,
+        "pose_diff_vs_ref_cm": 0.45631,
+        "pose_diff_vs_ref_deg": 0.02216,
+        "n_dt": 8080,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 36,
+        "opt_message": "`ftol` termination condition is satisfied."
+      }
+    },
+    "07": {
+      "deg_multi": false,
+      "det_R_raw": 0.9999995919791268,
+      "ortho_err_raw": 1.3512902346439545e-06,
+      "ref_D_t_cm": 3.01,
+      "ref_D_r_deg": 0.121,
+      "raw_6dec": {
+        "t_cm": 3.0134,
+        "r_deg": 0.12205,
+        "pose_diff_vs_ref_cm": 0.00449,
+        "pose_diff_vs_ref_deg": 0.00079,
+        "n_dt": 6664,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 34,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 3.0162,
+        "r_deg": 0.12213,
+        "pose_diff_vs_ref_cm": 0.00714,
+        "pose_diff_vs_ref_deg": 0.00082,
+        "n_dt": 6664,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 34,
+        "opt_message": "`ftol` termination condition is satisfied."
+      }
+    },
+    "08": {
+      "deg_multi": false,
+      "det_R_raw": 0.9999991333863834,
+      "ortho_err_raw": 1.403129904997035e-06,
+      "ref_D_t_cm": 2.97,
+      "ref_D_r_deg": 0.099,
+      "raw_6dec": {
+        "t_cm": 2.6484,
+        "r_deg": 0.26066,
+        "pose_diff_vs_ref_cm": 3.71967,
+        "pose_diff_vs_ref_deg": 0.35576,
+        "n_dt": 6980,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 54,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 2.9681,
+        "r_deg": 0.09894,
+        "pose_diff_vs_ref_cm": 0.0,
+        "pose_diff_vs_ref_deg": 0.0,
+        "n_dt": 6969,
+        "opt_success": false,
+        "opt_status": 0,
+        "nfev": 90,
+        "opt_message": "The maximum number of function evaluations is exceeded."
+      }
+    },
+    "09": {
+      "deg_multi": false,
+      "det_R_raw": 1.0000001697438785,
+      "ortho_err_raw": 7.374293940146025e-07,
+      "ref_D_t_cm": 1.92,
+      "ref_D_r_deg": 0.048,
+      "raw_6dec": {
+        "t_cm": 1.9075,
+        "r_deg": 0.04884,
+        "pose_diff_vs_ref_cm": 0.01805,
+        "pose_diff_vs_ref_deg": 0.00089,
+        "n_dt": 5823,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 54,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 1.9052,
+        "r_deg": 0.04886,
+        "pose_diff_vs_ref_cm": 0.02137,
+        "pose_diff_vs_ref_deg": 0.00101,
+        "n_dt": 5823,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 55,
+        "opt_message": "`ftol` termination condition is satisfied."
+      }
+    },
+    "10": {
+      "deg_multi": false,
+      "det_R_raw": 1.0000005727185168,
+      "ortho_err_raw": 7.676437911945958e-07,
+      "ref_D_t_cm": 3.64,
+      "ref_D_r_deg": 0.236,
+      "raw_6dec": {
+        "t_cm": 3.6484,
+        "r_deg": 0.23659,
+        "pose_diff_vs_ref_cm": 0.01324,
+        "pose_diff_vs_ref_deg": 0.0009,
+        "n_dt": 6729,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 44,
+        "opt_message": "`ftol` termination condition is satisfied."
+      },
+      "svd_orth": {
+        "t_cm": 3.6299,
+        "r_deg": 0.23619,
+        "pose_diff_vs_ref_cm": 0.06967,
+        "pose_diff_vs_ref_deg": 0.00245,
+        "n_dt": 6729,
+        "opt_success": true,
+        "opt_status": 2,
+        "nfev": 49,
+        "opt_message": "`ftol` termination condition is satisfied."
+      }
+    }
+  }
+}

@@ -359,6 +359,36 @@ python3 scripts/experiments/eval_multiscale_uniform_vs_dp.py
   (documents GLIM paths, `KITTI 00` legacy `batch64` 0.1s clock vs `01–10` `batch64_times` `times.txt+1s`, PyCOLMAP `PINHOLE` cameras, and GT isolation to evaluation/oracle diagnostics only).
 - **Strongest & simplest baseline**: `D_MultiHE_Surf_DT` (All 11: `31.37 cm` mean / `2.97 cm` median / `0.138°`; Non-Highway 10: `4.34 cm` / `2.64 cm` / `0.128°`; `<5 cm: 8/11`).
 
+## Complementary Scene Selection Study (KITTI 00–10)
+
+End-to-end audit and evaluation isolating DT frame selection on frozen `D_MultiHE_Surf_DT` inputs (`base commit: a17f88b`, zero changes to baseline solvers/GLIM clocks/BIC, J1/J5 excluded). All outputs are stored under `results/complementary_scene_selection_20261221/`.
+
+### Reproducible Commands
+
+```bash
+# Run full pipeline (tests -> EXP-1..7 -> stats -> Figures 1-11)
+bash scripts/experiments/run_complementary_experiments.sh
+
+# Or run unit tests only (12/12: Analytic vs FD Jacobians A/B, SE(3), PSD, unit scaling, GT-free)
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests/test_complementary_selection.py -v
+```
+
+Key scripts and output directories:
+- `scripts/experiments/audit_scene_coverage.py` → `results/complementary_scene_selection_20261221/coverage/`
+- `scripts/experiments/audit_he_pair_information.py` → `results/complementary_scene_selection_20261221/he_observability/`
+- `scripts/experiments/eval_dt_sampling_ablation.py` (`dt_ablation_common.py`) → `results/complementary_scene_selection_20261221/dt_sampling/`
+- `scripts/experiments/diagnose_dt_convergence.py` → `results/complementary_scene_selection_20261221/dt_convergence/`
+- `src/spade_calib/selection/complementary_selection.py` + `compute_dt_information.py` + `select_complementary_frames.py` + `eval_complementary_selection.py` → `geometry_selection/`, `complementary_selection/`, `robustness/`
+- `scripts/experiments/analyze_complementary_results.py` → `tables/`, `reports/statistical_summary.json`
+- `scripts/experiments/plot_complementary_results.py` → `figures/fig01..fig11.{png,pdf}`
+- Related work & novelty audit (30 verified papers) → `tables/related_work.csv`, `reports/related_work_and_novelty.md`
+
+Key conclusions:
+- `F_unused` = **71.37%** (`16,559/23,201`), `F_unregistered = 0`, `D0_LEGACY` truncated 111 trailing frames due to trailing GLIM shortfall.
+- At fixed budget=24, no geometry-aware or complementary Schur selector beats `D1_UNIFORM_RAW` significantly after 10k paired bootstrap (all CIs cross zero; raw additive Fisher selection exhibits 52–87% temporal burst clustering, mitigated by `*_NMS`).
+- Scaling to all raw frames (`D9_ALL`) significantly improves over `D1_UNIFORM_RAW` (`All 11: -2.31 cm`, `p=0.0098`; `Normal 9: 2.01 cm / 0.105°`, `00: 0.86 cm`, `02: 0.46 cm`), yet neither pool selection nor `D9_ALL` resolves `01` (`301.67 cm`) or `04` (`17.40 cm`).
+- `Seq 01` zero DT update is caused by `max_nfev=45` (`status=0`) hard-discarding steps when `X_C3` sits `~30×` outside the `10–20 cm` DT basin; raising `max_nfev=45→100` resolves pure Case D stalls on `02` (`5.73→1.94 cm`) and `08` (`2.97→2.66 cm`).
+
 ## Limitations and permissions
 
 Output reproducibility does not prove Extrinsic accuracy or correct physical plane correspondences. Camera masks are not independent of the original SfM depth alignment.

@@ -1,0 +1,832 @@
+{
+  "git_commit": "a17f88b",
+  "seqs": [
+    "01",
+    "04",
+    "07"
+  ],
+  "stats": {
+    "01": {
+      "basin_radii_trans_cm": {
+        "D0_LEGACY": {
+          "X": {
+            "pos_cm": 10,
+            "neg_cm": 10,
+            "sym_cm": 10
+          },
+          "Y": {
+            "pos_cm": 50,
+            "neg_cm": 20,
+            "sym_cm": 20
+          },
+          "Z": {
+            "pos_cm": 10,
+            "neg_cm": 50,
+            "sym_cm": 10
+          }
+        },
+        "D3_SURFACE_UNUSED": {
+          "X": {
+            "pos_cm": 20,
+            "neg_cm": 10,
+            "sym_cm": 10
+          },
+          "Y": {
+            "pos_cm": 50,
+            "neg_cm": 10,
+            "sym_cm": 10
+          },
+          "Z": {
+            "pos_cm": 10,
+            "neg_cm": 50,
+            "sym_cm": 10
+          }
+        },
+        "D4_MIXED": {
+          "X": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Y": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Z": {
+            "pos_cm": 5,
+            "neg_cm": 50,
+            "sym_cm": 5
+          }
+        },
+        "D9_ALL": {
+          "X": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Y": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Z": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          }
+        }
+      },
+      "basin_radii_rot_deg": {
+        "D0_LEGACY": {
+          "X": {
+            "pos_deg": 1.0,
+            "neg_deg": 0.5,
+            "sym_deg": 0.5
+          },
+          "Y": {
+            "pos_deg": 1.0,
+            "neg_deg": 0.5,
+            "sym_deg": 0.5
+          },
+          "Z": {
+            "pos_deg": 0.5,
+            "neg_deg": 1.0,
+            "sym_deg": 0.5
+          }
+        },
+        "D3_SURFACE_UNUSED": {
+          "X": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          },
+          "Y": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          },
+          "Z": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          }
+        },
+        "D4_MIXED": {
+          "X": {
+            "pos_deg": 0.1,
+            "neg_deg": 0.5,
+            "sym_deg": 0.1
+          },
+          "Y": {
+            "pos_deg": 0.1,
+            "neg_deg": 0.25,
+            "sym_deg": 0.1
+          },
+          "Z": {
+            "pos_deg": 0.5,
+            "neg_deg": 0.5,
+            "sym_deg": 0.5
+          }
+        },
+        "D9_ALL": {
+          "X": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          },
+          "Y": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          },
+          "Z": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          }
+        }
+      },
+      "weakest_eigvec_Htt": {
+        "D0_LEGACY": {
+          "GT_eigvals": [
+            5.854437145484891,
+            17.971801736848686,
+            45.77407406788555
+          ],
+          "GT_weakest_vec": [
+            0.19110824323094103,
+            0.028121935822587263,
+            0.9811660390039869
+          ],
+          "C3_eigvals": [
+            2.4930776506523515,
+            15.065060552365333,
+            46.9708800324907
+          ],
+          "C3_weakest_vec": [
+            0.33927125025686417,
+            0.04352999289472281,
+            0.9396808811866555
+          ]
+        },
+        "D3_SURFACE_UNUSED": {
+          "GT_eigvals": [
+            7.772531177224844,
+            20.200934625619173,
+            47.43458029052768
+          ],
+          "GT_weakest_vec": [
+            0.18529819282791724,
+            0.04454492695712964,
+            0.9816722106778268
+          ],
+          "C3_eigvals": [
+            2.1822477954802753,
+            11.734100643183094,
+            34.27983998659871
+          ],
+          "C3_weakest_vec": [
+            0.3768031005543009,
+            0.03737217062507403,
+            0.9255391640959534
+          ]
+        },
+        "D4_MIXED": {
+          "GT_eigvals": [
+            5.861324812113682,
+            16.51927312569944,
+            42.8623585431249
+          ],
+          "GT_weakest_vec": [
+            -0.016236738555205396,
+            0.03601788126910227,
+            0.999219235478368
+          ],
+          "C3_eigvals": [
+            2.215151999794299,
+            12.52077693249166,
+            37.61893670621103
+          ],
+          "C3_weakest_vec": [
+            0.334619571166359,
+            0.042210097255025225,
+            0.9414074836552786
+          ]
+        },
+        "D9_ALL": {
+          "GT_eigvals": [
+            5.982817850685198,
+            17.07596673425142,
+            45.544317233770016
+          ],
+          "GT_weakest_vec": [
+            0.04023127271856395,
+            0.03241669895825855,
+            0.998664409260736
+          ],
+          "C3_eigvals": [
+            2.528106555079613,
+            13.705953298133002,
+            41.59657414595405
+          ],
+          "C3_weakest_vec": [
+            0.3277936251121535,
+            0.0441679678993987,
+            0.9437163397692501
+          ]
+        }
+      }
+    },
+    "04": {
+      "basin_radii_trans_cm": {
+        "D0_LEGACY": {
+          "X": {
+            "pos_cm": 10,
+            "neg_cm": 10,
+            "sym_cm": 10
+          },
+          "Y": {
+            "pos_cm": 10,
+            "neg_cm": 10,
+            "sym_cm": 10
+          },
+          "Z": {
+            "pos_cm": 10,
+            "neg_cm": 10,
+            "sym_cm": 10
+          }
+        },
+        "D3_SURFACE_UNUSED": {
+          "X": {
+            "pos_cm": 10,
+            "neg_cm": 5,
+            "sym_cm": 5
+          },
+          "Y": {
+            "pos_cm": 10,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Z": {
+            "pos_cm": 5,
+            "neg_cm": 10,
+            "sym_cm": 5
+          }
+        },
+        "D4_MIXED": {
+          "X": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Y": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Z": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          }
+        },
+        "D9_ALL": {
+          "X": {
+            "pos_cm": 5,
+            "neg_cm": 10,
+            "sym_cm": 5
+          },
+          "Y": {
+            "pos_cm": 20,
+            "neg_cm": 5,
+            "sym_cm": 5
+          },
+          "Z": {
+            "pos_cm": 10,
+            "neg_cm": 5,
+            "sym_cm": 5
+          }
+        }
+      },
+      "basin_radii_rot_deg": {
+        "D0_LEGACY": {
+          "X": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          },
+          "Y": {
+            "pos_deg": 0.5,
+            "neg_deg": 0.5,
+            "sym_deg": 0.5
+          },
+          "Z": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          }
+        },
+        "D3_SURFACE_UNUSED": {
+          "X": {
+            "pos_deg": 0.1,
+            "neg_deg": 0.25,
+            "sym_deg": 0.1
+          },
+          "Y": {
+            "pos_deg": 0.25,
+            "neg_deg": 0.25,
+            "sym_deg": 0.25
+          },
+          "Z": {
+            "pos_deg": 0.5,
+            "neg_deg": 0.1,
+            "sym_deg": 0.1
+          }
+        },
+        "D4_MIXED": {
+          "X": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          },
+          "Y": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          },
+          "Z": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          }
+        },
+        "D9_ALL": {
+          "X": {
+            "pos_deg": 1.0,
+            "neg_deg": 0.5,
+            "sym_deg": 0.5
+          },
+          "Y": {
+            "pos_deg": 0.1,
+            "neg_deg": 0.5,
+            "sym_deg": 0.1
+          },
+          "Z": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          }
+        }
+      },
+      "weakest_eigvec_Htt": {
+        "D0_LEGACY": {
+          "GT_eigvals": [
+            5.6797101618926575,
+            36.618239847476985,
+            60.40953085258157
+          ],
+          "GT_weakest_vec": [
+            0.4209064201146613,
+            0.010248864056410234,
+            0.9070461654688882
+          ],
+          "C3_eigvals": [
+            5.978595667324058,
+            35.3650313304264,
+            38.833789024346814
+          ],
+          "C3_weakest_vec": [
+            0.3968522894776954,
+            0.013913638487872193,
+            0.9177770268427616
+          ]
+        },
+        "D3_SURFACE_UNUSED": {
+          "GT_eigvals": [
+            5.510320709080333,
+            30.870240626866625,
+            55.55432938758785
+          ],
+          "GT_weakest_vec": [
+            0.4036547778594175,
+            0.010229126681679301,
+            0.9148541879876786
+          ],
+          "C3_eigvals": [
+            5.433973719227451,
+            34.34226815373462,
+            37.03020395974938
+          ],
+          "C3_weakest_vec": [
+            0.38164629815121826,
+            0.04001323268810131,
+            0.9234419550341644
+          ]
+        },
+        "D4_MIXED": {
+          "GT_eigvals": [
+            5.915017399956579,
+            30.72534472764441,
+            47.66444007721882
+          ],
+          "GT_weakest_vec": [
+            -0.3853166601871353,
+            -0.022290211508904534,
+            -0.9225151586034345
+          ],
+          "C3_eigvals": [
+            5.7493863010664015,
+            31.05457702611413,
+            35.14771288929859
+          ],
+          "C3_weakest_vec": [
+            -0.3530774530992906,
+            -0.0152893995919825,
+            -0.9354691584296274
+          ]
+        },
+        "D9_ALL": {
+          "GT_eigvals": [
+            6.207742414553712,
+            35.98038374932896,
+            61.255061946673024
+          ],
+          "GT_weakest_vec": [
+            0.43583297089164924,
+            0.013086735680014172,
+            0.8999324190365633
+          ],
+          "C3_eigvals": [
+            6.160031435281841,
+            37.12017875944185,
+            40.41407162274393
+          ],
+          "C3_weakest_vec": [
+            -0.40949901037469794,
+            -0.015020438088261256,
+            -0.9121869035136271
+          ]
+        }
+      }
+    },
+    "07": {
+      "basin_radii_trans_cm": {
+        "D0_LEGACY": {
+          "X": {
+            "pos_cm": 10,
+            "neg_cm": 20,
+            "sym_cm": 10
+          },
+          "Y": {
+            "pos_cm": 20,
+            "neg_cm": 20,
+            "sym_cm": 20
+          },
+          "Z": {
+            "pos_cm": 20,
+            "neg_cm": 20,
+            "sym_cm": 20
+          }
+        },
+        "D3_SURFACE_UNUSED": {
+          "X": {
+            "pos_cm": 20,
+            "neg_cm": 10,
+            "sym_cm": 10
+          },
+          "Y": {
+            "pos_cm": 20,
+            "neg_cm": 10,
+            "sym_cm": 10
+          },
+          "Z": {
+            "pos_cm": 10,
+            "neg_cm": 50,
+            "sym_cm": 10
+          }
+        },
+        "D4_MIXED": {
+          "X": {
+            "pos_cm": 20,
+            "neg_cm": 20,
+            "sym_cm": 20
+          },
+          "Y": {
+            "pos_cm": 10,
+            "neg_cm": 5,
+            "sym_cm": 5
+          },
+          "Z": {
+            "pos_cm": 20,
+            "neg_cm": 50,
+            "sym_cm": 20
+          }
+        },
+        "D9_ALL": {
+          "X": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Y": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          },
+          "Z": {
+            "pos_cm": 0,
+            "neg_cm": 0,
+            "sym_cm": 0
+          }
+        }
+      },
+      "basin_radii_rot_deg": {
+        "D0_LEGACY": {
+          "X": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          },
+          "Y": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          },
+          "Z": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          }
+        },
+        "D3_SURFACE_UNUSED": {
+          "X": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          },
+          "Y": {
+            "pos_deg": 1.0,
+            "neg_deg": 0.5,
+            "sym_deg": 0.5
+          },
+          "Z": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          }
+        },
+        "D4_MIXED": {
+          "X": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          },
+          "Y": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          },
+          "Z": {
+            "pos_deg": 1.0,
+            "neg_deg": 1.0,
+            "sym_deg": 1.0
+          }
+        },
+        "D9_ALL": {
+          "X": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          },
+          "Y": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          },
+          "Z": {
+            "pos_deg": 0.0,
+            "neg_deg": 0.0,
+            "sym_deg": 0.0
+          }
+        }
+      },
+      "weakest_eigvec_Htt": {
+        "D0_LEGACY": {
+          "GT_eigvals": [
+            29.376677818315688,
+            52.54047392212511,
+            82.0288250224819
+          ],
+          "GT_weakest_vec": [
+            -0.1452765917539353,
+            0.1347033820805047,
+            0.980178407609775
+          ],
+          "C3_eigvals": [
+            27.876358994927866,
+            53.159853561816,
+            77.34492570760285
+          ],
+          "C3_weakest_vec": [
+            0.12230437221424256,
+            -0.12377915307016618,
+            -0.9847438051607695
+          ]
+        },
+        "D3_SURFACE_UNUSED": {
+          "GT_eigvals": [
+            18.41372271559412,
+            52.49798268069094,
+            65.24375062643804
+          ],
+          "GT_weakest_vec": [
+            -0.12446959858994591,
+            0.079195925869749,
+            0.989057796264956
+          ],
+          "C3_eigvals": [
+            19.132952617295157,
+            55.04341525464313,
+            67.30006152038072
+          ],
+          "C3_weakest_vec": [
+            -0.10764734859795294,
+            0.06289620518523076,
+            0.9921976192841464
+          ]
+        },
+        "D4_MIXED": {
+          "GT_eigvals": [
+            18.667541271053228,
+            51.691169303107344,
+            63.201624284368755
+          ],
+          "GT_weakest_vec": [
+            -0.07143582985950886,
+            0.05687806450753807,
+            0.9958221768921192
+          ],
+          "C3_eigvals": [
+            18.43443019913937,
+            52.08376352620612,
+            63.16505576367363
+          ],
+          "C3_weakest_vec": [
+            0.055815029041640984,
+            -0.04320549002989593,
+            -0.9975058737493014
+          ]
+        },
+        "D9_ALL": {
+          "GT_eigvals": [
+            24.630992987378615,
+            53.73024593305919,
+            74.55144209005655
+          ],
+          "GT_weakest_vec": [
+            0.005868098710311179,
+            0.07794082054574658,
+            0.9969407173499241
+          ],
+          "C3_eigvals": [
+            23.723914359137833,
+            55.538590587045846,
+            72.78799064238066
+          ],
+          "C3_weakest_vec": [
+            0.013396703779824007,
+            0.06756792278208323,
+            0.9976247311182451
+          ]
+        }
+      }
+    }
+  },
+  "peak_rss_mb": 290.6,
+  "case_classifications": {
+    "01": {
+      "primary": "Case C (Outside DT convergence basin)",
+      "secondary": [
+        "Case D (Solver max_nfev=45 hard-discard cliff causes exact 0.000 cm update)",
+        "Case A (Weak tz observability: H_tt lambda_min=5.98 on D9_ALL along [0.04, 0.03, 0.999], 4.1x weaker than Seq 07)"
+      ],
+      "not_primary": "Case B (Frame sampling) \u2014 D0..D9_ALL (up to 242,530 residuals) all return 301.67 cm (status=0) from X_C3, and D9_ALL achieves only 1/8 <5cm on oracle perturbations.",
+      "evidence": {
+        "X_C3_error_cm": 301.67,
+        "D0_sym_trans_basin_cm": {
+          "X": 10,
+          "Y": 20,
+          "Z": 10
+        },
+        "D9_oracle_trans_lt5cm": "1/8",
+        "line_C3_to_GT_min_fixC3_alpha": {
+          "D0": -0.025,
+          "D4": 0.0,
+          "D9_ALL": 0.0
+        },
+        "line_C3_to_GT_min_fixGT_alpha": {
+          "D0": 1.0,
+          "D4": 1.0,
+          "D9_ALL": 1.0
+        },
+        "rfixed_max_nfev_45_vs_100": "45: status=0 discarded (301.67cm); 100: status=2 nfev=52 -> 317.04cm (tz=+194.7cm, worse)",
+        "6dof_max_nfev_45_vs_100": "45: status=0 discarded (301.67cm); 100: status=2 nfev=60 -> 299.25cm / 1.286deg",
+        "H_tt_GT_D9_eigvals": [
+          5.983,
+          17.076,
+          45.544
+        ],
+        "H_tt_GT_D9_weakest_vec": [
+          0.04,
+          0.032,
+          0.999
+        ]
+      }
+    },
+    "04": {
+      "primary": "Case C (Outside DT convergence basin)",
+      "co_primary": "Case A (Weak X-Z observability / flat corridor & spurious off-axis minima)",
+      "secondary": [
+        "Case D (Solver max_nfev=45 hard-discard cliff causes D1, D4, D8 to discard back to 33.91 cm)"
+      ],
+      "not_primary": "Case B (Frame sampling) \u2014 D9_ALL (271 frames, 36,403 residuals) reaches only 17.40 cm (vs 17.88 cm D0) and 10/42 <5cm (vs 12/42 D0).",
+      "evidence": {
+        "X_C3_error_cm": 33.91,
+        "X_C3_xyz_cm": [
+          14.9,
+          0.13,
+          -30.47
+        ],
+        "D0_sym_trans_basin_cm": {
+          "X": 10,
+          "Y": 10,
+          "Z": 10
+        },
+        "D9_sym_trans_basin_cm": {
+          "X": 5,
+          "Y": 5,
+          "Z": 5
+        },
+        "D9_oracle_trans_lt5cm": "10/42",
+        "D4_zero_pert_drift_cm": 7.13,
+        "D4_oracle_trans_lt5cm": "0/42",
+        "H_tt_GT_D9_eigvals": [
+          6.208,
+          35.98,
+          61.255
+        ],
+        "H_tt_GT_D9_weakest_vec": [
+          0.436,
+          0.013,
+          0.9
+        ],
+        "D9_all_from_C3_t_cm": 17.4,
+        "line_C3_to_GT_min_fixGT_alpha": {
+          "D0": 1.025,
+          "D4": 0.975,
+          "D9_ALL": 1.0
+        },
+        "line_C3_to_GT_min_rea_alpha": {
+          "D0": 0.975,
+          "D4": 0.9,
+          "D9_ALL": 0.95
+        }
+      }
+    },
+    "07": {
+      "role": "Healthy urban reference",
+      "evidence": {
+        "X_C3_error_cm": 2.7,
+        "D0_from_C3_t_cm": 3.02,
+        "D9_from_C3_t_cm": 2.8,
+        "D0_sym_trans_basin_cm": {
+          "X": 10,
+          "Y": 20,
+          "Z": 20
+        },
+        "D4_sym_trans_basin_cm": {
+          "X": 20,
+          "Y": 5,
+          "Z": 20
+        },
+        "D0_oracle_trans_lt5cm": "17/42",
+        "D9_oracle_trans_lt5cm": "1/12 (sweep levels \u00b150, \u00b1100 cm confirm basin radius <50 cm even on healthy urban seq)",
+        "H_tt_GT_D9_eigvals": [
+          24.631,
+          53.73,
+          74.551
+        ],
+        "H_tt_GT_D9_weakest_vec": [
+          0.006,
+          0.078,
+          0.997
+        ]
+      }
+    },
+    "bonus_02_08_case_d": {
+      "02": "Pure Case D: SVD-orth X_C3 hits status=0 at max_nfev=45 (discarded at 5.73cm); max_nfev=100 converges at nfev=55 to 1.94cm/0.060deg; jac='3-point' diff_step=1e-3 converges in nfev=29 to 2.03cm/0.066deg.",
+      "08": "Pure Case D: SVD-orth X_C3 hits status=0 at max_nfev=45 (1 eval short of nfev=46!, discarded at 2.97cm); max_nfev=100 converges at nfev=46 to 2.66cm/0.244deg; jac='3-point' diff_step=1e-3 converges in nfev=31 to 2.59cm/0.243deg."
+    }
+  }
+}
