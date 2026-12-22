@@ -29,6 +29,7 @@ results/*
 !results/glim16_robustness_20261222/
 !results/sfm_metric_normalization_20261222/
 !results/surface_failure_diagnosis_20261222/
+!results/degguard_consistency_20261222/
 runs/
 cache/
 artifacts/
