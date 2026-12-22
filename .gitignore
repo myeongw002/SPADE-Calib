@@ -27,6 +27,7 @@ results/*
 !results/scale_oracle_and_refinement_20261222/
 !results/kiss_icp_benchmark_20261222/
 !results/glim16_robustness_20261222/
+!results/sfm_metric_normalization_20261222/
 runs/
 cache/
 artifacts/

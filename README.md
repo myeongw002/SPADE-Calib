@@ -429,6 +429,44 @@ source /opt/ros/jazzy/setup.bash
 | **KISS-ICP 1.3.0 (64ch)** | `0.171%` (`0/96`) | `15.04 / 3.12 cm` (`8/11`) | `4.21 cm` | `7.69 → 8.21 cm` | `3.13 cm` (`0.176°`) |
 | **GLIM16 (physical 16ch)** | `0.188%` (`2/95`) | `26.04 / 3.71 cm` (`8/11`) | `8.82 cm` | `8.66 → 7.97 cm` | `3.69 cm` (`0.247°`) |
 
+## SfM Metric Normalization & Gauge Invariance (KITTI 00–10, 2026-12-22)
+
+Removes arbitrary monocular SfM scale-gauge dependence from `min_sfm_baseline` / `[min_scale, max_scale]` motion-pair gates by normalizing SfM trajectories and 3D landmarks into approximate meter units **before** Adaptive DP & Multi-scale Hand-Eye (`s_ref = median(||t_Ai|| / ||t_Bi||)` over `||t_Ai|| >= 0.5 m`, 100% GT-free). Existing DP, `Effective-N BIC`, robust loss, Surface correspondence, and DT optimizer (`max_nfev=45`) are kept unchanged.
+
+### Units & Backward-Compatible Scale Metadata
+- **Inputs:** GLIM/KISS-ICP trajectories, LiDAR scans, and BALM2 planes are in `meter (m)`; PyCOLMAP trajectories and 3D landmarks are in `raw_sfm` units.
+- **After normalization:** `t_B_metric = s_ref * t_B_raw`, `p_SfM_metric = s_ref * p_SfM_raw` (`approx_metric`). Segment factors `alpha_k` are dimensionless drift corrections satisfying `s_k_raw = s_ref * alpha_k`.
+- **Saved metadata (`pack_scale_metadata`):** preserves `scales = s_ref * alpha_k` (raw-SfM-to-meter) and adds `sfm_reference_scale`, `segment_scale_corrections`, `segment_scales_raw_to_metric`, `scale_normalization_enabled`, `normalization_version`.
+
+### Reproducible Commands
+
+```bash
+# 1. Unit tests (9/9: s_ref, double-scaling guard, N0==N1, gauge invariance beta in [0.01..100])
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests/test_metric_normalization.py -v
+
+# 2. Real KITTI s_ref baseline sensitivity (0.2/0.5/1.0m) + Scale Gauge Invariance audit
+.venv/bin/python scripts/experiments/audit_scale_gauge_invariance.py
+
+# 3. Full KITTI 00-10 HE (N0-N4) & end-to-end BALM2/C3/DT (N0, N2, N3, N4) evaluation
+.venv/bin/python scripts/experiments/eval_metric_normalization.py --seqs 00 01 02 03 04 05 06 07 08 09 10
+# Output: results/sfm_metric_normalization_20261222/
+```
+
+### Summary (`GLIM64 batch64_times`, KITTI 00–10, `base commit: 0f19641`)
+
+| Mode | HE Gauge Inv (`0.01..100×`) | All 11 `HE` (mean / med, r) | All 11 `C3` | All 11 `DT` (`<5cm`) | Normal 9 `DT` (r) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`N0_LEGACY`** | FAIL (`01`: `1.90 m`, `08`: `37.2 cm`) | `50.21 / 33.63 cm` (`0.323°`) | `20.92 cm` | `15.24 / 2.97 cm` (`8/11`) | `2.89 cm` (`0.129°`) |
+| **`N1_EQUIVALENT`** | ≡ `N0_LEGACY` (`dt≤5.65e-6 m`) | `50.21 / 33.63 cm` (`0.323°`) | — | — | — |
+| **`N2_METRIC`** | PASS (`dt≤9.97e-6 m`) | **`32.11 / 25.12 cm` (`0.308°`)** | `21.30 cm` | **`15.18 / 2.68 cm` (`8/11`)** | `2.83 cm` (`0.153°`) |
+| **`N3_METRIC_RELATIVE`** | PASS (`dt≤9.97e-6 m`) | `32.11 / 25.12 cm` (`0.308°`) | `21.30 cm` | `15.18 / 2.68 cm` (`8/11`) | `2.83 cm` (`0.153°`) |
+| **`N4_LIDAR_BASELINE`** | PASS (`dt≤9.97e-6 m`) | `32.09 / 25.12 cm` (`0.308°`) | `21.30 cm` | `15.19 / 2.69 cm` (`8/11`) | `2.85 cm` (`0.153°`) |
+
+Key findings:
+- **`N0_LEGACY` reproduces `0f19641` exactly** across all 11 sequences; `s_ref` varies `< 0.04%` across `lidar_min_baseline_m ∈ {0.2, 0.5, 1.0} m`.
+- **Zero extreme outliers** (`alpha ∉ [0.1, 10.0]` or `[0.2, 5.0]`): `0` pairs across all 11 sequences, making `N2_METRIC == N3_METRIC_RELATIVE` bit-for-bit on KITTI 00–10.
+- **`Seq 01` HE drops `-86.2%` (`177.55 → 24.50 cm`, `0.369° → 0.230°`)** because legacy `max_scale = 200` clipped 122 valid pairs near `s_ref = 197.90`; however, **Two-Stage C3 still diverges to `127.57 cm` (`deg=True`)**, showing the remaining highway bottleneck has shifted from HE initialization to Surface correspondence/degeneracy handling.
+
 ## Limitations and permissions
 
 Output reproducibility does not prove Extrinsic accuracy or correct physical plane correspondences. Camera masks are not independent of the original SfM depth alignment.
