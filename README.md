@@ -389,6 +389,46 @@ Key conclusions:
 - Scaling to all raw frames (`D9_ALL`) significantly improves over `D1_UNIFORM_RAW` (`All 11: -2.31 cm`, `p=0.0098`; `Normal 9: 2.01 cm / 0.105°`, `00: 0.86 cm`, `02: 0.46 cm`), yet neither pool selection nor `D9_ALL` resolves `01` (`301.67 cm`) or `04` (`17.40 cm`).
 - `Seq 01` zero DT update is caused by `max_nfev=45` (`status=0`) hard-discarding steps when `X_C3` sits `~30×` outside the `10–20 cm` DT basin; raising `max_nfev=45→100` resolves pure Case D stalls on `02` (`5.73→1.94 cm`) and `08` (`2.97→2.66 cm`).
 
+## Scale Oracle & LiDAR Odometry Robustness Benchmarks (KITTI 00–10, 2026-12-22)
+
+Unified `GLIM64 (batch64_times)` scale accuracy/oracle evaluation plus two independent robustness benchmarks (`KISS-ICP 1.3.0` backend independence and physical `16ch` downsampled `GLIM16` degradation). All runs use the exact same pipeline and hyperparameters without tuning (`base commit: 144230c`).
+
+*(Note: PyCOLMAP `sparse/0` models for `01` and `04` were regenerated on `2026-12-21` evening before these runs; all 3 benchmarks below share the exact same updated `sparse/0` models.)*
+
+### Reproducible Commands
+
+```bash
+# 1. EXP-1/2: Scale consistency vs accuracy & Oracle Scale Surface (GLIM64 batch64_times unified)
+.venv/bin/python scripts/experiments/eval_scale_consistency_vs_accuracy.py
+.venv/bin/python scripts/experiments/eval_oracle_scale_surface.py
+# Output: results/scale_oracle_and_refinement_20261222/
+
+# 2. KISS-ICP 1.3.0 LiDAR-frame trajectory generation & SPADE-Calib benchmark
+/home/myungw00/PROJECT/kiss_slam/kiss_slam/bin/python scripts/experiments/run_kiss_icp_kitti.py --workers 4
+.venv/bin/python scripts/experiments/eval_scale_consistency_vs_accuracy.py \
+  --g64-pattern ~/PROJECT/kiss_slam/kitti_trajectories/result_kitti{seq}_kiss/odom_lidar.txt \
+  --out results/kiss_icp_benchmark_20261222
+.venv/bin/python scripts/experiments/eval_oracle_scale_surface.py \
+  --g64-pattern ~/PROJECT/kiss_slam/kitti_trajectories/result_kitti{seq}_kiss/odom_lidar.txt \
+  --out results/kiss_icp_benchmark_20261222
+
+# 3. Physical 16ch GLIM16 batch & end-to-end 16ch robustness benchmark (BALM2/M3/DT on 16ch scans)
+source /opt/ros/jazzy/setup.bash
+/usr/bin/python3 scripts/experiments/run_glim16_batch.py --seq all
+.venv/bin/python scripts/experiments/eval_scale_consistency_vs_accuracy.py \
+  --g64-pattern ~/PROJECT/glim/batch16_times/result_kitti{seq}_16/odom_lidar.txt \
+  --out results/glim16_robustness_20261222
+.venv/bin/python scripts/experiments/eval_16ch_robustness_all11.py
+```
+
+### Summary (KITTI 00–10, `S0` = GT-free `D_MultiHE_Surf_DT`, `S1` = GT Oracle Scale)
+
+| Backend / Scans | Scale `E_med` (`HC+LA`) | All 11 `DT` (`<5cm`) | Non-Hwy 10 `DT` | Normal 9 `C3` (`S0→S1`) | Normal 9 `DT` (`r`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **GLIM64 (`batch64_times`)** | `0.175%` (`0/96`) | `15.24 / 2.97 cm` (`8/11`) | `4.47 cm` | `6.73 → 6.74 cm` | `2.89 cm` (`0.129°`) |
+| **KISS-ICP 1.3.0 (64ch)** | `0.171%` (`0/96`) | `15.04 / 3.12 cm` (`8/11`) | `4.21 cm` | `7.69 → 8.21 cm` | `3.13 cm` (`0.176°`) |
+| **GLIM16 (physical 16ch)** | `0.188%` (`2/95`) | `26.04 / 3.71 cm` (`8/11`) | `8.82 cm` | `8.66 → 7.97 cm` | `3.69 cm` (`0.247°`) |
+
 ## Limitations and permissions
 
 Output reproducibility does not prove Extrinsic accuracy or correct physical plane correspondences. Camera masks are not independent of the original SfM depth alignment.

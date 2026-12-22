@@ -1,0 +1,918 @@
+{
+  "git_commit": "144230c",
+  "g64_pattern": "~/PROJECT/glim/batch64_times/result_kitti{seq}_64/odom_lidar.txt",
+  "seqs": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "n_segments_total": 96,
+  "n_segments_valid": 96,
+  "all_11_segments": {
+    "consistency_mad_med_pct": 0.798,
+    "consistency_mad_p90_pct": 2.3878,
+    "cv_med_pct": 1.1644,
+    "accuracy_err_mean_pct": 0.2256,
+    "accuracy_err_med_pct": 0.175,
+    "accuracy_err_p90_pct": 0.4592,
+    "accuracy_err_max_pct": 1.6692,
+    "bias_mean_pct": -0.0023,
+    "bias_med_pct": 0.0222,
+    "n_err_gt_05pct": 7,
+    "n_err_gt_1pct": 1,
+    "n_err_gt_2pct": 0,
+    "n_err_gt_5pct": 0,
+    "n_hc_la_1pct": 0,
+    "n_hc_la_05pct": 3,
+    "frac_hc_la_1pct": 0.0,
+    "frac_hc_la_05pct": 0.0312,
+    "spearman_c_vs_e": 0.181,
+    "spearman_p": 0.07763634389103183,
+    "pearson_c_vs_e": 0.3334,
+    "pearson_p": 0.0009019327612284194
+  },
+  "normal_9_segments": {
+    "n": 93,
+    "consistency_mad_med_pct": 0.8013,
+    "accuracy_err_mean_pct": 0.2104,
+    "accuracy_err_med_pct": 0.1667,
+    "accuracy_err_p90_pct": 0.4551,
+    "accuracy_err_max_pct": 0.8859,
+    "bias_mean_pct": -0.0208,
+    "bias_med_pct": 0.0209,
+    "n_hc_la_1pct": 0,
+    "n_hc_la_05pct": 3
+  },
+  "top_10_worst_segments": [
+    {
+      "seq": "01",
+      "seg": 1,
+      "idx_start": 940,
+      "idx_end": 1074,
+      "fid_start": 940,
+      "fid_end": 1073,
+      "n_pairs": 124,
+      "s_he": 169.521334,
+      "s_gt_robust": 166.738218,
+      "s_gt_median": 166.321229,
+      "s_gt_soft_l1": 166.581252,
+      "consistency_mad_pct": 3.9162,
+      "cv_pct": 3.2143,
+      "accuracy_err_pct": 1.6692,
+      "bias_pct": 1.6692,
+      "accuracy_err_vs_med_pct": 1.9241,
+      "bias_vs_med_pct": 1.9241,
+      "cos_med": 0.99993,
+      "cos_min": 0.99963,
+      "rob_vs_med_pct": 0.2507,
+      "med_vec_res_m": 0.49473,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": false,
+      "s_gt_pair_min": 156.473666,
+      "s_gt_pair_p90": 173.497845,
+      "s_gt_pair_max": 178.309556
+    },
+    {
+      "seq": "09",
+      "seg": 5,
+      "idx_start": 880,
+      "idx_end": 980,
+      "fid_start": 880,
+      "fid_end": 979,
+      "n_pairs": 90,
+      "s_he": 68.381651,
+      "s_gt_robust": 68.992827,
+      "s_gt_median": 68.098102,
+      "s_gt_soft_l1": 68.575253,
+      "consistency_mad_pct": 3.9956,
+      "cv_pct": 3.5028,
+      "accuracy_err_pct": 0.8859,
+      "bias_pct": -0.8859,
+      "accuracy_err_vs_med_pct": 0.4164,
+      "bias_vs_med_pct": 0.4164,
+      "cos_med": 0.999978,
+      "cos_min": 0.999613,
+      "rob_vs_med_pct": 1.3139,
+      "med_vec_res_m": 0.30762,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": false,
+      "s_gt_pair_min": 62.846233,
+      "s_gt_pair_p90": 69.995113,
+      "s_gt_pair_max": 71.522982
+    },
+    {
+      "seq": "02",
+      "seg": 2,
+      "idx_start": 1820,
+      "idx_end": 1980,
+      "fid_start": 1820,
+      "fid_end": 1979,
+      "n_pairs": 150,
+      "s_he": 109.020841,
+      "s_gt_robust": 109.595237,
+      "s_gt_median": 109.475782,
+      "s_gt_soft_l1": 109.67399,
+      "consistency_mad_pct": 0.4156,
+      "cv_pct": 1.4154,
+      "accuracy_err_pct": 0.5241,
+      "bias_pct": -0.5241,
+      "accuracy_err_vs_med_pct": 0.4156,
+      "bias_vs_med_pct": -0.4156,
+      "cos_med": 0.999907,
+      "cos_min": 0.998702,
+      "rob_vs_med_pct": 0.1091,
+      "med_vec_res_m": 0.1915,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": true,
+      "s_gt_pair_min": 108.742323,
+      "s_gt_pair_p90": 111.65023,
+      "s_gt_pair_max": 116.402801
+    },
+    {
+      "seq": "03",
+      "seg": 2,
+      "idx_start": 260,
+      "idx_end": 791,
+      "fid_start": 260,
+      "fid_end": 790,
+      "n_pairs": 456,
+      "s_he": 47.649907,
+      "s_gt_robust": 47.404972,
+      "s_gt_median": 47.298369,
+      "s_gt_soft_l1": 47.432774,
+      "consistency_mad_pct": 0.5901,
+      "cv_pct": 0.9121,
+      "accuracy_err_pct": 0.5167,
+      "bias_pct": 0.5167,
+      "accuracy_err_vs_med_pct": 0.7432,
+      "bias_vs_med_pct": 0.7432,
+      "cos_med": 0.999971,
+      "cos_min": 0.999506,
+      "rob_vs_med_pct": 0.2254,
+      "med_vec_res_m": 0.0726,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": true,
+      "s_gt_pair_min": 46.628796,
+      "s_gt_pair_p90": 48.081886,
+      "s_gt_pair_max": 48.786379
+    },
+    {
+      "seq": "08",
+      "seg": 2,
+      "idx_start": 1660,
+      "idx_end": 1800,
+      "fid_start": 1660,
+      "fid_end": 1799,
+      "n_pairs": 130,
+      "s_he": 93.115503,
+      "s_gt_robust": 93.594467,
+      "s_gt_median": 93.764425,
+      "s_gt_soft_l1": 93.428598,
+      "consistency_mad_pct": 1.2662,
+      "cv_pct": 1.6896,
+      "accuracy_err_pct": 0.5117,
+      "bias_pct": -0.5117,
+      "accuracy_err_vs_med_pct": 0.6921,
+      "bias_vs_med_pct": -0.6921,
+      "cos_med": 0.999973,
+      "cos_min": 0.999828,
+      "rob_vs_med_pct": -0.1813,
+      "med_vec_res_m": 0.13209,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": false,
+      "s_gt_pair_min": 90.069838,
+      "s_gt_pair_p90": 94.658841,
+      "s_gt_pair_max": 94.968169
+    },
+    {
+      "seq": "02",
+      "seg": 17,
+      "idx_start": 4400,
+      "idx_end": 4540,
+      "fid_start": 4400,
+      "fid_end": 4539,
+      "n_pairs": 130,
+      "s_he": 46.004204,
+      "s_gt_robust": 46.239067,
+      "s_gt_median": 46.142022,
+      "s_gt_soft_l1": 46.226309,
+      "consistency_mad_pct": 0.4208,
+      "cv_pct": 0.7485,
+      "accuracy_err_pct": 0.5079,
+      "bias_pct": -0.5079,
+      "accuracy_err_vs_med_pct": 0.2987,
+      "bias_vs_med_pct": -0.2987,
+      "cos_med": 0.999911,
+      "cos_min": 0.999136,
+      "rob_vs_med_pct": 0.2103,
+      "med_vec_res_m": 0.21207,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": true,
+      "s_gt_pair_min": 45.690461,
+      "s_gt_pair_p90": 46.672066,
+      "s_gt_pair_max": 47.357728
+    },
+    {
+      "seq": "02",
+      "seg": 16,
+      "idx_start": 4300,
+      "idx_end": 4400,
+      "fid_start": 4300,
+      "fid_end": 4399,
+      "n_pairs": 90,
+      "s_he": 48.644461,
+      "s_gt_robust": 48.892232,
+      "s_gt_median": 48.808542,
+      "s_gt_soft_l1": 48.982468,
+      "consistency_mad_pct": 2.0034,
+      "cv_pct": 1.9831,
+      "accuracy_err_pct": 0.5068,
+      "bias_pct": -0.5068,
+      "accuracy_err_vs_med_pct": 0.3362,
+      "bias_vs_med_pct": -0.3362,
+      "cos_med": 0.999979,
+      "cos_min": 0.999936,
+      "rob_vs_med_pct": 0.1715,
+      "med_vec_res_m": 0.20158,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": false,
+      "s_gt_pair_min": 47.614792,
+      "s_gt_pair_p90": 50.532913,
+      "s_gt_pair_max": 51.045864
+    },
+    {
+      "seq": "02",
+      "seg": 15,
+      "idx_start": 4200,
+      "idx_end": 4300,
+      "fid_start": 4200,
+      "fid_end": 4299,
+      "n_pairs": 90,
+      "s_he": 52.081811,
+      "s_gt_robust": 51.829496,
+      "s_gt_median": 51.835131,
+      "s_gt_soft_l1": 51.819485,
+      "consistency_mad_pct": 0.5764,
+      "cv_pct": 0.5666,
+      "accuracy_err_pct": 0.4868,
+      "bias_pct": 0.4868,
+      "accuracy_err_vs_med_pct": 0.4759,
+      "bias_vs_med_pct": 0.4759,
+      "cos_med": 0.999974,
+      "cos_min": 0.998796,
+      "rob_vs_med_pct": -0.0109,
+      "med_vec_res_m": 0.12485,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": false,
+      "s_gt_pair_min": 51.196389,
+      "s_gt_pair_p90": 52.237869,
+      "s_gt_pair_max": 52.325537
+    },
+    {
+      "seq": "08",
+      "seg": 3,
+      "idx_start": 1800,
+      "idx_end": 2000,
+      "fid_start": 1800,
+      "fid_end": 1999,
+      "n_pairs": 56,
+      "s_he": 79.637635,
+      "s_gt_robust": 80.025472,
+      "s_gt_median": 79.911878,
+      "s_gt_soft_l1": 80.043842,
+      "consistency_mad_pct": 0.9298,
+      "cv_pct": 1.3207,
+      "accuracy_err_pct": 0.4846,
+      "bias_pct": -0.4846,
+      "accuracy_err_vs_med_pct": 0.3432,
+      "bias_vs_med_pct": -0.3432,
+      "cos_med": 0.999904,
+      "cos_min": 0.999054,
+      "rob_vs_med_pct": 0.1421,
+      "med_vec_res_m": 0.16633,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": false,
+      "s_gt_pair_min": 78.671632,
+      "s_gt_pair_p90": 81.923012,
+      "s_gt_pair_max": 82.996412
+    },
+    {
+      "seq": "05",
+      "seg": 12,
+      "idx_start": 2360,
+      "idx_end": 2500,
+      "fid_start": 2360,
+      "fid_end": 2499,
+      "n_pairs": 85,
+      "s_he": 33.174568,
+      "s_gt_robust": 33.022776,
+      "s_gt_median": 33.347991,
+      "s_gt_soft_l1": 33.100068,
+      "consistency_mad_pct": 2.8375,
+      "cv_pct": 3.9155,
+      "accuracy_err_pct": 0.4597,
+      "bias_pct": 0.4597,
+      "accuracy_err_vs_med_pct": 0.52,
+      "bias_vs_med_pct": -0.52,
+      "cos_med": 0.99994,
+      "cos_min": 0.958716,
+      "rob_vs_med_pct": -0.9752,
+      "med_vec_res_m": 0.25136,
+      "flag_hc_la_1pct": false,
+      "flag_hc_la_05pct": false,
+      "s_gt_pair_min": 32.60223,
+      "s_gt_pair_p90": 35.950719,
+      "s_gt_pair_max": 37.551211
+    }
+  ],
+  "seq_meta": {
+    "00": {
+      "seq": "00",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti00_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 4531,
+      "n_segments": 18,
+      "boundaries_idx": [
+        0,
+        1540,
+        1780,
+        1900,
+        2100,
+        2340,
+        2440,
+        2680,
+        2880,
+        3000,
+        3120,
+        3440,
+        3560,
+        3680,
+        3820,
+        4160,
+        4260,
+        4380,
+        4531
+      ],
+      "med_cos_gt_sfm": 0.999958,
+      "p10_cos_gt_sfm": 0.999838,
+      "n_pairs_used": 2524,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            0.0014956948371828993,
+            -0.9999675468609183,
+            -0.007916319972681453,
+            0.02653572578678984
+          ],
+          [
+            -0.002828869372317277,
+            0.007912066154688379,
+            -0.9999646977304937,
+            -0.10417944541569794
+          ],
+          [
+            0.999994880184407,
+            0.0015180362708731659,
+            -0.0028169435301265964,
+            -0.21648891468589718
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 1.3
+    },
+    "01": {
+      "seq": "01",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti01_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 1074,
+      "n_segments": 2,
+      "boundaries_idx": [
+        0,
+        940,
+        1074
+      ],
+      "med_cos_gt_sfm": 0.999954,
+      "p10_cos_gt_sfm": 0.999919,
+      "n_pairs_used": 932,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            0.0014271353758181487,
+            -0.9999951856172199,
+            -0.0027553633156598596,
+            1.8176646183223581
+          ],
+          [
+            -0.0037255047033995167,
+            0.0027500302153236067,
+            -0.999989278916789,
+            -0.07020348404133776
+          ],
+          [
+            0.9999920419179963,
+            0.001437385194372904,
+            -0.003721562101988939,
+            -0.14568420120750256
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 0.29
+    },
+    "02": {
+      "seq": "02",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti02_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 4651,
+      "n_segments": 19,
+      "boundaries_idx": [
+        0,
+        1660,
+        1820,
+        1980,
+        2320,
+        2460,
+        2560,
+        2660,
+        2760,
+        2860,
+        3420,
+        3520,
+        3780,
+        3980,
+        4080,
+        4200,
+        4300,
+        4400,
+        4540,
+        4651
+      ],
+      "med_cos_gt_sfm": 0.999943,
+      "p10_cos_gt_sfm": 0.999762,
+      "n_pairs_used": 2825,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            0.0012940282763177883,
+            -0.9999564840215586,
+            -0.00923880696104858,
+            -0.014673061888955024
+          ],
+          [
+            -0.0030215430232042066,
+            0.009234862723707564,
+            -0.9999527926798513,
+            -0.4229701228518723
+          ],
+          [
+            0.9999945978696984,
+            0.0013218826414265253,
+            -0.0030094613643109965,
+            -0.21442239439044253
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 1.51
+    },
+    "03": {
+      "seq": "03",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti03_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 791,
+      "n_segments": 3,
+      "boundaries_idx": [
+        0,
+        100,
+        260,
+        791
+      ],
+      "med_cos_gt_sfm": 0.999969,
+      "p10_cos_gt_sfm": 0.999845,
+      "n_pairs_used": 661,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            0.0006881227347153913,
+            -0.999946289811054,
+            -0.010341372259521683,
+            0.25698706256675136
+          ],
+          [
+            0.012470652796607796,
+            0.010349151428403777,
+            -0.9998686803193403,
+            -0.3713260487864862
+          ],
+          [
+            0.9999220016110905,
+            0.0005590687077685984,
+            0.012477104481873018,
+            -0.20700827479611325
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 0.18
+    },
+    "04": {
+      "seq": "04",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti04_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 261,
+      "n_segments": 1,
+      "boundaries_idx": [
+        0,
+        261
+      ],
+      "med_cos_gt_sfm": 0.999985,
+      "p10_cos_gt_sfm": 0.999945,
+      "n_pairs_used": 249,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            0.0002737800330680105,
+            -0.9995654385497836,
+            -0.029476416018098948,
+            0.22974843747454674
+          ],
+          [
+            -0.00400256722900653,
+            0.02947508566085256,
+            -0.9995575014879653,
+            -0.0625142261042988
+          ],
+          [
+            0.9999919522176517,
+            0.00039164022259309804,
+            -0.003992758177660197,
+            -0.15657829196340745
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 0.08
+    },
+    "05": {
+      "seq": "05",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti05_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 2751,
+      "n_segments": 15,
+      "boundaries_idx": [
+        0,
+        100,
+        280,
+        500,
+        780,
+        880,
+        1180,
+        1300,
+        1840,
+        2000,
+        2100,
+        2260,
+        2360,
+        2500,
+        2640,
+        2751
+      ],
+      "med_cos_gt_sfm": 0.999985,
+      "p10_cos_gt_sfm": 0.999955,
+      "n_pairs_used": 1972,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            7.202802864979442e-05,
+            -0.9999544977178044,
+            -0.009539250803693694,
+            0.06797450612029594
+          ],
+          [
+            -0.00367284372952962,
+            0.009538921951361586,
+            -0.9999477582288706,
+            -0.28261207730459015
+          ],
+          [
+            0.9999932524926861,
+            0.00010706044327674354,
+            -0.0036719895370136485,
+            -0.09515412621396174
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 0.89
+    },
+    "06": {
+      "seq": "06",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti06_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 1091,
+      "n_segments": 4,
+      "boundaries_idx": [
+        0,
+        300,
+        500,
+        700,
+        1091
+      ],
+      "med_cos_gt_sfm": 0.999986,
+      "p10_cos_gt_sfm": 0.999973,
+      "n_pairs_used": 1033,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            -2.3844447203464988e-05,
+            -0.9999795811983619,
+            -0.006390353494986363,
+            0.9612383328064242
+          ],
+          [
+            -0.0036857774377359086,
+            0.006390397973853287,
+            -0.9999727885589756,
+            -0.5234064413779911
+          ],
+          [
+            0.9999932072149896,
+            -2.9037763064978567e-07,
+            -0.003685854554084605,
+            -0.06974442112038971
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 0.29
+    },
+    "07": {
+      "seq": "07",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti07_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 1091,
+      "n_segments": 7,
+      "boundaries_idx": [
+        0,
+        120,
+        220,
+        320,
+        420,
+        760,
+        920,
+        1091
+      ],
+      "med_cos_gt_sfm": 0.999959,
+      "p10_cos_gt_sfm": 0.999775,
+      "n_pairs_used": 913,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            0.001358481914886097,
+            -0.9999649961651502,
+            -0.008255965801709368,
+            0.1489280234543391
+          ],
+          [
+            -0.0033321797539835126,
+            0.00825140102897695,
+            -0.9999604046956795,
+            0.1955699923098198
+          ],
+          [
+            0.9999935255315278,
+            0.0013859384874754307,
+            -0.0033208537358437643,
+            -0.1506385147510306
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 0.26
+    },
+    "08": {
+      "seq": "08",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti08_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 4061,
+      "n_segments": 11,
+      "boundaries_idx": [
+        0,
+        1180,
+        1660,
+        1800,
+        2000,
+        2120,
+        2640,
+        2920,
+        3420,
+        3740,
+        3840,
+        4061
+      ],
+      "med_cos_gt_sfm": 0.99989,
+      "p10_cos_gt_sfm": 0.999549,
+      "n_pairs_used": 2016,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            -0.0004327773267868207,
+            -0.9999593828856919,
+            -0.009002515351385932,
+            0.2746925261686753
+          ],
+          [
+            -0.0037730596109518465,
+            0.009004084943033949,
+            -0.9999523441022131,
+            -0.0802777834387256
+          ],
+          [
+            0.9999927883364754,
+            -0.0003987896753254436,
+            -0.0037768031239700274,
+            -0.14111963513927725
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 1.03
+    },
+    "09": {
+      "seq": "09",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti09_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 1581,
+      "n_segments": 10,
+      "boundaries_idx": [
+        0,
+        260,
+        440,
+        540,
+        700,
+        880,
+        980,
+        1120,
+        1340,
+        1480,
+        1581
+      ],
+      "med_cos_gt_sfm": 0.99998,
+      "p10_cos_gt_sfm": 0.999877,
+      "n_pairs_used": 1445,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            0.00019827448199170956,
+            -0.9999519670086829,
+            -0.00979920214589331,
+            -0.23626508369612967
+          ],
+          [
+            -0.00393574379759199,
+            0.009798346122892468,
+            -0.9999442496129556,
+            -0.33226604165565504
+          ],
+          [
+            0.99999223527385,
+            0.00023683057717979313,
+            -0.003933611990042907,
+            -0.22138698815394423
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 0.46
+    },
+    "10": {
+      "seq": "10",
+      "glim_path": "/home/myungw00/PROJECT/glim/batch64_times/result_kitti10_64/odom_lidar.txt",
+      "glim_clocks": {
+        "64": "KITTI"
+      },
+      "n_frames_matched": 1191,
+      "n_segments": 6,
+      "boundaries_idx": [
+        0,
+        200,
+        320,
+        620,
+        740,
+        880,
+        1191
+      ],
+      "med_cos_gt_sfm": 0.999976,
+      "p10_cos_gt_sfm": 0.99989,
+      "n_pairs_used": 958,
+      "he_multi_eval": {
+        "T_camera_lidar": [
+          [
+            2.3984784092515827e-08,
+            -0.9999469971024403,
+            -0.010295775143798511,
+            0.14898005347638366
+          ],
+          [
+            -0.003830291388229307,
+            0.01029569952631904,
+            -0.9999396618992296,
+            -0.3254767415687516
+          ],
+          [
+            0.9999926644070345,
+            3.9459802205314407e-05,
+            -0.0038300881247469195,
+            -0.21934392572318437
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "elapsed_s": 0.27
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "kiss_icp_version": "1.3.0",
+  "total_wall_s": 188.86,
+  "results": {
+    "00": {
+      "seq": "00",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti00_kiss/odom_lidar.txt",
+      "n_frames": 4541,
+      "elapsed_s": 129.05,
+      "fps": 35.19,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 4541,
+        "lag": 10,
+        "rpe_t_mean_cm": 11.993,
+        "rpe_t_med_cm": 9.279,
+        "rpe_t_rmse_cm": 17.439,
+        "rpe_r_mean_deg": 0.2376,
+        "rpe_r_med_deg": 0.1353,
+        "ate_rmse_m": 4.0842
+      }
+    },
+    "01": {
+      "seq": "01",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti01_kiss/odom_lidar.txt",
+      "n_frames": 1101,
+      "elapsed_s": 36.42,
+      "fps": 30.23,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 1101,
+        "lag": 10,
+        "rpe_t_mean_cm": 21.05,
+        "rpe_t_med_cm": 21.232,
+        "rpe_t_rmse_cm": 22.525,
+        "rpe_r_mean_deg": 0.1366,
+        "rpe_r_med_deg": 0.1379,
+        "ate_rmse_m": 19.6804
+      }
+    },
+    "02": {
+      "seq": "02",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti02_kiss/odom_lidar.txt",
+      "n_frames": 4661,
+      "elapsed_s": 139.37,
+      "fps": 33.44,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 4661,
+        "lag": 10,
+        "rpe_t_mean_cm": 14.09,
+        "rpe_t_med_cm": 11.68,
+        "rpe_t_rmse_cm": 17.182,
+        "rpe_r_mean_deg": 0.1533,
+        "rpe_r_med_deg": 0.1187,
+        "ate_rmse_m": 7.3269
+      }
+    },
+    "03": {
+      "seq": "03",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti03_kiss/odom_lidar.txt",
+      "n_frames": 801,
+      "elapsed_s": 26.6,
+      "fps": 30.11,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 801,
+        "lag": 10,
+        "rpe_t_mean_cm": 9.403,
+        "rpe_t_med_cm": 8.455,
+        "rpe_t_rmse_cm": 10.72,
+        "rpe_r_mean_deg": 0.0906,
+        "rpe_r_med_deg": 0.0795,
+        "ate_rmse_m": 0.8545
+      }
+    },
+    "04": {
+      "seq": "04",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti04_kiss/odom_lidar.txt",
+      "n_frames": 271,
+      "elapsed_s": 6.63,
+      "fps": 40.85,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 271,
+        "lag": 10,
+        "rpe_t_mean_cm": 9.506,
+        "rpe_t_med_cm": 8.981,
+        "rpe_t_rmse_cm": 10.293,
+        "rpe_r_mean_deg": 0.0994,
+        "rpe_r_med_deg": 0.0942,
+        "ate_rmse_m": 0.4162
+      }
+    },
+    "05": {
+      "seq": "05",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti05_kiss/odom_lidar.txt",
+      "n_frames": 2761,
+      "elapsed_s": 76.9,
+      "fps": 35.91,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 2761,
+        "lag": 10,
+        "rpe_t_mean_cm": 6.282,
+        "rpe_t_med_cm": 5.807,
+        "rpe_t_rmse_cm": 7.514,
+        "rpe_r_mean_deg": 0.1239,
+        "rpe_r_med_deg": 0.1019,
+        "ate_rmse_m": 1.7687
+      }
+    },
+    "06": {
+      "seq": "06",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti06_kiss/odom_lidar.txt",
+      "n_frames": 1101,
+      "elapsed_s": 32.63,
+      "fps": 33.74,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 1101,
+        "lag": 10,
+        "rpe_t_mean_cm": 6.936,
+        "rpe_t_med_cm": 6.706,
+        "rpe_t_rmse_cm": 7.441,
+        "rpe_r_mean_deg": 0.0871,
+        "rpe_r_med_deg": 0.0794,
+        "ate_rmse_m": 0.9055
+      }
+    },
+    "07": {
+      "seq": "07",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti07_kiss/odom_lidar.txt",
+      "n_frames": 1101,
+      "elapsed_s": 26.6,
+      "fps": 41.4,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 1101,
+        "lag": 10,
+        "rpe_t_mean_cm": 6.968,
+        "rpe_t_med_cm": 6.207,
+        "rpe_t_rmse_cm": 7.978,
+        "rpe_r_mean_deg": 0.1287,
+        "rpe_r_med_deg": 0.1131,
+        "ate_rmse_m": 0.355
+      }
+    },
+    "08": {
+      "seq": "08",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti08_kiss/odom_lidar.txt",
+      "n_frames": 4071,
+      "elapsed_s": 93.15,
+      "fps": 43.7,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 4071,
+        "lag": 10,
+        "rpe_t_mean_cm": 18.218,
+        "rpe_t_med_cm": 12.179,
+        "rpe_t_rmse_cm": 33.145,
+        "rpe_r_mean_deg": 0.1183,
+        "rpe_r_med_deg": 0.1017,
+        "ate_rmse_m": 4.0482
+      }
+    },
+    "09": {
+      "seq": "09",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti09_kiss/odom_lidar.txt",
+      "n_frames": 1591,
+      "elapsed_s": 45.05,
+      "fps": 35.32,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 1591,
+        "lag": 10,
+        "rpe_t_mean_cm": 9.501,
+        "rpe_t_med_cm": 8.034,
+        "rpe_t_rmse_cm": 11.127,
+        "rpe_r_mean_deg": 0.1152,
+        "rpe_r_med_deg": 0.1052,
+        "ate_rmse_m": 1.5196
+      }
+    },
+    "10": {
+      "seq": "10",
+      "out_file": "/home/myungw00/PROJECT/kiss_slam/kitti_trajectories/result_kitti10_kiss/odom_lidar.txt",
+      "n_frames": 1201,
+      "elapsed_s": 29.28,
+      "fps": 41.01,
+      "deskew": false,
+      "max_range": 100.0,
+      "min_range": 0.0,
+      "voxel_size": 1.0,
+      "eval_vs_gt": {
+        "n_eval": 1201,
+        "lag": 10,
+        "rpe_t_mean_cm": 8.414,
+        "rpe_t_med_cm": 6.913,
+        "rpe_t_rmse_cm": 10.942,
+        "rpe_r_mean_deg": 0.1438,
+        "rpe_r_med_deg": 0.1208,
+        "ate_rmse_m": 1.8277
+      }
+    }
+  }
+}
