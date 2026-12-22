@@ -1,0 +1,45 @@
+{
+  "base_commit": "875c6b8",
+  "mode": "N3_METRIC_RELATIVE",
+  "glim_backend": "GLIM64 batch64_times (times.txt + 1s)",
+  "seqs": {
+    "failure": ["01", "04"],
+    "control": ["06", "07"]
+  },
+  "regression_check": {
+    "pre_max_abs_diff": 0.0,
+    "c3_max_abs_diff": 0.0,
+    "agent_a_vs_b_checked_seq_iters": 24,
+    "agent_a_vs_b_mismatches": 0
+  },
+  "stage_summary_cm_deg": {
+    "01": {"HE": [24.50, 0.2298], "GndPre": [17.93, 0.2298], "Coarse_it0": [84.23, 0.2298], "Coarse_it1": [119.51, 0.2298], "Coarse_it2": [119.32, 0.2298], "Fine_it3": [126.15, 0.2298], "Fine_it4": [126.77, 0.2298], "Fine_it5": [127.57, 0.2298], "deg": true},
+    "04": {"HE": [24.41, 1.2425], "GndPre": [24.32, 1.2425], "Coarse_it0": [42.69, 1.2425], "Coarse_it1": [42.77, 1.2425], "Coarse_it2": [42.72, 1.2425], "Fine_it3": [41.31, 0.4712], "Fine_it4": [41.89, 0.2649], "Fine_it5": [41.84, 0.2266], "deg": false},
+    "06": {"HE": [82.58, 0.2039], "GndPre": [63.99, 0.2039], "Coarse_it0": [5.75, 0.2039], "Coarse_it1": [6.06, 0.2039], "Coarse_it2": [5.64, 0.2039], "Fine_it3": [5.52, 0.2518], "Fine_it4": [5.07, 0.2382], "Fine_it5": [4.60, 0.2287], "deg": false},
+    "07": {"HE": [35.67, 0.2582], "GndPre": [22.21, 0.2582], "Coarse_it0": [7.57, 0.2582], "Coarse_it1": [8.79, 0.2582], "Coarse_it2": [8.38, 0.2582], "Fine_it3": [2.92, 0.3005], "Fine_it4": [2.90, 0.2988], "Fine_it5": [2.85, 0.2824], "deg": false}
+  },
+  "seq01_x_jump_breakdown_cm": {
+    "total_HE_to_C3_dtx_cm": 139.06,
+    "GndPre": -0.12,
+    "Coarse_it0": 95.46,
+    "Coarse_it1": 35.77,
+    "Coarse_it2": -0.26,
+    "Fine_it3": 6.75,
+    "Fine_it4": 0.63,
+    "Fine_it5": 0.82
+  },
+  "verified_code_inconsistencies": [
+    "c_scale_info (0.75, 0.50, 0.20 in Coarse) != solver f_scale (0.10) — inflates Seq 01 eig0(H_tt) 2.04x at C0 (0.555->1.135) and 1.32x at C2 (0.837->1.101), flipping obs_dim 2->3",
+    "V_obs subspace built from H_tt instead of Schur H_t_marg (Seq 01 eig0(H_t_marg) < 1.0 in ALL 6 iters: 0.251..0.507 at f=0.10)",
+    "Coarse stage ignores schur_deg (eval_c3_degguard_all11.py:272)",
+    "Accept-without-fallback on GEOMETRIC_DEGENERACY (eval_c3_degguard_all11.py:338-345) — Seq 01 Fine_it3..5 still add +8.20 cm X drift",
+    "legacy_c3_fine_match=True drops normal check for has_n=False and ray check for has_n=True (Seq 01 Fine_it3: 92.3% has_n=False, Wall_Y n=6 all on 1 plane behind vehicle X~-13m with r_gt=+1.287m)",
+    "coarse_wall_gate_m=2.20 and fixed f_scale=0.10 differ from historical eval_normal_c2f_calib.py (1.50m, f_it=0.30/0.20/0.10)",
+    "No patch spatial hull/bounds exported by BALM2Planes; no cross-window SfM dedup or per-plane match cap",
+    "J_R sign verified consistent (central FD rel_err <= 6.68e-10)"
+  ],
+  "recommended_followup_experiments": [
+    "EXP-Next-1 (DegGuard + Information Consistency): Unify c_scale==f_scale, build V_obs from Schur H_t_marg, enforce schur_deg in Coarse, and reject/fallback to HE/GndPre on GEOMETRIC_DEGENERACY (expected direct impact on Seq 01: keep ~17.93 cm instead of 127.57 cm).",
+    "EXP-Next-2 (Common-Mode Geometric Bias Localization on Seq 04 + has_n=False Ablation): Test disabling has_n=False (normal-strict Fine) and decompose Seq 04's WX=-0.356m / WY=+0.170m bias by camera range, triangulation angle, and frame index to distinguish SfM triangulation depth bias vs local pose/BALM2 drift."
+  ]
+}
