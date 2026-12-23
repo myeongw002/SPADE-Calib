@@ -1,0 +1,26 @@
+item,x_cm,y_cm,z_cm,l2_cm,note
+delta_theta_GT_minus_HE_deg,0.14106,-0.12856,1.22773,1.24247,UNITS: deg (Rotation.from_matrix(R_GT @ R_HE.T).as_rotvec())
+fd_check_J_R_vs_central_fd,2e-09,0.0,0.999492,0.2201,"x=max_abs_J_err, y=rel_J_err, z=cos(dr_act,dr_lin), l2=rms_dr_diff_cm (med=0.0945, max=0.4193, act_rms=6.8407)"
+t0_GndPre_err_vs_GT,17.2946,0.1785,17.0975,24.3199,"Initial error at (R_HE, t_GndPre) and (R_GT, t_GndPre)"
+delta_t_res0_GN1_HE,-0.4768,-1.4023,-46.2851,46.3088,"-pinv(H_tt) @ J_t^T W r0 (1-step GN at R_HE, t0)"
+actual_R0_Coarse0_step,-0.8473,-2.3836,-56.4289,56.4855,t(F_R_HE) - t0 (full Cauchy IRLS)
+delta_t_pred_coupling,-0.561,1.1228,-6.4369,6.5581,-pinv(H_tt) @ H_tR @ delta_theta (linearized shift HE->GT)
+delta_t_pred_gnd,-0.0782,1.1574,-9.282,9.3542,Ground contribution (n=890)
+delta_t_pred_wx,0.01,-0.081,3.1736,3.1747,Wall_X contribution (n=122)
+delta_t_pred_wy,-0.4929,0.0465,-0.3285,0.5941,Wall_Y contribution (n=740; add_err=5.33e-15cm)
+delta_t_pred_total_at_RGT,-1.0378,-0.2794,-52.7219,52.7329,dt_res0 + dt_pred_coupling
+delta_t_exact_dr_oldW,-0.2367,1.052,-6.418,6.5079,"-pinv(H_tt) @ J_t^T W (r_GT - r_HE) (exact R residual, fixed W)"
+diff_nonlin_R_residual,0.3243,-0.0708,0.0189,0.3325,exact_dr_oldW - dt_pred_coupling
+delta_t_GN1_RGT_fixed,-0.3481,0.6776,-47.736,47.7421,"1-step GN at (R_GT, t0) with updated W_gt & J_t_gt"
+actual_R1_fixed_step,-0.6931,0.3028,-53.1954,53.2008,t(F_R_GT) - t0
+actual_R1_rematch_step,-0.7985,0.3631,-53.82,53.8271,t(M_R_GT) - t0
+actual_shift_R1_fixed_minus_R0,0.1542,2.6864,3.2335,4.2066,t(F_R_GT) - t(F_R_HE)
+actual_shift_R1_rematch_minus_R0,0.0488,2.7467,2.6089,3.7885,t(M_R_GT) - t(F_R_HE)
+pred_minus_actual_fixed_shift,-0.7152,-1.5636,-9.6703,9.822,Linearized prediction error vs Fixed shift
+pred_minus_actual_rematch_shift,-0.6099,-1.6239,-9.0457,9.2105,Linearized prediction error vs Rematch shift
+diff_weight_shift_and_IRLS,0.3908,1.6344,9.6514,9.7966,actual_fixed_shift - exact_dr_oldW (Cauchy W + J_t + IRLS)
+diff_correspondence_rematch,-0.1053,0.0603,-0.6246,0.6363,t(M_R_GT) - t(F_R_GT)
+sanity_M_RHE_minus_F_RHE,0.0,0.0,0.0,0.0,Should be 0
+err_after_F_R_HE_vs_GT,16.4473,-2.2051,-39.3314,42.6888,Residual error vs GT after Coarse_it0 with R_HE
+err_after_F_R_GT_vs_GT,16.6015,0.4813,-36.0979,39.7354,Residual bias vs GT after Coarse_it0 Fixed with R_GT
+err_after_M_R_GT_vs_GT,16.4961,0.5416,-36.7225,40.2611,Residual bias vs GT after Coarse_it0 Rematch with R_GT

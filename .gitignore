@@ -30,6 +30,7 @@ results/*
 !results/sfm_metric_normalization_20261222/
 !results/surface_failure_diagnosis_20261222/
 !results/degguard_consistency_20261222/
+!results/dt_decoupling_rotation_coupling_20261223/
 runs/
 cache/
 artifacts/
