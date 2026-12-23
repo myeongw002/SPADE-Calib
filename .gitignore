@@ -33,6 +33,8 @@ results/*
 !results/dt_decoupling_rotation_coupling_20261223/
 !results/wallx_structural_bias_20261223/
 !results/lidar_guided_sfm_reconstruction_20261223/
+!results/exp100_evaluation_correction_20261223/
+!results/cluster_aware_degguard_20261223/
 runs/
 cache/
 artifacts/
