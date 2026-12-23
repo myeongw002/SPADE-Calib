@@ -36,6 +36,8 @@ results/*
 !results/exp100_evaluation_correction_20261223/
 !results/cluster_aware_degguard_20261223/
 !results/motion_constrained_visual_ba_20261223/
+!results/exp100_102_all11_20261223/
+!results/exp103_ba_cluster_20261223/
 runs/
 cache/
 artifacts/

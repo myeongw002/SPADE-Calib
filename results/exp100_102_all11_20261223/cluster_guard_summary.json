@@ -1,0 +1,257 @@
+{
+  "elapsed_s": 19.9,
+  "subsets": {
+    "All 11": {
+      "B0": {
+        "c3_mean_cm": 11.27,
+        "c3_med_cm": 7.42,
+        "dt_mean_cm": 4.76,
+        "dt_med_cm": 2.67,
+        "dt_r_mean_deg": 0.188,
+        "dt_lt5": 8,
+        "dt_lt10": 10,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B1": {
+        "c3_mean_cm": 11.35,
+        "c3_med_cm": 7.42,
+        "dt_mean_cm": 4.76,
+        "dt_med_cm": 2.67,
+        "dt_r_mean_deg": 0.188,
+        "dt_lt5": 8,
+        "dt_lt10": 10,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B2": {
+        "c3_mean_cm": 9.51,
+        "c3_med_cm": 7.42,
+        "dt_mean_cm": 3.76,
+        "dt_med_cm": 2.39,
+        "dt_r_mean_deg": 0.202,
+        "dt_lt5": 9,
+        "dt_lt10": 10,
+        "n_seqs_obs_dim_reduced_vs_d1": 1
+      },
+      "B3": {
+        "c3_mean_cm": 9.51,
+        "c3_med_cm": 7.42,
+        "dt_mean_cm": 3.76,
+        "dt_med_cm": 2.39,
+        "dt_r_mean_deg": 0.202,
+        "dt_lt5": 9,
+        "dt_lt10": 10,
+        "n_seqs_obs_dim_reduced_vs_d1": 1
+      }
+    },
+    "Non-Hwy 10": {
+      "B0": {
+        "c3_mean_cm": 10.67,
+        "c3_med_cm": 6.25,
+        "dt_mean_cm": 4.44,
+        "dt_med_cm": 2.53,
+        "dt_r_mean_deg": 0.177,
+        "dt_lt5": 8,
+        "dt_lt10": 9,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B1": {
+        "c3_mean_cm": 10.67,
+        "c3_med_cm": 6.25,
+        "dt_mean_cm": 4.44,
+        "dt_med_cm": 2.53,
+        "dt_r_mean_deg": 0.177,
+        "dt_lt5": 8,
+        "dt_lt10": 9,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B2": {
+        "c3_mean_cm": 8.81,
+        "c3_med_cm": 6.25,
+        "dt_mean_cm": 2.72,
+        "dt_med_cm": 2.37,
+        "dt_r_mean_deg": 0.188,
+        "dt_lt5": 9,
+        "dt_lt10": 10,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B3": {
+        "c3_mean_cm": 8.81,
+        "c3_med_cm": 6.25,
+        "dt_mean_cm": 2.72,
+        "dt_med_cm": 2.37,
+        "dt_r_mean_deg": 0.188,
+        "dt_lt5": 9,
+        "dt_lt10": 10,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      }
+    },
+    "Normal 9": {
+      "B0": {
+        "c3_mean_cm": 7.21,
+        "c3_med_cm": 5.08,
+        "dt_mean_cm": 2.85,
+        "dt_med_cm": 2.39,
+        "dt_r_mean_deg": 0.153,
+        "dt_lt5": 8,
+        "dt_lt10": 9,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B1": {
+        "c3_mean_cm": 7.21,
+        "c3_med_cm": 5.08,
+        "dt_mean_cm": 2.85,
+        "dt_med_cm": 2.39,
+        "dt_r_mean_deg": 0.153,
+        "dt_lt5": 8,
+        "dt_lt10": 9,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B2": {
+        "c3_mean_cm": 7.21,
+        "c3_med_cm": 5.08,
+        "dt_mean_cm": 2.85,
+        "dt_med_cm": 2.39,
+        "dt_r_mean_deg": 0.153,
+        "dt_lt5": 8,
+        "dt_lt10": 9,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B3": {
+        "c3_mean_cm": 7.21,
+        "c3_med_cm": 5.08,
+        "dt_mean_cm": 2.85,
+        "dt_med_cm": 2.39,
+        "dt_r_mean_deg": 0.153,
+        "dt_lt5": 8,
+        "dt_lt10": 9,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      }
+    },
+    "Urban 8": {
+      "B0": {
+        "c3_mean_cm": 5.9,
+        "c3_med_cm": 4.98,
+        "dt_mean_cm": 2.95,
+        "dt_med_cm": 2.53,
+        "dt_r_mean_deg": 0.157,
+        "dt_lt5": 7,
+        "dt_lt10": 8,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B1": {
+        "c3_mean_cm": 5.9,
+        "c3_med_cm": 4.98,
+        "dt_mean_cm": 2.95,
+        "dt_med_cm": 2.53,
+        "dt_r_mean_deg": 0.157,
+        "dt_lt5": 7,
+        "dt_lt10": 8,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B2": {
+        "c3_mean_cm": 5.9,
+        "c3_med_cm": 4.98,
+        "dt_mean_cm": 2.95,
+        "dt_med_cm": 2.53,
+        "dt_r_mean_deg": 0.157,
+        "dt_lt5": 7,
+        "dt_lt10": 8,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B3": {
+        "c3_mean_cm": 5.9,
+        "c3_med_cm": 4.98,
+        "dt_mean_cm": 2.95,
+        "dt_med_cm": 2.53,
+        "dt_r_mean_deg": 0.157,
+        "dt_lt5": 7,
+        "dt_lt10": 8,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      }
+    },
+    "Seq 01": {
+      "B0": {
+        "c3_mean_cm": 17.29,
+        "c3_med_cm": 17.29,
+        "dt_mean_cm": 7.93,
+        "dt_med_cm": 7.93,
+        "dt_r_mean_deg": 0.298,
+        "dt_lt5": 0,
+        "dt_lt10": 1,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B1": {
+        "c3_mean_cm": 18.12,
+        "c3_med_cm": 18.12,
+        "dt_mean_cm": 7.96,
+        "dt_med_cm": 7.96,
+        "dt_r_mean_deg": 0.3,
+        "dt_lt5": 0,
+        "dt_lt10": 1,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B2": {
+        "c3_mean_cm": 16.48,
+        "c3_med_cm": 16.48,
+        "dt_mean_cm": 14.22,
+        "dt_med_cm": 14.22,
+        "dt_r_mean_deg": 0.339,
+        "dt_lt5": 0,
+        "dt_lt10": 0,
+        "n_seqs_obs_dim_reduced_vs_d1": 1
+      },
+      "B3": {
+        "c3_mean_cm": 16.48,
+        "c3_med_cm": 16.48,
+        "dt_mean_cm": 14.22,
+        "dt_med_cm": 14.22,
+        "dt_r_mean_deg": 0.339,
+        "dt_lt5": 0,
+        "dt_lt10": 0,
+        "n_seqs_obs_dim_reduced_vs_d1": 1
+      }
+    },
+    "Seq 04": {
+      "B0": {
+        "c3_mean_cm": 41.84,
+        "c3_med_cm": 41.84,
+        "dt_mean_cm": 18.78,
+        "dt_med_cm": 18.78,
+        "dt_r_mean_deg": 0.397,
+        "dt_lt5": 0,
+        "dt_lt10": 0,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B1": {
+        "c3_mean_cm": 41.84,
+        "c3_med_cm": 41.84,
+        "dt_mean_cm": 18.78,
+        "dt_med_cm": 18.78,
+        "dt_r_mean_deg": 0.397,
+        "dt_lt5": 0,
+        "dt_lt10": 0,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B2": {
+        "c3_mean_cm": 23.26,
+        "c3_med_cm": 23.26,
+        "dt_mean_cm": 1.55,
+        "dt_med_cm": 1.55,
+        "dt_r_mean_deg": 0.507,
+        "dt_lt5": 1,
+        "dt_lt10": 1,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      },
+      "B3": {
+        "c3_mean_cm": 23.26,
+        "c3_med_cm": 23.26,
+        "dt_mean_cm": 1.55,
+        "dt_med_cm": 1.55,
+        "dt_r_mean_deg": 0.507,
+        "dt_lt5": 1,
+        "dt_lt10": 1,
+        "n_seqs_obs_dim_reduced_vs_d1": 0
+      }
+    }
+  }
+}
