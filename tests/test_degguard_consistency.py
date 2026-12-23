@@ -133,10 +133,36 @@ def test_7_d0_regression_matches_legacy_solver():
         seed=7,
     )
     X_init = np.eye(4); X_init[:3, 3] = [0.15, -0.12, 0.18]
-    X_leg, _ = solve_p2plane_twostage_degguard(
-        X_init, [it], eig_thresh=1.0, rot_eig_thresh=10.0, use_schur_deg=True, legacy_c3_fine_match=True
+    X_leg, dg_leg = solve_p2plane_twostage_degguard(
+        X_init, [it], eig_thresh=1.0, rot_eig_thresh=10.0, use_schur_deg=True,
+        legacy_c3_fine_match=True, legacy_coarse_c_scale=True,
     )
     X_d0, _, _ = solve_p2plane_degguard_mode(
         X_init, [it], mode="D0", eig_thresh=1.0, rot_eig_thresh=10.0, use_schur_deg=True, legacy_c3_fine_match=True
     )
+    assert dg_leg["legacy_coarse_c_scale"] is True
     assert np.max(np.abs(X_d0 - X_leg)) < 1e-12
+
+
+def test_8_default_solver_uses_d1_consistent_scale():
+    # Residual = 0.50m puts default D1 (c_scale=f_scale=0.10) below eig_thresh while legacy D0 inflates above
+    it = _make_synthetic_item(
+        [[0, 0, 1], [1, 0, 0], [0, 1, 0]],
+        [[5, 0, -1.5], [10, 0, 0.5], [5, 5, 0.5]],
+        pts_per_plane=40,
+        seed=11,
+    )
+    X_init = np.eye(4); X_init[:3, 3] = [0.40, -0.10, 0.12]
+    X_def, dg_def = solve_p2plane_twostage_degguard(
+        X_init, [it], f_scale=0.10, eig_thresh=1.0, rot_eig_thresh=10.0,
+        use_schur_deg=True, legacy_c3_fine_match=True,
+    )
+    X_d1, dg_d1, rows_d1 = solve_p2plane_degguard_mode(
+        X_init, [it], mode="D1", f_scale=0.10, eig_thresh=1.0, rot_eig_thresh=10.0,
+        use_schur_deg=True, legacy_c3_fine_match=True,
+    )
+    assert dg_def["legacy_coarse_c_scale"] is False
+    assert all(abs(lg["c_scale"] - 0.10) < 1e-12 for lg in dg_def["iter_logs"])
+    assert np.max(np.abs(X_def - X_d1)) < 1e-12
+    assert [lg["obs_dim"] for lg in dg_def["iter_logs"]] == [r["obs_dim"] for r in rows_d1]
+    assert dg_def["degenerate"] == dg_d1["degenerate"]

@@ -105,6 +105,7 @@ def solve_p2plane_twostage_degguard(
     use_schur_deg: bool = False,
     legacy_c3_fine_match: bool = True,
     coarse_wall_gate_m: float = 2.20,
+    legacy_coarse_c_scale: bool = False,
 ) -> tuple[np.ndarray, dict]:
     """Two-Stage C3_NormalHybrid with shared M3 filter and Information-Matrix Degeneracy Guard."""
     X = X_init.copy()
@@ -257,7 +258,7 @@ def solve_p2plane_twostage_degguard(
 
         R0 = X[:3, :3].copy()
         t0 = X[:3, 3].copy()
-        c_scale = max(f_scale, 0.5 * mp_g) if not is_fine else f_scale
+        c_scale = (max(f_scale, 0.5 * mp_g) if not is_fine else f_scale) if legacy_coarse_c_scale else f_scale
         info = compute_6dof_information(P_c, C_p, N_p, R0, t0, c_scale)
         eigvals = info["eig_tt"]
         eigvecs = info["vec_tt"]
@@ -358,6 +359,7 @@ def solve_p2plane_twostage_degguard(
                 "obs_dim": obs_dim,
                 "used_6dof": use_6dof,
                 "opt_status": int(res.status),
+                "c_scale": round(float(c_scale), 4),
             }
         )
         last_diag = {
@@ -379,6 +381,7 @@ def solve_p2plane_twostage_degguard(
             "opt_success": opt_ok,
             "opt_status": int(res.status),
             "opt_optimality": float(res.optimality),
+            "legacy_coarse_c_scale": bool(legacy_coarse_c_scale),
             "iter_logs": iter_logs,
         }
         if not opt_ok:
