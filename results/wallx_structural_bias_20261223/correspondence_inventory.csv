@@ -1,0 +1,3 @@
+seq,s_ref,K_segments,n_windows,camera_model,total_corr,ground_corr,wall_x_corr,wall_y_corr,wall_x_uniq_pid,wall_x_uniq_win_pid,wall_x_uniq_win_plane,wall_x_uniq_voxel_id,wall_x_2d_obs_total,he_t_cm,he_r_deg,gndpre_tz_cm,c0_dtz_cm,c0_tz_cm,c3_t_cm,c3_tz_cm,c3_r_deg,c3_degenerate
+04,31.440926,1,2,PINHOLE,1752,890,122,740,122,122,6,6,1521,24.407,1.2425,17.098,-56.429,-39.331,41.842,-38.603,0.2266,False
+06,41.616077,4,7,PINHOLE,10162,7935,327,1900,327,327,22,22,3355,82.575,0.2035,27.576,-29.189,-1.614,4.601,3.339,0.2287,False
