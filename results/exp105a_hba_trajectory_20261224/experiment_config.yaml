@@ -1,0 +1,28 @@
+experiment: SPADE-EXP-105A
+description: Official hku-mars/HBA standalone ROS-free integration on KITTI 00-10 (GLIM64 init, 100% GT-free)
+hba_repo: /home/myungw00/PROJECT/HBA
+hba_commit: a0cdd474996fd9bb76888c8d1839b49b70aa0818
+hba_license: GPLv2
+hba_binary: /home/myungw00/PROJECT/HBA/standalone/hba_cli
+gt_passed_to_hba: false
+scan_stride: 1
+timestamp_matching: "KITTI times.txt + 1.0 s nearest unique monotonic"
+sequence_order: ["02", "03", "05", "06", "08", "09", "10"]
+hba_official_parameters:
+  total_layer_num: 3
+  thread_num: 16
+  WIN_SIZE: 10
+  GAP: 5
+  downsample_size: 0.1
+  voxel_size: 4.0
+  layer_limit: 2
+  MIN_PT: 15
+  local_eigen_ratio: 0.1
+  global_eigen_ratio: 0.2
+  reject_ratio: 0.05
+  max_iter: 10
+  keyframe_downsample_size: 0.05
+  FULL_HESS: true
+  ENABLE_FILTER: false
+  pgo_solver: "GTSAM ISAM2 (relinearizeThreshold=0.01, relinearizeSkip=1, 1 pass)"
+  output_frame_restoration: "T_world_opt = T_world_init0 * T_hba_local"

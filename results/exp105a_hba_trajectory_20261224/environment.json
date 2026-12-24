@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-24T10:13:01.870624+00:00",
+  "hostname": "myungw00-202511060003",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "cpu_count": 16,
+  "mem_total_gib": 30.51,
+  "hba_repo": "/home/myungw00/PROJECT/HBA",
+  "hba_commit": "a0cdd474996fd9bb76888c8d1839b49b70aa0818",
+  "hba_tracked_modified": false,
+  "hba_tracked_status": "",
+  "hba_bin": "/home/myungw00/PROJECT/HBA/standalone/hba_cli",
+  "hba_bin_sha256": "c1355c42a369c07ea8de0d7029d8712c67ae2695509fd52ad2507afd0d9064e0",
+  "hba_bin_gtsam_link": [
+    "libgtsam.so.4 => /usr/local/lib/libgtsam.so.4 (0x00007654c3200000)"
+  ],
+  "hba_bin_pcl_links": [
+    "libpcl_io.so.1.14 => /lib/x86_64-linux-gnu/libpcl_io.so.1.14 (0x00007654c3aa4000)",
+    "libpcl_common.so.1.14 => /lib/x86_64-linux-gnu/libpcl_common.so.1.14 (0x00007654c3a0a000)",
+    "libpcl_io_ply.so.1.14 => /lib/x86_64-linux-gnu/libpcl_io_ply.so.1.14 (0x00007654c3962000)"
+  ],
+  "gt_passed_to_hba": false
+}
