@@ -38,6 +38,7 @@ results/*
 !results/motion_constrained_visual_ba_20261223/
 !results/exp100_102_all11_20261223/
 !results/exp103_ba_cluster_20261223/
+!results/exp104_overlapping_balm2_20261224/
 runs/
 cache/
 artifacts/

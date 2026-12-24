@@ -1,0 +1,48 @@
+# SPADE-EXP-104 Implementation Audit (`Phase 0`)
+
+- **Date**: 2026-12-24
+- **Repository**: `/home/myungw00/PROJECT/SPADE-Calib` (`feat/cmsc-multiscale-07`, base HEAD `1df2a67`)
+- **Dataset**: KITTI Odometry `00–10`, Camera2 PyCOLMAP sparse model, GLIM64 `batch64_times`, `times.txt + 1s`
+- **Scope**: Read-only audit of the existing BALM2 / Surface pipeline prior to implementing `EXP-104`, plus verification of the streaming plane extractor and `EXP-103` DT key bug fix.
+
+---
+
+## 1. 14-Item Audit of Existing BALM2 & Surface Pipeline
+
+| # | Audit Item | Observed Implementation (Source of Truth) | Verification Source |
+|---|---|---|---|
+| 1 | **BALM2 input LiDAR scan frame IDs** | Segment `[a, b)` frames are sampled with integer `stride=2` around each anchor: `range(max(a, anchor-40), min(b, anchor+41), 2)` (typically 41 scans spanning 81 frame indices). Frame indices map to `<kitti>/sequences/<seq>/velodyne/<fid:06d>.bin`. | `scripts/experiments/exp104_window_and_pgo.py::generate_windows_w0`, `scripts/experiments/exp_all11_common.py` |
+| 2 | **Window start/end & anchor selection rules** | Legacy `W0`: `n_win = max(1, round((b - a) / 150))`; segment `[a, b)` is split into `n_win` equal sub-intervals and each midpoint is used as `anchor`, forming `[max(a, anchor-40), min(b, anchor+41))`. On Seq 04 (`[0, 261)`): W0 covers `[25, 105)` (anchor `65`) and `[155, 235)` (anchor `195`), omitting `[0, 24]`, `[106, 154]`, and `[236, 260]`. | `scripts/experiments/extract_all11_shared_cache.py`, `scripts/experiments/diagnose_surface_c3_failure.py`, `results/exp104_overlapping_balm2_20261224/window_inventory.csv` |
+| 3 | **Actual scan stride** | `scan_stride = 2` frames (`~5 Hz` on 10 Hz KITTI). Note: `window_step = 60` (distance between overlapping window start indices in `W2`) is distinct from `scan_stride = 2`. | `scripts/experiments/exp104_window_and_pgo.py` (`generate_windows_w0/w1/w2`) |
+| 4 | **GLIM initial pose application** | Each window passes `T_glim[frame_ids]` as initial world-frame LiDAR poses (`T_world_lidar`, `4×4` SE(3) transforming LiDAR points to GLIM world frame) via manifest lines `<abs_bin_path> r00 r01 r02 tx r10 r11 r12 ty r20 r21 r22 tz`. | `scripts/experiments/balm2_wrapper.py::run_balm2` |
+| 5 | **BALM2 optimization variables & fixed pose** | `balm2_cli` runs `outer_iters=2` adaptive octree rounds (`voxel_size=2.0`, `layer_limit=2` → `2.0/1.0/0.5 m`, `min_ps=15`, `eigen_ratio=[1/16, 1/16, 1/9]`, `min_range=0.5`, `max_range=65.0`), up to 10 inner LM iterations (`fabs(r1-r2)/r1 < 1e-6`). `x_stats[0]` is re-anchored to `es0 = T_glim[frame_ids[0]]` to fix gauge freedom. | `/home/myungw00/PROJECT/BALM/standalone/balm2_cli.cpp` |
+| 6 | **BALM2 output pose coordinate frame** | Outputs `T_world_lidar` (`poses_world_lidar`, shape `(N, 4, 4)`), matching the input GLIM world convention. Transforming a world plane into an anchor LiDAR frame uses `T_aw = inv(T_world_anchor)` (`c_a = R_aw c_w + t_aw`, `n_a = R_aw n_w`, `d_a = -n_a · c_a`). | `scripts/experiments/balm2_wrapper.py::BALM2Result`, `transform_and_classify_planes` |
+| 7 | **Post-convergence plane re-computation** | Controlled by `BALM2Settings.final_revoxel` (`--final-revoxel`). Default in legacy `BALM2Settings` is `final_revoxel=False` (planes exported from the converged octree voxel covariance of the final outer iteration). | `scripts/experiments/balm2_wrapper.py::BALM2Settings` |
+| 8 | **Point cloud source for final planes** | Raw filtered LiDAR scans (`0.5 ≤ r ≤ 65.0 m`, `downsample_leaf_m=0.0`) transformed by each window's BALM2-optimized poses (W0/W1/W2) or PGO/GLIM fixed poses (W3/W4/W5). | `scripts/experiments/balm2_wrapper.py`, `scripts/experiments/exp104_plane_extract_cli.cpp` |
+| 9 | **Plane thickness calculation** | Eigenvalues of the voxel point covariance satisfy `l0 ≤ l1 ≤ l2`. Plane thickness is `thickness_m = sqrt(l0)` (meters) and planarity ratio is `l0 / l1`. Downstream filter keeps planes passing `n_scans ≥ 4`, `n_points ≥ 60`, `thickness_m ≤ 0.08`, `l1 ≥ 0.04`. | `scripts/experiments/balm2_wrapper.py::BALM2Planes`, `scripts/experiments/exp104_map_and_calib.py::filter_and_classify_planes` |
+| 10 | **SfM landmark selection per window** | Per window, PyCOLMAP landmarks visible in frames within the window interval are converted to the anchor frame using the fixed segment scale `s_k` (from Adaptive DP + Multi-scale HE). Surface C3 then uses `eval_c3_degguard_all11.py::solve_p2plane_twostage_degguard` with D1 DegGuard (`c_scale = f_scale = 0.10 m`). | `scripts/experiments/exp104_map_and_calib.py::build_sfm_points_for_windows`, `scripts/experiments/eval_c3_degguard_all11.py` |
+| 11 | **Cross-window landmark duplication** | In `W0_LEGACY`, windows rarely overlap so no dedup is applied (`raw == kept` on tested seqs `01, 04, 06, 07`). In `W1–W5`, `EXP-104` applies `dedup_by_closest_anchor` so each landmark is assigned to at most one window anchor. Phase A diagnostic controls (`DIAG_W2_RAW_OVERLAP`, `DIAG_W0_DEDUP`) quantify duplicate weighting explicitly. | `scripts/experiments/exp104_map_and_calib.py::build_sfm_points_for_windows`, `exp104_phasea_diag.json` |
+| 12 | **KITTI point cloud deskew policy** | **None.** Standard KITTI Odometry `.bin` scans are already motion-compensated in the benchmark release; no additional deskew is applied or changed in `EXP-104`. | `scripts/experiments/balm2_wrapper.py`, `scripts/experiments/exp104_plane_extract_cli.cpp` |
+| 13 | **Pose & scan ID preservation in BALM2 output** | `balm2_cli` preserves row ordering corresponding 1-to-1 with input manifest lines. `exp104_window_and_pgo.py::run_balm2_cached` stores explicit `frame_ids`, `anchor_frame`, `T_glim`, `T_balm`, costs, iterations, convergence flag, runtime, and SHA-256 config hash per window with **no silent fallback**. | `scripts/experiments/exp104_window_and_pgo.py::run_balm2_cached` |
+| 14 | **Prior segment-wide BALM2 / PGO experiments** | `EXP-079~081` compared `A0/A1/A2/BALM2` (e.g., whether BALM2 before vs. after segment splitting and revoxelization changes calibration). Unlike `EXP-079~081`, **`SPADE-EXP-104`** isolates (a) window coverage (`W0` sparse vs `W1` non-overlap vs `W2` overlap), (b) segment-level Sparse SE(3) PGO integration from overlapping BALM2 windows (`W2 → W3/W4`), (c) local per-window vs deduplicated global segment plane extraction (`W3 → W4`), and (d) raw GLIM64 vs BALM2+PGO poses on the exact same unique scan set (`W5 → W4`), with **held-out scan residual** evaluation. | Notion `SPADE-EXP-079~081`, `scripts/experiments/compare_segment_opt_balm2.py`, `scripts/experiments/eval_balm2_revoxel_ab.py` |
+
+---
+
+## 2. Critical Engineering Findings & Fixes
+
+### 2.1 `bavoxel.hpp` Memory Bottleneck on Long Segments → Streaming C++17 Extractor
+- **Observed fact**: In `/home/myungw00/PROJECT/BALM/src/benchmark/bavoxel.hpp`, `OCTO_TREE_NODE` allocates `vec_orig(win_size)` and `sig_orig(win_size)` per octree node, scaling memory as `O(N_voxels × win_size)`. Running `balm2_cli --outer-iters 0 --final-revoxel` on `Seq 01 seg 0` (`470` scans, `~48M` points) risks OOM.
+- **Solution**: Implemented `scripts/experiments/exp104_plane_extract_cli.cpp` (compiled with `g++ -O3 -std=c++17 -I/usr/include/eigen3`), which accumulates per-voxel sufficient statistics `(P = Σ p p^T, v = Σ p, N, n_scans)` in `O(N_voxels)` memory and optionally evaluates held-out scans (`idx % 5 == 2`) without storing raw points.
+- **Parity Verification vs `balm2_cli --outer-iters 0 --final-revoxel`**:
+  - `Seq 04 (131 scans)`: `balm2_cli = 11,194` planes (`filt=4,385, th=1.6615 cm, 3.61 s`) vs `stream = 11,193` planes (`filt=4,385, th=1.6615 cm, 0.74 s`) — `count diff = 0.009%`, `th_diff = 0.0000 cm`, **`4.9×` faster**.
+  - `Seq 06 (41 scans)`: `balm2_cli = 5,965` planes (`filt=2,243, th=2.4790 cm, 0.88 s`) vs `stream = 5,965` planes (`filt=2,243, th=2.4790 cm, 0.21 s`) — `count diff = 0.000%`, `th_diff = 0.0000 cm`, **`4.2×` faster**.
+  - `Seq 01 seg 0 (470 scans, 48M pts)`: **`5.04 s`, `92.8 MB max RSS`, `57,287` planes**.
+- **Confound Control**: Because `W3–W5` use the streaming fixed-pose extractor while `W0–W2` use `balm2_cli`'s internal voxel export, Phase A executed matched control `DIAG_W2_REVOXEL` (streaming extractor on `W2` BALM2 local poses) on `Seq 01, 04, 06, 07` to isolate extractor effects from PGO effects.
+
+### 2.2 `EXP-103` DT Return-Dict Key Mismatch
+- **Observed fact**: `scripts/experiments/eval_p1_ablation_all11.py::solve_dt_refine_v2` returns keys `{"n_dt", "med_dt_px", "oob_ratio", "opt_success", "opt_status"}` (no `nfev`, and `med_dt_px` rather than `med_px`).
+- **Fix in `EXP-104`**: Without touching any existing solver or `EXP-103` code, `scripts/experiments/exp104_map_and_calib.py` reads the exact keys `med_dt_px`, `n_dt`, `oob_ratio`, `opt_success`, and `opt_status`. This cleanly exposed `Seq 03 W2_FULL_OVERLAP`'s DT non-convergence (`opt_ok=False, status=0`, leaving DT at `C3 = 9.99 cm`).
+
+### 2.3 Sparse SE(3) PGO Bug Caught by Unit Testing
+- During development of `exp104_window_and_pgo.py::solve_segment_pgo`, `test_09_pgo_identity_no_noise_recovery` failed (`max_err = 0.124 m` instead of `< 1e-6 m`). Root cause: double-transposition `Hij.T.ravel()` when assembling the off-diagonal CSC Hessian block. Changing `Hij.T.ravel()` → `Hij.ravel()` restored exact quadratic convergence; all **64/64** tests (16 new `EXP-104` + 48 prior `EXP-100~103`) pass.
+- Note: PGO edge sigmas are explicitly documented heuristic weights (`step 1: 0.02 m / 0.002 rad`, `step 5: 0.05 m / 0.004 rad`, `step 15: 0.10 m / 0.008 rad`, Cauchy scale `c=3.0`). Multiplicity de-weighting ensures shared scans across overlapping windows are not double-counted.
