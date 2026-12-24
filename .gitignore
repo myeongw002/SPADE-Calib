@@ -41,6 +41,7 @@ results/*
 !results/exp104_overlapping_balm2_20261224/
 !results/exp104b_trajectory_audit_20261224/
 !results/exp105a_hba_trajectory_20261224/
+!results/exp105b_hba_calibration_20261224/
 runs/
 cache/
 artifacts/

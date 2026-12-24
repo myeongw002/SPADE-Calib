@@ -1,0 +1,6 @@
+method,n_seqs,lidar_opt_s,plane_extract_s,gndpre_s,surface_c3_s,dt_s,cached_incremental_s,total_incl_lidar_opt_s,max_rss_mb
+M0_GLIM_FIXED,11,0.0,173.9,0.3,25.9,4.6,204.8,204.8,4306.4
+M1_BALM_LOCAL_LEGACY,11,667.0,0.0,0.2,25.8,3.9,29.9,696.9,4306.4
+M1_BALM_LOCAL_MATCHED,11,667.0,102.1,0.2,24.3,3.5,130.2,797.1,4306.4
+M2_BALM_PGO,11,667.0,93.6,0.2,24.1,3.4,121.3,788.3,4306.4
+M3_HBA,11,1475.1,96.5,0.2,24.1,3.9,124.6,1599.8,4306.4

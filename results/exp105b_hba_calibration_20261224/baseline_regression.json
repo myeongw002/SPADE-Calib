@@ -1,0 +1,207 @@
+{
+  "n_checks": 22,
+  "n_pass": 21,
+  "max_d_c3_cm": 0.0,
+  "max_d_dt_cm": 0.06,
+  "max_d_dt_r_deg": 0.004,
+  "checks": [
+    {
+      "seq": "00",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.01,
+      "d_dt_r_deg": 0.001,
+      "pass_005cm": true
+    },
+    {
+      "seq": "00",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "01",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.001,
+      "pass_005cm": true
+    },
+    {
+      "seq": "01",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.02,
+      "d_dt_r_deg": 0.001,
+      "pass_005cm": true
+    },
+    {
+      "seq": "02",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.01,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "02",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.01,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "03",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "03",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.01,
+      "d_dt_r_deg": 0.001,
+      "pass_005cm": true
+    },
+    {
+      "seq": "04",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.02,
+      "d_dt_r_deg": 0.001,
+      "pass_005cm": true
+    },
+    {
+      "seq": "04",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "05",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.01,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "05",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.02,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "06",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.01,
+      "d_dt_r_deg": 0.002,
+      "pass_005cm": true
+    },
+    {
+      "seq": "06",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.06,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": false
+    },
+    {
+      "seq": "07",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "07",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "08",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.02,
+      "d_dt_r_deg": 0.001,
+      "pass_005cm": true
+    },
+    {
+      "seq": "08",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "09",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.04,
+      "d_dt_r_deg": 0.004,
+      "pass_005cm": true
+    },
+    {
+      "seq": "09",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "10",
+      "m105b": "M1_BALM_LOCAL_LEGACY",
+      "m104": "W2_FULL_OVERLAP",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.0,
+      "d_dt_r_deg": 0.0,
+      "pass_005cm": true
+    },
+    {
+      "seq": "10",
+      "m105b": "M2_BALM_PGO",
+      "m104": "W3_OVERLAP_PGO_LOCAL",
+      "d_c3_t_cm": 0.0,
+      "d_dt_t_cm": 0.01,
+      "d_dt_r_deg": 0.001,
+      "pass_005cm": true
+    }
+  ]
+}
