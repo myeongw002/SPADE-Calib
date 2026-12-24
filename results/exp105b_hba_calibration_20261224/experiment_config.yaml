@@ -1,0 +1,32 @@
+experiment: SPADE-EXP-105B
+hba_source: "HBA + numerical guard, EXP-105A (hku-mars/HBA a0cdd474996fd9bb76888c8d1839b49b70aa0818, judge_eigen 0/0 guard)"
+scale_mode: N3_METRIC_RELATIVE
+lag: 10
+lidar_min_baseline_m: 0.5
+use_eff_bic: true
+window_scheme: "W2_OVERLAP (win_size=81, nom_step=60, scan_stride=2)"
+fixed_pose_extractor:
+  voxel_size_m: 2.0
+  layer_limit: 2
+  min_ps: 15
+  eigen_ratio: 0.0625
+  min_range_m: 0.5
+  max_range_m: 65.0
+  heldout_mod: 5
+  heldout_rem: 2
+surface_c3:
+  eig_thresh: 1.0
+  rot_eig_thresh: 10.0
+  use_schur_deg: true
+  legacy_c3_fine_match: true
+  legacy_coarse_c_scale: false
+  f_scale_m: 0.10
+dt_refine:
+  mode: "Always 6-DoF DT (EXP-098 A2)"
+  n_keyframes: 24
+  max_adj_deg: 1.5
+  oob_penalty: true
+bootstrap:
+  n_reps: 10000
+  seed: 0
+seqs: ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]
