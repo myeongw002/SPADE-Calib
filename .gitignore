@@ -45,6 +45,7 @@ results/*
 !results/exp106_plane_extraction_scope_20261228/
 !results/exp107_overlap_redundancy_20261228/
 !results/exp108_sfm_reliability_20261228/
+!results/exp108_evaluation_correction_20261228/
 runs/
 cache/
 artifacts/
