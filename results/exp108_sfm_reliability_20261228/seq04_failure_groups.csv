@@ -1,0 +1,8 @@
+group,cond,stage,count,depth_med_m,track_med,tri_med_deg,reproj_med_px,sigma_depth_med_cm,sigma_plane_med_cm,norm_std_med_deg,gt_res_med_cm,gt_res_signed_med_cm,grad_z_share_pct,match_chg_pct,n_jump_obs
+E2∩E3_shared_WallX_it0,E2_PGO_WIN,Coarse_it0,180,26.06,8.0,13.73,0.2125,11.56,10.02,42.58,33.09,33.09,58.47,1.12,0
+E2_it0_WallX_cid85_EXP099wall,E2_PGO_WIN,Coarse_it0,74,15.16,6.0,13.73,0.2871,8.17,7.49,43.42,12.17,-12.17,34.93,2.74,0
+E2_it1_WallX_cid85,E2_PGO_WIN,Coarse_it1,60,14.24,5.0,14.35,0.3032,6.51,5.67,43.0,12.16,-12.16,33.71,3.45,0
+E2_it1_WallX_cid29,E2_PGO_WIN,Coarse_it1,98,30.02,10.5,14.5,0.1524,12.96,10.92,36.48,39.11,39.11,26.53,0.0,0
+E3_only_new_WallX_it0,E3_PGO_SEG,Coarse_it0,16,12.61,4.5,11.45,0.1814,9.03,7.73,13.58,2.27,1.77,8.29,0.0,0
+E3_it1_WallX_cid7_outlier,E3_PGO_SEG,Coarse_it1,100,30.04,10.0,14.41,0.1544,13.24,11.05,37.07,39.03,39.03,29.54,0.0,0
+E3_it1_WallX_cid63_main,E3_PGO_SEG,Coarse_it1,71,15.12,5.0,13.75,0.2805,7.87,6.49,43.42,8.43,-6.68,35.32,3.03,0

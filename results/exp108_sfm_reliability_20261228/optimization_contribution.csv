@@ -1,0 +1,6 @@
+quantile,sigma_plane_lo_cm,sigma_plane_hi_cm,count,h_share_pct,g_share_pct,harmful_g_share_of_q_pct,harmful_g_share_of_tot_pct,gt_res_med_cm,outlier_gt25cm_pct
+Q1_MostRel,0.24,1.57,380618,20.2,19.74,57.14,11.28,4.77,6.93
+Q2_Mid,1.57,2.2,380620,21.04,19.44,54.02,10.5,4.44,4.39
+Q3_Mid,2.2,3.01,380619,20.97,19.41,51.55,10.01,4.47,4.37
+Q4_Mid,3.01,4.47,380618,20.54,19.71,49.65,9.78,4.71,4.56
+Q5_LeastRel,4.47,336.77,380620,17.25,21.71,47.49,10.31,6.78,9.2
