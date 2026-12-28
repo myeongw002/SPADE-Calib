@@ -1,0 +1,77 @@
+{
+  "experiment": "SPADE-EXP-110",
+  "config_version": "exp110_v1",
+  "config_hash": "05453999a8407df0",
+  "hardware": {
+    "cpu_model": "AMD Ryzen 7 9700X 8-Core Processor",
+    "physical_cores": 8,
+    "logical_cores": 16,
+    "total_ram_gib": 30.0,
+    "available_ram_gib_start": 21.0,
+    "disk_free_gib": 223.0,
+    "cgroup_limits": "none",
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "phases": [
+    {
+      "phase": "Phase 0 \u2014 Common Design & Contract",
+      "subagents": 0,
+      "cpu_workers": 1,
+      "wall_time_s": 30.0,
+      "peak_ram_mib": null,
+      "retry_count": 0,
+      "notes": "Created exp110_common.py, audited hardware/caches"
+    },
+    {
+      "phase": "Phase 1 \u2014 Parallel Implementation (Agents A-E)",
+      "subagents": 5,
+      "cpu_workers": 5,
+      "wall_time_s": 258.0,
+      "peak_ram_mib": 200.2,
+      "retry_count": 0,
+      "notes": "54/54 pytest passed (10+12+13+12+7); pilot patch CLI RSS=205,048 KB"
+    },
+    {
+      "phase": "Phase 2a \u2014 All-11 Obs-Ray & Patch-Hull Cache Build",
+      "subagents": 0,
+      "cpu_workers": 4,
+      "wall_time_s": 75.0,
+      "peak_ram_mib": null,
+      "retry_count": 0,
+      "notes": "obs_rays: 11/11 pass (~6s wall, 20.7s sum); patch_hull: 12/12 pass (68.25s wall, 252.8s sum, hull_bad=0)"
+    },
+    {
+      "phase": "Phase 2b \u2014 Pilot Regression (04 E2/E3, 06 E2 x M0-M4)",
+      "subagents": 0,
+      "cpu_workers": 2,
+      "wall_time_s": 12.7,
+      "peak_ram_mib": 654.0,
+      "retry_count": 0,
+      "notes": "15/15 runs pass; M0 exact vs EXP-106 (0.00 cm diff)"
+    },
+    {
+      "phase": "Phase 2c \u2014 Full 60-Run Ablation (Exec Agent 1) + Candidate Audit (Exec Agent 2)",
+      "subagents": 2,
+      "cpu_workers": 5,
+      "wall_time_s": 128.32,
+      "peak_ram_mib": 3289.12,
+      "retry_count": 0,
+      "notes": "Agent 1 (w=4): 110.48s wall, RSS=3,289.1 MiB, swap=0; Agent 2 (w=1): 128.32s wall, RSS=2,112.0 MiB, swap=0"
+    },
+    {
+      "phase": "Phase 3 \u2014 Parallel Analysis (Analysis Agents 1 & 2)",
+      "subagents": 2,
+      "cpu_workers": 2,
+      "wall_time_s": 207.0,
+      "peak_ram_mib": null,
+      "retry_count": 0,
+      "notes": "Cross-checked Table 5 (20/20), Table 7 (96/96), M0 regression (12/12), CSV row counts (9/9)"
+    }
+  ]
+}
