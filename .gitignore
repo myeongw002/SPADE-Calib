@@ -43,6 +43,7 @@ results/*
 !results/exp105a_hba_trajectory_20261224/
 !results/exp105b_hba_calibration_20261224/
 !results/exp106_plane_extraction_scope_20261228/
+!results/exp107_overlap_redundancy_20261228/
 runs/
 cache/
 artifacts/
