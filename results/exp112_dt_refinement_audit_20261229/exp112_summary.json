@@ -1,0 +1,353 @@
+{
+  "experiment": "SPADE-EXP-112",
+  "title": "DT Refinement Pipeline Audit & Failure Mechanism Diagnosis",
+  "config_version": "exp112_v1",
+  "config_hash": "d2835f4cf4f51232",
+  "development_set_warning": "KITTI 00-10 (11 sequences) is the development set; no held-out split exists.",
+  "decision": {
+    "primary_code": "E",
+    "primary_label": "DT Objective 및 Weighting 개선",
+    "companion_engineering_wins": [
+      "F: Analytic bilinear Jacobian (3.185x faster, removes 4.42 nm -> 20.04 cm M3 divergence)",
+      "H: Outer-iteration / re-gating control (DT_it0 peaks at 8/11 Joint, 0.1572 deg; NOT blind max_nfev=100)"
+    ],
+    "note": "EXP-113 is NOT implemented in EXP-112.",
+    "matrix_A_to_J": [
+      {
+        "code": "A",
+        "candidate": "LiDAR Edge Extraction 개선",
+        "expected_effect": "High (addresses 71.0% orient-unknown & missing vertical poles/corners)",
+        "complexity": "Medium",
+        "evidence": "Moderate-Strong"
+      },
+      {
+        "code": "B",
+        "candidate": "Image Edge Extraction 개선",
+        "expected_effect": "Medium (removes 0.419 px blur floor & reduces Canny clutter)",
+        "complexity": "Low",
+        "evidence": "Moderate"
+      },
+      {
+        "code": "C",
+        "candidate": "Orientation-aware Correspondence",
+        "expected_effect": "Medium-High (filters 22.7-24.6% >60 deg misaligned, but 71.0% currently unknown)",
+        "complexity": "Medium",
+        "evidence": "Moderate-Strong"
+      },
+      {
+        "code": "D",
+        "candidate": "Visibility / Occlusion-aware Correspondence",
+        "expected_effect": "Medium (only 43.9% visibility reject; no occlusion buffer currently)",
+        "complexity": "Medium-High",
+        "evidence": "Weak-Moderate (unmeasured occlusion rate)"
+      },
+      {
+        "code": "E",
+        "candidate": "DT Objective 및 Weighting 개선",
+        "expected_effect": "High (directly addresses 11/11 E_DT < E_GT bias, 68.2% H_tt in <10 m, 0.419 px blur floor, Seq 02 f21 single-frame 6.65 cm leverage)",
+        "complexity": "Low-Medium",
+        "evidence": "Strongest (11/11 seqs)"
+      },
+      {
+        "code": "F",
+        "candidate": "Analytic Jacobian 및 Numerical Stability 개선",
+        "expected_effect": "Low on bias, High on stability & speed (3.185x faster; eliminates 4.42 nm -> 20.04 cm M3 ridge divergence)",
+        "complexity": "Low",
+        "evidence": "Strong (engineering win)"
+      },
+      {
+        "code": "G",
+        "candidate": "Rotation-Translation Coupling 제어",
+        "expected_effect": "Medium (coupling_ratio=0.888, schur_t_retention=0.396, pitch-ty coupling)",
+        "complexity": "Medium",
+        "evidence": "Moderate"
+      },
+      {
+        "code": "H",
+        "candidate": "Solver termination 및 Update Acceptance 개선",
+        "expected_effect": "Medium on Joint (DT_it0 achieves 8/11 Joint, 0.1572 deg vs DT_it1 6/11, 0.1821 deg; blind max_nfev=100 worsens 3/4 hard discards)",
+        "complexity": "Low",
+        "evidence": "Strong (it0 vs it1)"
+      },
+      {
+        "code": "I",
+        "candidate": "기존 DT 유지",
+        "expected_effect": "None (leaves 11/11 E_DT < E_GT bias, Seq 02 ty=+5.47 cm, Joint 6/11)",
+        "complexity": "None",
+        "evidence": "Rejected by data"
+      },
+      {
+        "code": "J",
+        "candidate": "추가 원인 진단 필요",
+        "expected_effect": "Low (bottlenecks already localized quantitatively)",
+        "complexity": "Low",
+        "evidence": "Sufficient to act"
+      }
+    ]
+  },
+  "all11_stage_metrics": {
+    "C3": {
+      "n": 11,
+      "mean_t_cm": 9.7024,
+      "med_t_cm": 8.2116,
+      "rmse_t_cm": 10.9875,
+      "max_t_cm": 20.055,
+      "mean_r_deg": 0.2206,
+      "lt_5cm": 2,
+      "lt_10cm": 8,
+      "joint_ok": 2
+    },
+    "DT_it0": {
+      "n": 11,
+      "mean_t_cm": 3.1606,
+      "med_t_cm": 3.2724,
+      "rmse_t_cm": 3.3419,
+      "max_t_cm": 5.9749,
+      "mean_r_deg": 0.1572,
+      "lt_5cm": 10,
+      "lt_10cm": 11,
+      "joint_ok": 8
+    },
+    "Final_DT6_it1": {
+      "n": 11,
+      "mean_t_cm": 3.1181,
+      "med_t_cm": 2.562,
+      "rmse_t_cm": 3.5793,
+      "max_t_cm": 7.1141,
+      "mean_r_deg": 0.1821,
+      "lt_5cm": 9,
+      "lt_10cm": 11,
+      "joint_ok": 6
+    }
+  },
+  "key_audit_findings": {
+    "cache_dt_meta_frame_id_bug": "extract_all11_shared_cache.py:408 stored loop index 0..23 instead of real KITTI frame ID (264/264 mismatch; 0 optimization impact)",
+    "times_txt_offset": "+10 frames on 10/11 seqs, +27 on Seq 01 (monotonic OK 11/11)",
+    "dt_blur_zero_floor_px": 0.418907,
+    "chamfer_vs_exact_euclid_max_px_range": [
+      3.447,
+      6.949
+    ],
+    "nearest_edge_change_c3_to_dt_mean": 0.7715,
+    "nearest_edge_change_dt_to_gt_mean": 0.6217,
+    "orient_unknown_active_pct": 71.0,
+    "depth_lt10m_h_tt_share_pct": 68.21,
+    "fixed_gt_e_dt_lt_e_gt_seqs": "11/11",
+    "fixed_c3_e_dt_lt_e_gt_seqs": "11/11",
+    "jacobian_analytic_speedup_vs_fwd2pt": 3.185,
+    "seq02_it0_to_it1_ty_flip_cm": "-3.88 (C3) -> +1.79 (it0, 2.34 cm, Joint=1) -> +5.47 (it1, 6.06 cm, Joint=0)",
+    "seq02_lofo_f21_fid004234_dty_cm": -6.6472,
+    "seq04_m3_ulp_dt_norm_m": 4.423e-09,
+    "seq04_m3_baseline_gap_cm": 20.0353,
+    "seq04_m3_analytic_gap_cm": 3.71e-09,
+    "seq04_m0_baseline_gap_cm": 0.002,
+    "hard_discards_all11_baseline": "0/11",
+    "hard_discards_natural_pool": "4/148 (all Seq 04; max_nfev=100 improves 1/4, worsens 3/4 into ~61.4 cm basin)"
+  },
+  "verification": {
+    "csv_audit": {
+      "all_ok": true,
+      "files": {
+        "calibration_per_seq.csv": {
+          "exists": true,
+          "size_bytes": 22866,
+          "n_cols": 48,
+          "n_rows": 66,
+          "expected_rows": 66,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {
+            "d_t_cm_from_prev": 11,
+            "d_r_deg_from_prev": 11,
+            "stage_tr_class": 33,
+            "prop_dx": 33,
+            "acc_dx": 33,
+            "prop_dt_cm": 33,
+            "prop_dr_deg": 33,
+            "accepted": 33,
+            "dt_res_med_px": 33,
+            "cost_before": 33,
+            "cost_after": 33,
+            "cost_drop_prop": 33,
+            "n_dt_active": 33,
+            "n_valid_frames": 33,
+            "oob_ratio": 33,
+            "opt_status": 33,
+            "opt_success": 33,
+            "nfev": 33,
+            "njev": 33,
+            "optimality": 33,
+            "opt_message": 33,
+            "reg_vs_orig_max_abs_diff": 55,
+            "reg_vs_orig_dt_cm": 55,
+            "reg_vs_orig_dr_deg": 55,
+            "reg_vs_exp111_max_abs_diff": 55,
+            "ref_c3_t_cm": 44,
+            "ref_dt_t_cm": 55,
+            "ref_dt_r_deg": 55,
+            "reg_vs_ref_c3_diff_cm": 44,
+            "reg_vs_ref_dt_diff_cm": 55,
+            "reg_vs_ref_dr_diff_deg": 55
+          },
+          "ok": true
+        },
+        "correspondence_quality.csv": {
+          "exists": true,
+          "size_bytes": 37483,
+          "n_cols": 37,
+          "n_rows": 66,
+          "expected_rows": 66,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "dt_iteration_trace.csv": {
+          "exists": true,
+          "size_bytes": 14458,
+          "n_cols": 58,
+          "n_rows": 22,
+          "expected_rows": 22,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "edge_extraction_per_seq.csv": {
+          "exists": true,
+          "size_bytes": 4363,
+          "n_cols": 48,
+          "n_rows": 11,
+          "expected_rows": 11,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "frame_inventory.csv": {
+          "exists": true,
+          "size_bytes": 97665,
+          "n_cols": 43,
+          "n_rows": 264,
+          "expected_rows": 264,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "gt_objective_analysis.csv": {
+          "exists": true,
+          "size_bytes": 28378,
+          "n_cols": 46,
+          "n_rows": 33,
+          "expected_rows": 33,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "hard_discard_analysis.csv": {
+          "exists": true,
+          "size_bytes": 8008,
+          "n_cols": 47,
+          "n_rows": 19,
+          "expected_rows": 19,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "jacobian_validation.csv": {
+          "exists": true,
+          "size_bytes": 159088,
+          "n_cols": 25,
+          "n_rows": 462,
+          "expected_rows": 462,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "objective_profile.csv": {
+          "exists": true,
+          "size_bytes": 876025,
+          "n_cols": 20,
+          "n_rows": 3900,
+          "expected_rows": 3900,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "observability_analysis.csv": {
+          "exists": true,
+          "size_bytes": 36153,
+          "n_cols": 89,
+          "n_rows": 22,
+          "expected_rows": 22,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        },
+        "seq02_ty_contribution.csv": {
+          "exists": true,
+          "size_bytes": 24755,
+          "n_cols": 33,
+          "n_rows": 118,
+          "expected_rows": 118,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {
+            "frame_list_idx": 46,
+            "frame_id": 46,
+            "depth_med_m": 9,
+            "dt_med_px": 9,
+            "linear_influence_rank": 46,
+            "lofo_rank_reason": 108,
+            "actual_lofo_dty_cm": 107,
+            "actual_lofo_dt_cm": 107,
+            "actual_lofo_dr_deg": 107,
+            "actual_lofo_dt_error_cm": 106,
+            "actual_lofo_ty_error_cm": 106,
+            "actual_lofo_r_deg": 106,
+            "pred_vs_actual_ratio": 108,
+            "lofo_opt_status": 106,
+            "lofo_opt_success": 106,
+            "lofo_nfev": 108,
+            "notes": 114
+          },
+          "ok": true
+        },
+        "seq04_numerical_sensitivity.csv": {
+          "exists": true,
+          "size_bytes": 7848,
+          "n_cols": 44,
+          "n_rows": 16,
+          "expected_rows": 16,
+          "row_count_match": true,
+          "nan_or_inf_cells": {},
+          "empty_cells": {},
+          "ok": true
+        }
+      }
+    },
+    "crosschecks": {
+      "csv_audit_all_ok": true,
+      "no_forbidden_figures_or_binaries": true,
+      "forbidden_files": [],
+      "runtime_summary_size_bytes": 2010,
+      "runtime_summary_under_50kb": true,
+      "baseline_parity_all11": true,
+      "reg_vs_orig_exact_zero_all11": true,
+      "reg_vs_exp111_exact_zero_all11": true,
+      "edge_vs_corr_active_counts_exact": true,
+      "profile_5dof_count": 210,
+      "profile_5dof_le_slice_ok": true,
+      "ec_nonfinite_zero": null,
+      "oc_nonfinite_zero": null,
+      "all_crosschecks_pass": true
+    },
+    "pytest_summary": "17/17 PASSED (edge: 5, corr: 4, obj: 4, calib: 4)"
+  }
+}

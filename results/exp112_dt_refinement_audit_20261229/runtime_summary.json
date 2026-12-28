@@ -1,0 +1,74 @@
+{
+  "experiment": "SPADE-EXP-112",
+  "config_version": "exp112_v1",
+  "config_hash": "d2835f4cf4f51232",
+  "all_parts_present": true,
+  "single_thread_blas": true,
+  "worker_budget": {
+    "exec_agent_1_edge_corr": 2,
+    "exec_agent_1_calib_rerun": 1,
+    "exec_agent_2_obj_sens": 2,
+    "max_concurrent_workers": 4
+  },
+  "table9_breakdown_s": {
+    "edge_preprocessing_lidar_canny_sum_s": 3.1178,
+    "dt_construction_blur_sum_s": 1.1056,
+    "edge_audit_total_sum_s": 12.3322,
+    "jacobian_eval_22poses_by_mode_s": {
+      "analytic_bilinear": 0.0606,
+      "central_3pt_1e-3": 0.3194,
+      "central_3pt_1e-4": 0.3088,
+      "central_3pt_1e-5": 0.3056,
+      "central_3pt_1e-6": 0.3113,
+      "edge_normal_approx": 0.0474,
+      "forward_2pt_1e-4": 0.1915
+    },
+    "jacobian_validation_part_s": 6.44,
+    "observability_part_s": 4.802,
+    "gt_objective_part_s": 1.354,
+    "objective_profile_part_s": 17.222,
+    "seq04_sensitivity_part_s": 12.903,
+    "correspondence_audit_part_s": 28.798,
+    "calib_and_exp109_pool_part_s": 245.851,
+    "optimization_dt6_all11_approx_s": 3.461,
+    "optimization_dt6_note": "From EXP-111 runtime.csv R0_BASELINE E2_PGO_WIN/M0_LEGACY All-11 DT6 sum"
+  },
+  "total_part_wall_sum_s": 329.714,
+  "max_part_peak_rss_mb": 2597.67,
+  "swap_end": {
+    "swap_total_mb": 16384.0,
+    "swap_free_mb": 16382.15,
+    "swap_used_mb": 1.85
+  },
+  "parts": {
+    "edge": {
+      "part": "edge",
+      "wall_s": 12.345,
+      "peak_rss_mb": 240.89
+    },
+    "corr": {
+      "part": "corr",
+      "wall_s": 28.798,
+      "peak_rss_mb": 795.12
+    },
+    "calib": {
+      "part": "calib",
+      "wall_s": 245.851,
+      "peak_rss_mb": 2597.67
+    },
+    "obj": {
+      "part": "obj",
+      "wall_s": 29.817,
+      "peak_rss_mb": 334.73,
+      "jacobian_validation_s": 6.44,
+      "observability_s": 4.802,
+      "gt_objective_s": 1.354,
+      "objective_profile_s": 17.222
+    },
+    "sens": {
+      "part": "sens",
+      "wall_s": 12.903,
+      "peak_rss_mb": 220.27
+    }
+  }
+}
