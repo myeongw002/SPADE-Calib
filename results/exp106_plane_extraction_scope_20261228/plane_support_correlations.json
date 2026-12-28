@@ -1,0 +1,365 @@
+{
+  "ho_label": "Plane-fitting held-out scan consistency (excluded from fitting, NOT pose opt)",
+  "correlations": {
+    "E1_GLIM_SEG": {
+      "n_planes": 149489,
+      "note": "Patches within same segment/plane are NOT independent observations; correlations are descriptive only.",
+      "pooled_travel_vs_th": {
+        "rho": 0.1153,
+        "p": 0.0,
+        "pearson": 0.1119
+      },
+      "pooled_rel_t_vs_th": {
+        "rho": 0.0827,
+        "p": 2.2730895445451877e-225,
+        "pearson": 0.0244
+      },
+      "pooled_rel_r_vs_th": {
+        "rho": 0.0972,
+        "p": 0.0,
+        "pearson": 0.059
+      },
+      "pooled_seg_ate_vs_th": {
+        "rho": 0.0672,
+        "p": 3.0295082973600987e-149,
+        "pearson": 0.0068
+      },
+      "per_seq_med_rho_rel_t_vs_th": 0.1246,
+      "per_seq_med_rho_seg_ate_vs_th": 0.0803
+    },
+    "E3_PGO_SEG": {
+      "n_planes": 150909,
+      "note": "Patches within same segment/plane are NOT independent observations; correlations are descriptive only.",
+      "pooled_travel_vs_th": {
+        "rho": 0.1138,
+        "p": 0.0,
+        "pearson": 0.112
+      },
+      "pooled_rel_t_vs_th": {
+        "rho": 0.0834,
+        "p": 6.852622837649358e-231,
+        "pearson": 0.0324
+      },
+      "pooled_rel_r_vs_th": {
+        "rho": 0.0996,
+        "p": 0.0,
+        "pearson": 0.0704
+      },
+      "pooled_seg_ate_vs_th": {
+        "rho": 0.0739,
+        "p": 1.512095629193842e-181,
+        "pearson": 0.0083
+      },
+      "per_seq_med_rho_rel_t_vs_th": 0.1305,
+      "per_seq_med_rho_seg_ate_vs_th": 0.0727
+    }
+  },
+  "common_space_abcd": {
+    "GLIM": {
+      "n_win": 236828,
+      "n_seg": 149489,
+      "win_common": 223594,
+      "win_only": 13234,
+      "seg_common": 145179,
+      "seg_only": 4310,
+      "per_seq": [
+        {
+          "seq": "00",
+          "n_win": 53212,
+          "n_seg": 33710,
+          "win_common": 50302,
+          "win_only": 2910,
+          "seg_common": 32749,
+          "seg_only": 961,
+          "th_win_common_med_cm": 2.9821,
+          "th_seg_common_med_cm": 3.0112,
+          "th_win_only_med_cm": 4.7493,
+          "th_seg_only_med_cm": 4.8808
+        },
+        {
+          "seq": "01",
+          "n_win": 3255,
+          "n_seg": 2400,
+          "win_common": 2952,
+          "win_only": 303,
+          "seg_common": 2286,
+          "seg_only": 114,
+          "th_win_common_med_cm": 2.7755,
+          "th_seg_common_med_cm": 2.7162,
+          "th_win_only_med_cm": 5.2338,
+          "th_seg_only_med_cm": 5.4001
+        },
+        {
+          "seq": "02",
+          "n_win": 35145,
+          "n_seg": 21888,
+          "win_common": 32818,
+          "win_only": 2327,
+          "seg_common": 21123,
+          "seg_only": 765,
+          "th_win_common_med_cm": 2.8303,
+          "th_seg_common_med_cm": 2.9301,
+          "th_win_only_med_cm": 4.8949,
+          "th_seg_only_med_cm": 5.0141
+        },
+        {
+          "seq": "03",
+          "n_win": 5055,
+          "n_seg": 2925,
+          "win_common": 4728,
+          "win_only": 327,
+          "seg_common": 2843,
+          "seg_only": 82,
+          "th_win_common_med_cm": 2.6662,
+          "th_seg_common_med_cm": 2.7584,
+          "th_win_only_med_cm": 4.8091,
+          "th_seg_only_med_cm": 5.3558
+        },
+        {
+          "seq": "04",
+          "n_win": 4074,
+          "n_seg": 2852,
+          "win_common": 3926,
+          "win_only": 148,
+          "seg_common": 2800,
+          "seg_only": 52,
+          "th_win_common_med_cm": 1.6913,
+          "th_seg_common_med_cm": 1.6409,
+          "th_win_only_med_cm": 4.9924,
+          "th_seg_only_med_cm": 5.0608
+        },
+        {
+          "seq": "05",
+          "n_win": 36619,
+          "n_seg": 22514,
+          "win_common": 34463,
+          "win_only": 2156,
+          "seg_common": 21897,
+          "seg_only": 617,
+          "th_win_common_med_cm": 2.5755,
+          "th_seg_common_med_cm": 2.5614,
+          "th_win_only_med_cm": 4.5121,
+          "th_seg_only_med_cm": 4.7216
+        },
+        {
+          "seq": "06",
+          "n_win": 18540,
+          "n_seg": 12188,
+          "win_common": 17719,
+          "win_only": 821,
+          "seg_common": 11856,
+          "seg_only": 332,
+          "th_win_common_med_cm": 3.0746,
+          "th_seg_common_med_cm": 3.1477,
+          "th_win_only_med_cm": 4.7839,
+          "th_seg_only_med_cm": 5.0205
+        },
+        {
+          "seq": "07",
+          "n_win": 10775,
+          "n_seg": 6501,
+          "win_common": 10157,
+          "win_only": 618,
+          "seg_common": 6336,
+          "seg_only": 165,
+          "th_win_common_med_cm": 2.945,
+          "th_seg_common_med_cm": 2.8934,
+          "th_win_only_med_cm": 4.4986,
+          "th_seg_only_med_cm": 4.8708
+        },
+        {
+          "seq": "08",
+          "n_win": 50645,
+          "n_seg": 31879,
+          "win_common": 48228,
+          "win_only": 2417,
+          "seg_common": 31045,
+          "seg_only": 834,
+          "th_win_common_med_cm": 2.5588,
+          "th_seg_common_med_cm": 2.6621,
+          "th_win_only_med_cm": 4.7686,
+          "th_seg_only_med_cm": 4.8672
+        },
+        {
+          "seq": "09",
+          "n_win": 11517,
+          "n_seg": 7805,
+          "win_common": 10914,
+          "win_only": 603,
+          "seg_common": 7631,
+          "seg_only": 174,
+          "th_win_common_med_cm": 3.0986,
+          "th_seg_common_med_cm": 3.1258,
+          "th_win_only_med_cm": 4.9668,
+          "th_seg_only_med_cm": 5.1214
+        },
+        {
+          "seq": "10",
+          "n_win": 7991,
+          "n_seg": 4827,
+          "win_common": 7387,
+          "win_only": 604,
+          "seg_common": 4613,
+          "seg_only": 214,
+          "th_win_common_med_cm": 3.31,
+          "th_seg_common_med_cm": 3.4049,
+          "th_win_only_med_cm": 4.8553,
+          "th_seg_only_med_cm": 4.9258
+        }
+      ]
+    },
+    "PGO": {
+      "n_win": 240875,
+      "n_seg": 150909,
+      "win_common": 227407,
+      "win_only": 13468,
+      "seg_common": 146659,
+      "seg_only": 4250,
+      "per_seq": [
+        {
+          "seq": "00",
+          "n_win": 55075,
+          "n_seg": 34683,
+          "win_common": 52149,
+          "win_only": 2926,
+          "seg_common": 33748,
+          "seg_only": 935,
+          "th_win_common_med_cm": 2.9532,
+          "th_seg_common_med_cm": 2.9924,
+          "th_win_only_med_cm": 4.7155,
+          "th_seg_only_med_cm": 4.8204
+        },
+        {
+          "seq": "01",
+          "n_win": 3404,
+          "n_seg": 2501,
+          "win_common": 3123,
+          "win_only": 281,
+          "seg_common": 2409,
+          "seg_only": 92,
+          "th_win_common_med_cm": 2.758,
+          "th_seg_common_med_cm": 2.7034,
+          "th_win_only_med_cm": 5.0855,
+          "th_seg_only_med_cm": 5.2037
+        },
+        {
+          "seq": "02",
+          "n_win": 35196,
+          "n_seg": 22019,
+          "win_common": 32809,
+          "win_only": 2387,
+          "seg_common": 21282,
+          "seg_only": 737,
+          "th_win_common_med_cm": 2.8606,
+          "th_seg_common_med_cm": 2.9348,
+          "th_win_only_med_cm": 4.892,
+          "th_seg_only_med_cm": 5.0425
+        },
+        {
+          "seq": "03",
+          "n_win": 4970,
+          "n_seg": 2870,
+          "win_common": 4678,
+          "win_only": 292,
+          "seg_common": 2795,
+          "seg_only": 75,
+          "th_win_common_med_cm": 2.6593,
+          "th_seg_common_med_cm": 2.7175,
+          "th_win_only_med_cm": 4.8608,
+          "th_seg_only_med_cm": 5.3098
+        },
+        {
+          "seq": "04",
+          "n_win": 4268,
+          "n_seg": 2997,
+          "win_common": 4111,
+          "win_only": 157,
+          "seg_common": 2944,
+          "seg_only": 53,
+          "th_win_common_med_cm": 1.7185,
+          "th_seg_common_med_cm": 1.7361,
+          "th_win_only_med_cm": 5.0277,
+          "th_seg_only_med_cm": 5.4203
+        },
+        {
+          "seq": "05",
+          "n_win": 38727,
+          "n_seg": 23448,
+          "win_common": 36469,
+          "win_only": 2258,
+          "seg_common": 22865,
+          "seg_only": 583,
+          "th_win_common_med_cm": 2.5732,
+          "th_seg_common_med_cm": 2.5592,
+          "th_win_only_med_cm": 4.5287,
+          "th_seg_only_med_cm": 4.7494
+        },
+        {
+          "seq": "06",
+          "n_win": 17787,
+          "n_seg": 11744,
+          "win_common": 16985,
+          "win_only": 802,
+          "seg_common": 11423,
+          "seg_only": 321,
+          "th_win_common_med_cm": 3.1292,
+          "th_seg_common_med_cm": 3.2119,
+          "th_win_only_med_cm": 4.7068,
+          "th_seg_only_med_cm": 4.9246
+        },
+        {
+          "seq": "07",
+          "n_win": 10755,
+          "n_seg": 6505,
+          "win_common": 10126,
+          "win_only": 629,
+          "seg_common": 6330,
+          "seg_only": 175,
+          "th_win_common_med_cm": 2.9604,
+          "th_seg_common_med_cm": 2.8801,
+          "th_win_only_med_cm": 4.5954,
+          "th_seg_only_med_cm": 4.7695
+        },
+        {
+          "seq": "08",
+          "n_win": 51316,
+          "n_seg": 31771,
+          "win_common": 48849,
+          "win_only": 2467,
+          "seg_common": 30893,
+          "seg_only": 878,
+          "th_win_common_med_cm": 2.5635,
+          "th_seg_common_med_cm": 2.6665,
+          "th_win_only_med_cm": 4.7934,
+          "th_seg_only_med_cm": 4.7756
+        },
+        {
+          "seq": "09",
+          "n_win": 11474,
+          "n_seg": 7724,
+          "win_common": 10846,
+          "win_only": 628,
+          "seg_common": 7515,
+          "seg_only": 209,
+          "th_win_common_med_cm": 3.1058,
+          "th_seg_common_med_cm": 3.1412,
+          "th_win_only_med_cm": 4.9746,
+          "th_seg_only_med_cm": 4.9547
+        },
+        {
+          "seq": "10",
+          "n_win": 7903,
+          "n_seg": 4647,
+          "win_common": 7262,
+          "win_only": 641,
+          "seg_common": 4455,
+          "seg_only": 192,
+          "th_win_common_med_cm": 3.2861,
+          "th_seg_common_med_cm": 3.2969,
+          "th_win_only_med_cm": 4.8454,
+          "th_seg_only_med_cm": 4.8181
+        }
+      ]
+    }
+  }
+}

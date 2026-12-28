@@ -1,0 +1,5 @@
+cond,n_seqs,pose_opt_s,plane_extract_s,query_s,gndpre_s,surface_c3_s,dt_s,cached_incremental_s,total_cold_s,peak_rss_mb
+E0_GLIM_WIN,11,0.0,133.9,2.5,0.18,61.84,4.24,68.76,202.6,5884.4
+E1_GLIM_SEG,11,0.0,200.7,4.7,0.18,57.83,3.84,66.55,267.3,6851.0
+E2_PGO_WIN,11,667.0,128.8,2.5,0.18,55.49,3.58,61.74,857.6,6851.0
+E3_PGO_SEG,11,667.0,111.6,4.66,0.18,56.61,3.53,64.97,843.5,6991.9
