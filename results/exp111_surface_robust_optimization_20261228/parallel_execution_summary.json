@@ -1,0 +1,167 @@
+{
+  "experiment": "SPADE-EXP-111",
+  "config_hash": "a9fd968ecc98cbb5",
+  "single_thread_blas_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "resources_host": {
+    "start": {
+      "phys_cores": 8,
+      "logical_cores": 16,
+      "cgroup_cpu_quota": null,
+      "cgroup_cpu_max_raw": null,
+      "total_ram_mb": 31239.46,
+      "avail_ram_mb": 20523.84,
+      "cgroup_mem_limit_mb": null,
+      "swap_total_mb": 16384.0,
+      "swap_free_mb": 16382.15,
+      "swap_used_mb": 1.85,
+      "disk_path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache",
+      "disk_total_gb": 914.78,
+      "disk_free_gb": 221.61,
+      "self_rss_mb": 172.0
+    },
+    "end": {
+      "phys_cores": 8,
+      "logical_cores": 16,
+      "cgroup_cpu_quota": null,
+      "cgroup_cpu_max_raw": null,
+      "total_ram_mb": 31239.46,
+      "avail_ram_mb": 19551.76,
+      "cgroup_mem_limit_mb": null,
+      "swap_total_mb": 16384.0,
+      "swap_free_mb": 16382.15,
+      "swap_used_mb": 1.85,
+      "disk_path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache",
+      "disk_total_gb": 914.78,
+      "disk_free_gb": 221.62,
+      "self_rss_mb": 177.96
+    }
+  },
+  "phases": {
+    "phase0_contract": {
+      "owner": "Orchestrator",
+      "outputs": [
+        "scripts/experiments/exp111_common.py"
+      ],
+      "notes": "SciPy 1.11.4 loss parity <1e-14; f_scale git provenance e951cb9->0bf52a9->3d7670d"
+    },
+    "phase1_parallel_implementation": {
+      "n_parallel_agents": 4,
+      "agents": [
+        {
+          "role": "Agent A Landscape Analyst",
+          "id": "1d587730-27b2-4fda-b661-154a73ad1662",
+          "files": [
+            "scripts/experiments/exp111_landscape.py",
+            "tests/test_exp111_landscape.py"
+          ],
+          "pytest": "6/6 PASS (7.41 s)"
+        },
+        {
+          "role": "Agent B Robust Solver",
+          "id": "3391e902-7a8a-44ff-8838-2c4276e3cb73",
+          "files": [
+            "scripts/experiments/exp111_robust_solver.py",
+            "tests/test_exp111_robust_solver.py"
+          ],
+          "pytest": "31/31 PASS (0.37 s)"
+        },
+        {
+          "role": "Agent C Crossover & Basin",
+          "id": "2830fa8f-45cc-4b38-9fb2-fa7231a05e98",
+          "files": [
+            "scripts/experiments/exp111_crossover_and_basin.py",
+            "tests/test_exp111_crossover.py"
+          ],
+          "pytest": "12/12 PASS (2.40 s)"
+        },
+        {
+          "role": "Agent D Runner & Evaluation",
+          "id": "e26e86ec-782d-4049-92af-ba997d0e668d",
+          "files": [
+            "scripts/experiments/exp111_evaluation.py",
+            "scripts/experiments/run_exp111_all11.py",
+            "tests/test_exp111_runner.py"
+          ],
+          "pytest": "7/7 PASS (1.01 s)"
+        }
+      ],
+      "integrated_pytest": "56/56 PASSED in 10.33 s"
+    },
+    "phase2_execution": {
+      "pilot_35_runs": {
+        "workers": 4,
+        "wall_s": 53.8,
+        "peak_rss_gib": 1.93,
+        "swaps": 0,
+        "r0_regression": "7/7 exact pass after Cauchy ULP order fix in exp111_robust_solver.py:203"
+      },
+      "exec_agent_1_all65": {
+        "id": "5d911aa8-3eb7-47e1-9bf0-26a6d40a6c82",
+        "command": "python3 scripts/experiments/run_exp111_all11.py --workers 4 --resume",
+        "n_bundles": 13,
+        "n_runs": 65,
+        "workers_used": 4,
+        "wall_s_internal": 51.35,
+        "wall_s_time_v": 51.68,
+        "peak_rss_mb_runtime_csv": 1978.02,
+        "peak_rss_gib_time_v": 1.76,
+        "swaps": 0,
+        "cpu_sum_c3_plus_dt6_s": 173.068,
+        "shared_cache_prep_s_excluded": 98.685,
+        "r0_regression": "7/7 exact 0.00000 cm diff"
+      },
+      "exec_agent_2_diagnostics": {
+        "id": "b8ecdafb-f6b8-4222-aa4c-43034b0e546e",
+        "commands": [
+          {
+            "cmd": "python3 scripts/experiments/exp111_landscape.py",
+            "wall_s": 52.49,
+            "internal_wall_s": 52.068,
+            "peak_rss_gib": 2.17,
+            "exit_code": 0
+          },
+          {
+            "cmd": "python3 scripts/experiments/exp111_crossover_and_basin.py --tz-swap-all-losses",
+            "wall_s": 9.29,
+            "internal_wall_s": 8.962,
+            "peak_rss_mib": 337,
+            "exit_code": 0
+          },
+          {
+            "cmd": "python3 scripts/experiments/exp111_robust_solver.py --guard-isolation",
+            "wall_s": 47.21,
+            "peak_rss_gib": 2.06,
+            "exit_code": 0
+          }
+        ]
+      }
+    },
+    "phase3_parallel_analysis": {
+      "n_parallel_agents": 2,
+      "agents": [
+        {
+          "role": "Analysis Agent 1 Accuracy",
+          "id": "70d33a6c-74f7-4c5b-8ad8-f92ef1ba7cbb",
+          "script": "scripts/experiments/analyze_exp111_accuracy.py",
+          "output": "analysis_accuracy.json"
+        },
+        {
+          "role": "Analysis Agent 2 Mechanism",
+          "id": "d550a313-0c65-47fc-80c6-f5c4ca8bf119",
+          "script": "scripts/experiments/analyze_exp111_mechanism.py",
+          "output": "analysis_mechanism.json"
+        }
+      ],
+      "integrator": "scripts/experiments/analyze_exp111.py"
+    }
+  },
+  "total_csv_files_verified": 13,
+  "all_csv_ok": true,
+  "all_crosschecks_pass": true
+}

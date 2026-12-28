@@ -1,0 +1,137 @@
+{
+  "config_hash": "a9fd968ecc98cbb5",
+  "elapsed_s": 8.962,
+  "n_crossover_rows": 50,
+  "n_rematching_rows": 45,
+  "n_plane_group_rows": 396,
+  "tz_swap_all_losses": true,
+  "crossover_meta": {
+    "dR_init_X0_vs_X3_deg": 0.0,
+    "dR_init_X0_vs_Rhe_deg": 0.0,
+    "dR_init_X3_vs_Rhe_deg": 0.0,
+    "rotation_controlled": true,
+    "dt_init_X3_minus_X0_cm": [
+      0.27770553024331623,
+      0.07408397871857264,
+      -0.18051792200836636
+    ],
+    "r0_2x2_summary": {
+      "K00": {
+        "dtz_step_cm": -2.81851,
+        "gt_tz_cm": 3.62819,
+        "gt_t_cm": 12.51618,
+        "nfev": 11,
+        "opt_status": 2,
+        "cost_before": 10.11621921,
+        "cost_after": 10.11111037,
+        "n_changed_planes": 0
+      },
+      "K03": {
+        "dtz_step_cm": -48.11503,
+        "gt_tz_cm": -41.66833,
+        "gt_t_cm": 43.38673,
+        "nfev": 58,
+        "opt_status": 2,
+        "cost_before": 10.0868533,
+        "cost_after": 9.42340843,
+        "n_changed_planes": 417
+      },
+      "K30": {
+        "dtz_step_cm": -2.6366,
+        "gt_tz_cm": 3.62958,
+        "gt_t_cm": 12.51658,
+        "nfev": 10,
+        "opt_status": 2,
+        "cost_before": 10.1192164,
+        "cost_after": 10.11111037,
+        "n_changed_planes": 0
+      },
+      "K33": {
+        "dtz_step_cm": -47.93467,
+        "gt_tz_cm": -41.66849,
+        "gt_t_cm": 43.38688,
+        "nfev": 58,
+        "opt_status": 2,
+        "cost_before": 10.08758989,
+        "cost_after": 9.42340843,
+        "n_changed_planes": 417
+      }
+    },
+    "exp110_replay_check": {
+      "k00_ref": {
+        "dtz_cm": -2.8185,
+        "tz_err_cm": 3.6282,
+        "nfev": 11
+      },
+      "k00_got": {
+        "dtz_step_cm": -2.81851,
+        "gt_tz_cm": 3.62819,
+        "gt_t_cm": 12.51618,
+        "nfev": 11,
+        "opt_status": 2,
+        "cost_before": 10.11621921,
+        "cost_after": 10.11111037,
+        "n_changed_planes": 0
+      },
+      "k00_pass": true,
+      "k33_ref": {
+        "dtz_cm": -47.9347,
+        "tz_err_cm": -41.6685,
+        "nfev": 58
+      },
+      "k33_got": {
+        "dtz_step_cm": -47.93467,
+        "gt_tz_cm": -41.66849,
+        "gt_t_cm": 43.38688,
+        "nfev": 58,
+        "opt_status": 2,
+        "cost_before": 10.08758989,
+        "cost_after": 9.42340843,
+        "n_changed_planes": 417
+      },
+      "k33_pass": true
+    },
+    "tz_swap_r0_summary": {
+      "S0_tz3_C0": {
+        "dtz_step_cm": -2.6366,
+        "gt_tz_cm": 3.62959,
+        "nfev": 10,
+        "cost_before": 10.11567208,
+        "cost_after": 10.11111037
+      },
+      "S0_tz3_C3": {
+        "dtz_step_cm": -47.93467,
+        "gt_tz_cm": -41.66849,
+        "nfev": 58,
+        "cost_before": 10.08624638,
+        "cost_after": 9.42340843
+      },
+      "S3_tz0_C0": {
+        "dtz_step_cm": -2.81851,
+        "gt_tz_cm": 3.62819,
+        "nfev": 11,
+        "cost_before": 10.11981706,
+        "cost_after": 10.11111037
+      },
+      "S3_tz0_C3": {
+        "dtz_step_cm": -48.11504,
+        "gt_tz_cm": -41.66834,
+        "nfev": 58,
+        "cost_before": 10.08824764,
+        "cost_after": 9.42340843
+      }
+    },
+    "tz_swap_verdict": {
+      "S0_tz3_C0_collapsed": false,
+      "S3_tz0_C0_collapsed": false,
+      "S0_tz3_C3_collapsed": true,
+      "S3_tz0_C3_collapsed": true,
+      "tz_swap_alone_reproduces_collapse": false
+    }
+  },
+  "outputs": {
+    "crossover_analysis_csv": "results/exp111_surface_robust_optimization_20261228/crossover_analysis.csv",
+    "rematching_analysis_csv": "results/exp111_surface_robust_optimization_20261228/rematching_analysis.csv",
+    "plane_group_cost_csv": "results/exp111_surface_robust_optimization_20261228/plane_group_cost.csv"
+  }
+}
