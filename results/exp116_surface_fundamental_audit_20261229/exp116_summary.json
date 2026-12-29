@@ -1,0 +1,1625 @@
+{
+  "experiment": "SPADE-EXP-116",
+  "runtime_s": 178.903,
+  "phase0_parity_max_abs_X_diff": {
+    "04": 0.0,
+    "06": 0.0
+  },
+  "solver_facts": {
+    "matcher": "M0_LEGACY",
+    "radii_m": [
+      3.0,
+      2.2,
+      1.5,
+      1.2,
+      1.0,
+      0.9
+    ],
+    "max_perp_gnd_m": [
+      1.5,
+      1.0,
+      0.4,
+      0.25,
+      0.18,
+      0.15
+    ],
+    "max_perp_wall_m": [
+      2.2,
+      1.2,
+      0.6,
+      0.4,
+      0.3,
+      0.25
+    ],
+    "fine_start_it": 3,
+    "robust_loss": "cauchy",
+    "f_scale_m": 0.1,
+    "eig_thresh": 1.0,
+    "rot_eig_thresh": 10.0,
+    "plane_group_weighting": "uniform (1.0)"
+  },
+  "caveats": {
+    "g1_not_gt_corr": "G1 uses M0_LEGACY at X_GT and is still not perfect physical GT correspondence.",
+    "gt_start_not_global_opt": "GT-start results are NOT global optima or theoretical lower bounds.",
+    "h_is_irls_approx": "H = J^T W J is the robust Gauss-Newton / IRLS approximation.",
+    "single_scan_vs_map": "L0-L2 difference mixes pose drift with single-scan vs map resolution/fitting differences."
+  },
+  "subsets": {
+    "All_11": {
+      "n_seqs": 11,
+      "T0_mean_t_cm": 9.7024,
+      "T1_mean_t_cm": 7.2201,
+      "T2_mean_t_cm": 9.5561,
+      "T3_mean_t_cm": 12.5021,
+      "T1_ge_5cm": 8,
+      "T2_ge_5cm": 9,
+      "T0_ge_5cm": 9,
+      "T1_mean_r_deg": 0.1675,
+      "T2_mean_r_deg": 0.22
+    },
+    "Non_Hwy_10": {
+      "n_seqs": 10,
+      "T0_mean_t_cm": 8.6671,
+      "T1_mean_t_cm": 6.5369,
+      "T2_mean_t_cm": 8.5708,
+      "T3_mean_t_cm": 11.7512,
+      "T1_ge_5cm": 7,
+      "T2_ge_5cm": 8,
+      "T0_ge_5cm": 8,
+      "T1_mean_r_deg": 0.1557,
+      "T2_mean_r_deg": 0.1752
+    },
+    "Normal_9": {
+      "n_seqs": 9,
+      "T0_mean_t_cm": 7.8876,
+      "T1_mean_t_cm": 5.6794,
+      "T2_mean_t_cm": 7.7888,
+      "T3_mean_t_cm": 7.8953,
+      "T1_ge_5cm": 6,
+      "T2_ge_5cm": 7,
+      "T0_ge_5cm": 7,
+      "T1_mean_r_deg": 0.1513,
+      "T2_mean_r_deg": 0.1674
+    }
+  },
+  "root_causes": [
+    {
+      "seq": "00",
+      "primary": "A_measurement_bias",
+      "secondary": "none",
+      "evidence": "T1(GT-fixed)=7.32cm",
+      "confidence": "high"
+    },
+    {
+      "seq": "01",
+      "primary": "A_measurement_bias",
+      "secondary": "B_correspondence_instability",
+      "evidence": "T1(GT-fixed)=14.05cm; |T2-T1|=5.36cm",
+      "confidence": "high"
+    },
+    {
+      "seq": "02",
+      "primary": "A_measurement_bias",
+      "secondary": "B_correspondence_instability",
+      "evidence": "T1(GT-fixed)=5.46cm; |T2-T1|=2.49cm",
+      "confidence": "high"
+    },
+    {
+      "seq": "03",
+      "primary": "A_measurement_bias",
+      "secondary": "B_correspondence_instability",
+      "evidence": "T1(GT-fixed)=9.05cm; |T2-T1|=7.73cm",
+      "confidence": "high"
+    },
+    {
+      "seq": "04",
+      "primary": "A_measurement_bias",
+      "secondary": "D_weak_observability",
+      "evidence": "T1(GT-fixed)=14.25cm; cond=21.0,obs=3; L2_med=8.9318cm",
+      "confidence": "high"
+    },
+    {
+      "seq": "05",
+      "primary": "minor_residual_below_5cm",
+      "secondary": "none",
+      "evidence": "T0=4.78,T1=2.93,g1_med=3.89",
+      "confidence": "moderate"
+    },
+    {
+      "seq": "06",
+      "primary": "minor_residual_below_5cm",
+      "secondary": "none",
+      "evidence": "T0=5.65,T1=4.82,g1_med=4.57",
+      "confidence": "moderate"
+    },
+    {
+      "seq": "07",
+      "primary": "A_measurement_bias",
+      "secondary": "none",
+      "evidence": "T1(GT-fixed)=5.79cm",
+      "confidence": "high"
+    },
+    {
+      "seq": "08",
+      "primary": "minor_residual_below_5cm",
+      "secondary": "none",
+      "evidence": "T0=3.51,T1=3.20,g1_med=3.69",
+      "confidence": "moderate"
+    },
+    {
+      "seq": "09",
+      "primary": "A_measurement_bias",
+      "secondary": "none",
+      "evidence": "T1(GT-fixed)=5.84cm",
+      "confidence": "high"
+    },
+    {
+      "seq": "10",
+      "primary": "A_measurement_bias",
+      "secondary": "none",
+      "evidence": "T1(GT-fixed)=6.71cm",
+      "confidence": "high"
+    }
+  ],
+  "phase1d_decomp": {
+    "00": {
+      "gradient_cancellation_ratio": 0.5956,
+      "groups": {
+        "Ground": {
+          "n_corr": 36534,
+          "g_t_norm": 72.3253,
+          "g_t_vec": [
+            4.2401,
+            72.1552,
+            -2.5675
+          ],
+          "weak_dir_H_tt_share": 0.0212,
+          "dt_contrib_cm": [
+            -0.0651,
+            -3.7954,
+            0.0946
+          ],
+          "dt_contrib_norm_cm": 3.7971
+        },
+        "Wall_X": {
+          "n_corr": 8670,
+          "g_t_norm": 123.9231,
+          "g_t_vec": [
+            1.4107,
+            0.6112,
+            123.9136
+          ],
+          "weak_dir_H_tt_share": 0.9307,
+          "dt_contrib_cm": [
+            0.0801,
+            0.0743,
+            -2.5708
+          ],
+          "dt_contrib_norm_cm": 2.5732
+        },
+        "Wall_Y": {
+          "n_corr": 29300,
+          "g_t_norm": 34.4015,
+          "g_t_vec": [
+            -33.5917,
+            -1.4988,
+            -7.2675
+          ],
+          "weak_dir_H_tt_share": 0.048,
+          "dt_contrib_cm": [
+            -0.2702,
+            0.0352,
+            -0.0465
+          ],
+          "dt_contrib_norm_cm": 0.2764
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 0,
+          "group": "Ground",
+          "n_corr": 36520,
+          "frac_corr": 0.4902,
+          "weak_dir_H_tt_share": 0.0211,
+          "dt_contrib_cm": [
+            -0.0654,
+            -3.7947,
+            0.0951
+          ],
+          "dt_contrib_norm_cm": 3.7964
+        },
+        {
+          "cid": 2563,
+          "group": "Wall_Y",
+          "n_corr": 1383,
+          "frac_corr": 0.0186,
+          "weak_dir_H_tt_share": 0.0002,
+          "dt_contrib_cm": [
+            -0.4414,
+            0.0451,
+            -0.0408
+          ],
+          "dt_contrib_norm_cm": 0.4455
+        },
+        {
+          "cid": 1658,
+          "group": "Wall_X",
+          "n_corr": 518,
+          "frac_corr": 0.007,
+          "weak_dir_H_tt_share": 0.0579,
+          "dt_contrib_cm": [
+            0.0166,
+            0.0155,
+            -0.3636
+          ],
+          "dt_contrib_norm_cm": 0.3643
+        }
+      ],
+      "n_clusters_total": 794,
+      "dt_pred_h0_vec_cm": [
+        -0.2552283976411781,
+        -3.6859522322705702,
+        -2.522727263065474
+      ],
+      "dt_pred_h1_vec_cm": [
+        -0.2552283976411786,
+        -3.6859522322705707,
+        -2.522727263065475
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 4755.739550666139,
+      "cond_tm": 3.43823664641018,
+      "weak_axis": "z"
+    },
+    "01": {
+      "gradient_cancellation_ratio": 0.688,
+      "groups": {
+        "Ground": {
+          "n_corr": 299,
+          "g_t_norm": 5.6056,
+          "g_t_vec": [
+            -0.0413,
+            5.6046,
+            0.1002
+          ],
+          "weak_dir_H_tt_share": 0.0245,
+          "dt_contrib_cm": [
+            -0.0952,
+            -4.4903,
+            -0.3579
+          ],
+          "dt_contrib_norm_cm": 4.5055
+        },
+        "Wall_X": {
+          "n_corr": 111,
+          "g_t_norm": 2.9467,
+          "g_t_vec": [
+            -0.0239,
+            -0.1049,
+            2.9447
+          ],
+          "weak_dir_H_tt_share": 0.0442,
+          "dt_contrib_cm": [
+            -0.2052,
+            0.2995,
+            -4.5138
+          ],
+          "dt_contrib_norm_cm": 4.5284
+        },
+        "Wall_Y": {
+          "n_corr": 33,
+          "g_t_norm": 0.6288,
+          "g_t_vec": [
+            -0.6221,
+            0.0368,
+            -0.0836
+          ],
+          "weak_dir_H_tt_share": 0.9313,
+          "dt_contrib_cm": [
+            4.5232,
+            0.0294,
+            1.3726
+          ],
+          "dt_contrib_norm_cm": 4.727
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 0,
+          "group": "Ground",
+          "n_corr": 248,
+          "frac_corr": 0.5598,
+          "weak_dir_H_tt_share": 0.0161,
+          "dt_contrib_cm": [
+            0.1389,
+            -4.3377,
+            -0.347
+          ],
+          "dt_contrib_norm_cm": 4.3538
+        },
+        {
+          "cid": 43,
+          "group": "Wall_Y",
+          "n_corr": 8,
+          "frac_corr": 0.0181,
+          "weak_dir_H_tt_share": 0.1371,
+          "dt_contrib_cm": [
+            2.1471,
+            0.0337,
+            0.0543
+          ],
+          "dt_contrib_norm_cm": 2.148
+        },
+        {
+          "cid": 256,
+          "group": "Wall_Y",
+          "n_corr": 10,
+          "frac_corr": 0.0226,
+          "weak_dir_H_tt_share": 0.3636,
+          "dt_contrib_cm": [
+            1.8863,
+            0.0442,
+            0.3516
+          ],
+          "dt_contrib_norm_cm": 1.9193
+        }
+      ],
+      "n_clusters_total": 14,
+      "dt_pred_h0_vec_cm": [
+        4.22281976063493,
+        -4.161430692293419,
+        -3.4991089112055276
+      ],
+      "dt_pred_h1_vec_cm": [
+        4.222819760634927,
+        -4.16143069229342,
+        -3.49910891120553
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 14.96014979779284,
+      "cond_tm": 4.936950966442256,
+      "weak_axis": "x"
+    },
+    "02": {
+      "gradient_cancellation_ratio": 0.6759,
+      "groups": {
+        "Ground": {
+          "n_corr": 44998,
+          "g_t_norm": 219.2869,
+          "g_t_vec": [
+            -4.8085,
+            -219.0419,
+            -9.1782
+          ],
+          "weak_dir_H_tt_share": 0.0176,
+          "dt_contrib_cm": [
+            -0.0202,
+            -2.9711,
+            0.1157
+          ],
+          "dt_contrib_norm_cm": 2.9734
+        },
+        "Wall_X": {
+          "n_corr": 8837,
+          "g_t_norm": 77.0267,
+          "g_t_vec": [
+            -0.3565,
+            0.9264,
+            77.0203
+          ],
+          "weak_dir_H_tt_share": 0.8541,
+          "dt_contrib_cm": [
+            -0.0197,
+            0.0326,
+            -1.7394
+          ],
+          "dt_contrib_norm_cm": 1.7398
+        },
+        "Wall_Y": {
+          "n_corr": 32206,
+          "g_t_norm": 38.7235,
+          "g_t_vec": [
+            37.4854,
+            1.6813,
+            -9.5672
+          ],
+          "weak_dir_H_tt_share": 0.1283,
+          "dt_contrib_cm": [
+            -0.2103,
+            -0.3132,
+            0.338
+          ],
+          "dt_contrib_norm_cm": 0.5065
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 1556,
+          "group": "Ground",
+          "n_corr": 10134,
+          "frac_corr": 0.1178,
+          "weak_dir_H_tt_share": 0.0035,
+          "dt_contrib_cm": [
+            -0.0149,
+            -0.8397,
+            0.0126
+          ],
+          "dt_contrib_norm_cm": 0.8399
+        },
+        {
+          "cid": 1094,
+          "group": "Wall_X",
+          "n_corr": 977,
+          "frac_corr": 0.0114,
+          "weak_dir_H_tt_share": 0.076,
+          "dt_contrib_cm": [
+            0.0056,
+            -0.0077,
+            0.7671
+          ],
+          "dt_contrib_norm_cm": 0.7672
+        },
+        {
+          "cid": 620,
+          "group": "Ground",
+          "n_corr": 14351,
+          "frac_corr": 0.1668,
+          "weak_dir_H_tt_share": 0.006,
+          "dt_contrib_cm": [
+            0.0173,
+            -0.743,
+            0.0308
+          ],
+          "dt_contrib_norm_cm": 0.7439
+        }
+      ],
+      "n_clusters_total": 600,
+      "dt_pred_h0_vec_cm": [
+        -0.25013447866982014,
+        -3.2516819096083527,
+        -1.2856884050654327
+      ],
+      "dt_pred_h1_vec_cm": [
+        -0.2501344786698199,
+        -3.2516819096083482,
+        -1.2856884050654291
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 4517.3341969334815,
+      "cond_tm": 4.842966246075835,
+      "weak_axis": "z"
+    },
+    "03": {
+      "gradient_cancellation_ratio": 0.6265,
+      "groups": {
+        "Ground": {
+          "n_corr": 10590,
+          "g_t_norm": 21.3789,
+          "g_t_vec": [
+            -1.5995,
+            -21.3022,
+            -0.8467
+          ],
+          "weak_dir_H_tt_share": 0.0435,
+          "dt_contrib_cm": [
+            0.1711,
+            -0.6643,
+            0.3231
+          ],
+          "dt_contrib_norm_cm": 0.7583
+        },
+        "Wall_X": {
+          "n_corr": 434,
+          "g_t_norm": 9.3616,
+          "g_t_vec": [
+            -0.6272,
+            0.541,
+            9.3249
+          ],
+          "weak_dir_H_tt_share": 0.912,
+          "dt_contrib_cm": [
+            0.2184,
+            -0.0016,
+            -4.2213
+          ],
+          "dt_contrib_norm_cm": 4.2269
+        },
+        "Wall_Y": {
+          "n_corr": 875,
+          "g_t_norm": 9.6929,
+          "g_t_vec": [
+            -9.6899,
+            -0.0211,
+            -0.2406
+          ],
+          "weak_dir_H_tt_share": 0.0444,
+          "dt_contrib_cm": [
+            1.5624,
+            -0.025,
+            0.0586
+          ],
+          "dt_contrib_norm_cm": 1.5637
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 22,
+          "group": "Wall_X",
+          "n_corr": 121,
+          "frac_corr": 0.0102,
+          "weak_dir_H_tt_share": 0.1446,
+          "dt_contrib_cm": [
+            0.1589,
+            -0.0068,
+            -1.9027
+          ],
+          "dt_contrib_norm_cm": 1.9093
+        },
+        {
+          "cid": 326,
+          "group": "Wall_X",
+          "n_corr": 107,
+          "frac_corr": 0.009,
+          "weak_dir_H_tt_share": 0.3218,
+          "dt_contrib_cm": [
+            0.0597,
+            -0.0129,
+            -1.6624
+          ],
+          "dt_contrib_norm_cm": 1.6635
+        },
+        {
+          "cid": 109,
+          "group": "Wall_X",
+          "n_corr": 59,
+          "frac_corr": 0.005,
+          "weak_dir_H_tt_share": 0.0899,
+          "dt_contrib_cm": [
+            -0.0222,
+            0.008,
+            -0.8359
+          ],
+          "dt_contrib_norm_cm": 0.8363
+        }
+      ],
+      "n_clusters_total": 50,
+      "dt_pred_h0_vec_cm": [
+        1.9518642964456692,
+        -0.6908852618253284,
+        -3.8395240725136226
+      ],
+      "dt_pred_h1_vec_cm": [
+        1.951864296445667,
+        -0.6908852618253277,
+        -3.8395240725136204
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 204.86311367641872,
+      "cond_tm": 11.256876593816525,
+      "weak_axis": "z"
+    },
+    "04": {
+      "gradient_cancellation_ratio": 0.9426,
+      "groups": {
+        "Ground": {
+          "n_corr": 459,
+          "g_t_norm": 0.269,
+          "g_t_vec": [
+            -0.0421,
+            -0.2657,
+            -0.0024
+          ],
+          "weak_dir_H_tt_share": 0.0024,
+          "dt_contrib_cm": [
+            -0.0965,
+            -2.037,
+            -0.1148
+          ],
+          "dt_contrib_norm_cm": 2.0425
+        },
+        "Wall_X": {
+          "n_corr": 75,
+          "g_t_norm": 2.2725,
+          "g_t_vec": [
+            0.1342,
+            0.0059,
+            -2.2686
+          ],
+          "weak_dir_H_tt_share": 0.9854,
+          "dt_contrib_cm": [
+            -0.0773,
+            -0.148,
+            6.5736
+          ],
+          "dt_contrib_norm_cm": 6.5758
+        },
+        "Wall_Y": {
+          "n_corr": 1389,
+          "g_t_norm": 41.8301,
+          "g_t_vec": [
+            -41.825,
+            -0.5571,
+            -0.3446
+          ],
+          "weak_dir_H_tt_share": 0.0122,
+          "dt_contrib_cm": [
+            5.6063,
+            -0.0568,
+            0.3676
+          ],
+          "dt_contrib_norm_cm": 5.6186
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 85,
+          "group": "Wall_X",
+          "n_corr": 48,
+          "frac_corr": 0.025,
+          "weak_dir_H_tt_share": 0.6697,
+          "dt_contrib_cm": [
+            -0.0559,
+            -0.1001,
+            5.6489
+          ],
+          "dt_contrib_norm_cm": 5.6501
+        },
+        {
+          "cid": 68,
+          "group": "Wall_Y",
+          "n_corr": 764,
+          "frac_corr": 0.3973,
+          "weak_dir_H_tt_share": 0.0039,
+          "dt_contrib_cm": [
+            3.0267,
+            -0.1728,
+            0.3971
+          ],
+          "dt_contrib_norm_cm": 3.0575
+        },
+        {
+          "cid": 5,
+          "group": "Wall_Y",
+          "n_corr": 562,
+          "frac_corr": 0.2923,
+          "weak_dir_H_tt_share": 0.0058,
+          "dt_contrib_cm": [
+            2.4681,
+            0.209,
+            -0.2135
+          ],
+          "dt_contrib_norm_cm": 2.4861
+        }
+      ],
+      "n_clusters_total": 15,
+      "dt_pred_h0_vec_cm": [
+        5.432489002429501,
+        -2.241824069212871,
+        6.826522007456213
+      ],
+      "dt_pred_h1_vec_cm": [
+        5.432489002429505,
+        -2.241824069212874,
+        6.826522007456205
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 34.32762934717813,
+      "cond_tm": 20.984933819271678,
+      "weak_axis": "z"
+    },
+    "05": {
+      "gradient_cancellation_ratio": 0.6423,
+      "groups": {
+        "Ground": {
+          "n_corr": 22872,
+          "g_t_norm": 20.494,
+          "g_t_vec": [
+            -2.6415,
+            -20.3225,
+            -0.151
+          ],
+          "weak_dir_H_tt_share": 0.0214,
+          "dt_contrib_cm": [
+            0.0433,
+            -1.5896,
+            -0.0269
+          ],
+          "dt_contrib_norm_cm": 1.5904
+        },
+        "Wall_X": {
+          "n_corr": 5876,
+          "g_t_norm": 24.3075,
+          "g_t_vec": [
+            2.2665,
+            0.888,
+            24.1853
+          ],
+          "weak_dir_H_tt_share": 0.9422,
+          "dt_contrib_cm": [
+            -0.0982,
+            0.0246,
+            -0.7947
+          ],
+          "dt_contrib_norm_cm": 0.8011
+        },
+        "Wall_Y": {
+          "n_corr": 13274,
+          "g_t_norm": 57.8315,
+          "g_t_vec": [
+            -57.8284,
+            0.4381,
+            0.411
+          ],
+          "weak_dir_H_tt_share": 0.0364,
+          "dt_contrib_cm": [
+            0.3823,
+            0.0209,
+            0.0355
+          ],
+          "dt_contrib_norm_cm": 0.3845
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 0,
+          "group": "Ground",
+          "n_corr": 22872,
+          "frac_corr": 0.5443,
+          "weak_dir_H_tt_share": 0.0214,
+          "dt_contrib_cm": [
+            0.0433,
+            -1.5896,
+            -0.0269
+          ],
+          "dt_contrib_norm_cm": 1.5904
+        },
+        {
+          "cid": 662,
+          "group": "Wall_Y",
+          "n_corr": 1199,
+          "frac_corr": 0.0285,
+          "weak_dir_H_tt_share": 0.0007,
+          "dt_contrib_cm": [
+            0.5767,
+            0.0267,
+            0.004
+          ],
+          "dt_contrib_norm_cm": 0.5773
+        },
+        {
+          "cid": 336,
+          "group": "Wall_X",
+          "n_corr": 352,
+          "frac_corr": 0.0084,
+          "weak_dir_H_tt_share": 0.0277,
+          "dt_contrib_cm": [
+            -0.1151,
+            0.0232,
+            0.3087
+          ],
+          "dt_contrib_norm_cm": 0.3303
+        }
+      ],
+      "n_clusters_total": 417,
+      "dt_pred_h0_vec_cm": [
+        0.3274651886412664,
+        -1.544071690757512,
+        -0.7861080171105663
+      ],
+      "dt_pred_h1_vec_cm": [
+        0.3274651886412664,
+        -1.5440716907575114,
+        -0.7861080171105665
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 3020.80136239201,
+      "cond_tm": 2.4506166164645142,
+      "weak_axis": "z"
+    },
+    "06": {
+      "gradient_cancellation_ratio": 0.5922,
+      "groups": {
+        "Ground": {
+          "n_corr": 3476,
+          "g_t_norm": 10.1901,
+          "g_t_vec": [
+            1.1063,
+            10.1246,
+            0.3269
+          ],
+          "weak_dir_H_tt_share": 0.9589,
+          "dt_contrib_cm": [
+            -0.1464,
+            -2.4478,
+            0.0789
+          ],
+          "dt_contrib_norm_cm": 2.4535
+        },
+        "Wall_X": {
+          "n_corr": 1552,
+          "g_t_norm": 8.5466,
+          "g_t_vec": [
+            -0.2632,
+            0.5046,
+            -8.5276
+          ],
+          "weak_dir_H_tt_share": 0.0345,
+          "dt_contrib_cm": [
+            -0.0343,
+            -0.2002,
+            0.95
+          ],
+          "dt_contrib_norm_cm": 0.9715
+        },
+        "Wall_Y": {
+          "n_corr": 3016,
+          "g_t_norm": 17.8481,
+          "g_t_vec": [
+            -17.847,
+            -0.1177,
+            -0.1563
+          ],
+          "weak_dir_H_tt_share": 0.0067,
+          "dt_contrib_cm": [
+            0.1156,
+            -0.0107,
+            0.3614
+          ],
+          "dt_contrib_norm_cm": 0.3796
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 4,
+          "group": "Ground",
+          "n_corr": 3476,
+          "frac_corr": 0.4321,
+          "weak_dir_H_tt_share": 0.9589,
+          "dt_contrib_cm": [
+            -0.1464,
+            -2.4478,
+            0.0789
+          ],
+          "dt_contrib_norm_cm": 2.4535
+        },
+        {
+          "cid": 192,
+          "group": "Wall_X",
+          "n_corr": 222,
+          "frac_corr": 0.0276,
+          "weak_dir_H_tt_share": 0.009,
+          "dt_contrib_cm": [
+            -0.0123,
+            -0.0539,
+            0.562
+          ],
+          "dt_contrib_norm_cm": 0.5648
+        },
+        {
+          "cid": 359,
+          "group": "Wall_X",
+          "n_corr": 73,
+          "frac_corr": 0.0091,
+          "weak_dir_H_tt_share": 0.0005,
+          "dt_contrib_cm": [
+            0.002,
+            -0.0286,
+            0.3415
+          ],
+          "dt_contrib_norm_cm": 0.3427
+        }
+      ],
+      "n_clusters_total": 145,
+      "dt_pred_h0_vec_cm": [
+        -0.06497888654562681,
+        -2.6587196170703074,
+        1.3903265804330287
+      ],
+      "dt_pred_h1_vec_cm": [
+        -0.06497888654562706,
+        -2.65871961707031,
+        1.39032658043303
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 748.4985004839804,
+      "cond_tm": 2.1085684424574946,
+      "weak_axis": "y"
+    },
+    "07": {
+      "gradient_cancellation_ratio": 0.6113,
+      "groups": {
+        "Ground": {
+          "n_corr": 8792,
+          "g_t_norm": 80.3727,
+          "g_t_vec": [
+            1.0644,
+            80.3428,
+            1.9131
+          ],
+          "weak_dir_H_tt_share": 0.0803,
+          "dt_contrib_cm": [
+            -0.038,
+            -0.9921,
+            0.0006
+          ],
+          "dt_contrib_norm_cm": 0.9928
+        },
+        "Wall_X": {
+          "n_corr": 2164,
+          "g_t_norm": 28.7211,
+          "g_t_vec": [
+            0.7825,
+            -0.3167,
+            -28.7087
+          ],
+          "weak_dir_H_tt_share": 0.8475,
+          "dt_contrib_cm": [
+            -0.0046,
+            -0.0009,
+            2.406
+          ],
+          "dt_contrib_norm_cm": 2.406
+        },
+        "Wall_Y": {
+          "n_corr": 10290,
+          "g_t_norm": 77.8932,
+          "g_t_vec": [
+            -77.8459,
+            0.0839,
+            -2.7137
+          ],
+          "weak_dir_H_tt_share": 0.0722,
+          "dt_contrib_cm": [
+            0.077,
+            0.081,
+            -0.1051
+          ],
+          "dt_contrib_norm_cm": 0.1534
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 340,
+          "group": "Wall_Y",
+          "n_corr": 2115,
+          "frac_corr": 0.0995,
+          "weak_dir_H_tt_share": 0.285,
+          "dt_contrib_cm": [
+            -0.8935,
+            0.0269,
+            0.5596
+          ],
+          "dt_contrib_norm_cm": 1.0546
+        },
+        {
+          "cid": 3,
+          "group": "Ground",
+          "n_corr": 8792,
+          "frac_corr": 0.4138,
+          "weak_dir_H_tt_share": 0.0803,
+          "dt_contrib_cm": [
+            -0.038,
+            -0.9921,
+            0.0006
+          ],
+          "dt_contrib_norm_cm": 0.9928
+        },
+        {
+          "cid": 315,
+          "group": "Wall_X",
+          "n_corr": 257,
+          "frac_corr": 0.0121,
+          "weak_dir_H_tt_share": 0.0573,
+          "dt_contrib_cm": [
+            0.0848,
+            -0.0294,
+            0.9375
+          ],
+          "dt_contrib_norm_cm": 0.9418
+        }
+      ],
+      "n_clusters_total": 161,
+      "dt_pred_h0_vec_cm": [
+        0.03431451524213401,
+        -0.9119689624807662,
+        2.3014622030270937
+      ],
+      "dt_pred_h1_vec_cm": [
+        0.03431451524213396,
+        -0.9119689624807658,
+        2.301462203027093
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 1153.6178589207298,
+      "cond_tm": 3.184921414885864,
+      "weak_axis": "z"
+    },
+    "08": {
+      "gradient_cancellation_ratio": 0.7262,
+      "groups": {
+        "Ground": {
+          "n_corr": 40050,
+          "g_t_norm": 27.8325,
+          "g_t_vec": [
+            0.4353,
+            -27.7989,
+            -1.2959
+          ],
+          "weak_dir_H_tt_share": 0.0247,
+          "dt_contrib_cm": [
+            0.0666,
+            -1.8545,
+            0.0896
+          ],
+          "dt_contrib_norm_cm": 1.8578
+        },
+        "Wall_X": {
+          "n_corr": 4257,
+          "g_t_norm": 25.5978,
+          "g_t_vec": [
+            -1.0816,
+            -0.3627,
+            25.5724
+          ],
+          "weak_dir_H_tt_share": 0.9356,
+          "dt_contrib_cm": [
+            0.1026,
+            0.0097,
+            -0.9967
+          ],
+          "dt_contrib_norm_cm": 1.002
+        },
+        "Wall_Y": {
+          "n_corr": 14334,
+          "g_t_norm": 105.3642,
+          "g_t_vec": [
+            -103.9834,
+            -16.2869,
+            -4.8787
+          ],
+          "weak_dir_H_tt_share": 0.0397,
+          "dt_contrib_cm": [
+            0.7682,
+            0.1215,
+            0.0967
+          ],
+          "dt_contrib_norm_cm": 0.7838
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 0,
+          "group": "Ground",
+          "n_corr": 29958,
+          "frac_corr": 0.5109,
+          "weak_dir_H_tt_share": 0.0184,
+          "dt_contrib_cm": [
+            0.0258,
+            -1.5575,
+            0.1124
+          ],
+          "dt_contrib_norm_cm": 1.5617
+        },
+        {
+          "cid": 2142,
+          "group": "Wall_Y",
+          "n_corr": 2020,
+          "frac_corr": 0.0344,
+          "weak_dir_H_tt_share": 0.0012,
+          "dt_contrib_cm": [
+            0.9548,
+            0.112,
+            -0.0164
+          ],
+          "dt_contrib_norm_cm": 0.9614
+        },
+        {
+          "cid": 1797,
+          "group": "Ground",
+          "n_corr": 7145,
+          "frac_corr": 0.1218,
+          "weak_dir_H_tt_share": 0.0039,
+          "dt_contrib_cm": [
+            0.0112,
+            -0.3852,
+            0.017
+          ],
+          "dt_contrib_norm_cm": 0.3857
+        }
+      ],
+      "n_clusters_total": 448,
+      "dt_pred_h0_vec_cm": [
+        0.9374276091131281,
+        -1.7232534171517933,
+        -0.8104162579117259
+      ],
+      "dt_pred_h1_vec_cm": [
+        0.9374276091131274,
+        -1.7232534171517933,
+        -0.8104162579117262
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 2545.680823069713,
+      "cond_tm": 3.212891500914055,
+      "weak_axis": "z"
+    },
+    "09": {
+      "gradient_cancellation_ratio": 0.6297,
+      "groups": {
+        "Ground": {
+          "n_corr": 10305,
+          "g_t_norm": 36.6008,
+          "g_t_vec": [
+            0.8539,
+            -36.546,
+            -1.8099
+          ],
+          "weak_dir_H_tt_share": 0.018,
+          "dt_contrib_cm": [
+            0.0394,
+            -1.6517,
+            0.1807
+          ],
+          "dt_contrib_norm_cm": 1.6621
+        },
+        "Wall_X": {
+          "n_corr": 781,
+          "g_t_norm": 12.9881,
+          "g_t_vec": [
+            0.3053,
+            -0.1086,
+            12.9841
+          ],
+          "weak_dir_H_tt_share": 0.8385,
+          "dt_contrib_cm": [
+            -0.0286,
+            0.107,
+            -2.5833
+          ],
+          "dt_contrib_norm_cm": 2.5857
+        },
+        "Wall_Y": {
+          "n_corr": 5080,
+          "g_t_norm": 35.8628,
+          "g_t_vec": [
+            35.5994,
+            0.5395,
+            4.3049
+          ],
+          "weak_dir_H_tt_share": 0.1435,
+          "dt_contrib_cm": [
+            -1.317,
+            0.0085,
+            -0.5792
+          ],
+          "dt_contrib_norm_cm": 1.4387
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 2,
+          "group": "Ground",
+          "n_corr": 5987,
+          "frac_corr": 0.3703,
+          "weak_dir_H_tt_share": 0.0102,
+          "dt_contrib_cm": [
+            0.0181,
+            -0.9859,
+            0.0006
+          ],
+          "dt_contrib_norm_cm": 0.9861
+        },
+        {
+          "cid": 271,
+          "group": "Wall_X",
+          "n_corr": 69,
+          "frac_corr": 0.0043,
+          "weak_dir_H_tt_share": 0.0656,
+          "dt_contrib_cm": [
+            0.0072,
+            0.0188,
+            -0.5843
+          ],
+          "dt_contrib_norm_cm": 0.5847
+        },
+        {
+          "cid": 702,
+          "group": "Wall_Y",
+          "n_corr": 207,
+          "frac_corr": 0.0128,
+          "weak_dir_H_tt_share": 0.0167,
+          "dt_contrib_cm": [
+            -0.1598,
+            0.0165,
+            -0.4669
+          ],
+          "dt_contrib_norm_cm": 0.4938
+        }
+      ],
+      "n_clusters_total": 212,
+      "dt_pred_h0_vec_cm": [
+        -1.306170173659792,
+        -1.53626922865482,
+        -2.9817699517335146
+      ],
+      "dt_pred_h1_vec_cm": [
+        -1.306170173659792,
+        -1.5362692286548187,
+        -2.98176995173352
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 499.47525555954746,
+      "cond_tm": 6.70357701223692,
+      "weak_axis": "z"
+    },
+    "10": {
+      "gradient_cancellation_ratio": 0.7099,
+      "groups": {
+        "Ground": {
+          "n_corr": 12248,
+          "g_t_norm": 33.149,
+          "g_t_vec": [
+            -1.1532,
+            -33.1274,
+            0.3196
+          ],
+          "weak_dir_H_tt_share": 0.0173,
+          "dt_contrib_cm": [
+            -0.0283,
+            -1.405,
+            -0.084
+          ],
+          "dt_contrib_norm_cm": 1.4078
+        },
+        "Wall_X": {
+          "n_corr": 2695,
+          "g_t_norm": 30.3736,
+          "g_t_vec": [
+            -11.9346,
+            0.7467,
+            27.9207
+          ],
+          "weak_dir_H_tt_share": 0.756,
+          "dt_contrib_cm": [
+            0.1867,
+            -0.0468,
+            -1.516
+          ],
+          "dt_contrib_norm_cm": 1.5281
+        },
+        "Wall_Y": {
+          "n_corr": 8680,
+          "g_t_norm": 17.4392,
+          "g_t_vec": [
+            7.3132,
+            -5.0164,
+            15.0159
+          ],
+          "weak_dir_H_tt_share": 0.2267,
+          "dt_contrib_cm": [
+            -0.9505,
+            0.3395,
+            -1.6865
+          ],
+          "dt_contrib_norm_cm": 1.9655
+        }
+      },
+      "top3_clusters": [
+        {
+          "cid": 0,
+          "group": "Ground",
+          "n_corr": 7696,
+          "frac_corr": 0.3258,
+          "weak_dir_H_tt_share": 0.0112,
+          "dt_contrib_cm": [
+            -0.0341,
+            -1.2809,
+            -0.0925
+          ],
+          "dt_contrib_norm_cm": 1.2847
+        },
+        {
+          "cid": 599,
+          "group": "Wall_X",
+          "n_corr": 842,
+          "frac_corr": 0.0356,
+          "weak_dir_H_tt_share": 0.1807,
+          "dt_contrib_cm": [
+            0.2616,
+            -0.0228,
+            -1.2546
+          ],
+          "dt_contrib_norm_cm": 1.2818
+        },
+        {
+          "cid": 32,
+          "group": "Wall_Y",
+          "n_corr": 917,
+          "frac_corr": 0.0388,
+          "weak_dir_H_tt_share": 0.0304,
+          "dt_contrib_cm": [
+            -0.5452,
+            0.0907,
+            -0.3603
+          ],
+          "dt_contrib_norm_cm": 0.6598
+        }
+      ],
+      "n_clusters_total": 160,
+      "dt_pred_h0_vec_cm": [
+        -0.7921555923127479,
+        -1.1123117065383143,
+        -3.2864801568589606
+      ],
+      "dt_pred_h1_vec_cm": [
+        -0.7921555923127478,
+        -1.1123117065383148,
+        -3.286480156858958
+      ],
+      "obs_dim": 3,
+      "b0_is_deg": false,
+      "lambda_min": 1558.9953564380512,
+      "cond_tm": 3.6105722163069163,
+      "weak_axis": "z"
+    }
+  },
+  "phase2_summaries": {
+    "04": {
+      "n_lm_with_tracks": 1923,
+      "n_scans_loaded": 199,
+      "max_l1_l0_diff_cm": 4.4853010194856324e-12,
+      "max_l1_l0_diff_cm_raw": 0.00026979702517238024,
+      "x_gt_ortho_err": 8.076712121329876e-08,
+      "general_status_counts": {
+        "valid": 970,
+        "invalid_low_density": 173,
+        "invalid_nonplanar": 350,
+        "ambiguous_surface": 7
+      },
+      "focused_wallx_status_counts": {
+        "valid": 33,
+        "invalid_low_density": 16,
+        "invalid_nonplanar": 170,
+        "ambiguous_surface": 6
+      },
+      "top_multi_bin_clusters": [
+        {
+          "cid": 68,
+          "bins": {
+            "0-5m": {
+              "n": 279,
+              "med_abs_cm": 11.29
+            },
+            "10-20m": {
+              "n": 101,
+              "med_abs_cm": 12.239
+            },
+            "20-40m": {
+              "n": 208,
+              "med_abs_cm": 9.878
+            },
+            "5-10m": {
+              "n": 52,
+              "med_abs_cm": 10.799
+            },
+            ">=40m": {
+              "n": 124,
+              "med_abs_cm": 6.062
+            }
+          }
+        },
+        {
+          "cid": 5,
+          "bins": {
+            "0-5m": {
+              "n": 115,
+              "med_abs_cm": 20.15
+            },
+            "10-20m": {
+              "n": 61,
+              "med_abs_cm": 16.158
+            },
+            "20-40m": {
+              "n": 197,
+              "med_abs_cm": 7.405
+            },
+            "5-10m": {
+              "n": 80,
+              "med_abs_cm": 17.325
+            },
+            ">=40m": {
+              "n": 109,
+              "med_abs_cm": 6.923
+            }
+          }
+        },
+        {
+          "cid": 4,
+          "bins": {
+            "0-5m": {
+              "n": 306,
+              "med_abs_cm": 2.106
+            },
+            "10-20m": {
+              "n": 35,
+              "med_abs_cm": 3.925
+            },
+            "20-40m": {
+              "n": 7,
+              "med_abs_cm": 7.681
+            },
+            "5-10m": {
+              "n": 110,
+              "med_abs_cm": 2.704
+            },
+            ">=40m": {
+              "n": 1,
+              "med_abs_cm": 8.358
+            }
+          }
+        },
+        {
+          "cid": 85,
+          "bins": {
+            "0-5m": {
+              "n": 6,
+              "med_abs_cm": 7.56
+            },
+            "10-20m": {
+              "n": 25,
+              "med_abs_cm": 11.305
+            },
+            "20-40m": {
+              "n": 15,
+              "med_abs_cm": 11.099
+            },
+            "5-10m": {
+              "n": 2,
+              "med_abs_cm": 10.071
+            }
+          }
+        },
+        {
+          "cid": 41,
+          "bins": {
+            "20-40m": {
+              "n": 6,
+              "med_abs_cm": 7.692
+            },
+            ">=40m": {
+              "n": 12,
+              "med_abs_cm": 4.681
+            }
+          }
+        }
+      ]
+    },
+    "06": {
+      "n_lm_with_tracks": 8044,
+      "n_scans_loaded": 612,
+      "max_l1_l0_diff_cm": 4.6131987119224505e-12,
+      "max_l1_l0_diff_cm_raw": 0.00026536860641357407,
+      "x_gt_ortho_err": 8.076712121329876e-08,
+      "general_status_counts": {
+        "valid": 844,
+        "invalid_low_density": 270,
+        "invalid_nonplanar": 376,
+        "ambiguous_surface": 10
+      },
+      "focused_wallx_status_counts": {},
+      "top_multi_bin_clusters": [
+        {
+          "cid": 4,
+          "bins": {
+            "0-5m": {
+              "n": 2209,
+              "med_abs_cm": 2.471
+            },
+            "10-20m": {
+              "n": 524,
+              "med_abs_cm": 3.21
+            },
+            "20-40m": {
+              "n": 64,
+              "med_abs_cm": 3.744
+            },
+            "5-10m": {
+              "n": 679,
+              "med_abs_cm": 2.71
+            }
+          }
+        },
+        {
+          "cid": 249,
+          "bins": {
+            "0-5m": {
+              "n": 285,
+              "med_abs_cm": 13.758
+            },
+            "10-20m": {
+              "n": 389,
+              "med_abs_cm": 5.789
+            },
+            "20-40m": {
+              "n": 7,
+              "med_abs_cm": 7.832
+            },
+            "5-10m": {
+              "n": 216,
+              "med_abs_cm": 11.505
+            }
+          }
+        },
+        {
+          "cid": 355,
+          "bins": {
+            "0-5m": {
+              "n": 1,
+              "med_abs_cm": 5.321
+            },
+            "10-20m": {
+              "n": 95,
+              "med_abs_cm": 3.165
+            },
+            "20-40m": {
+              "n": 2,
+              "med_abs_cm": 8.68
+            },
+            "5-10m": {
+              "n": 202,
+              "med_abs_cm": 1.672
+            }
+          }
+        },
+        {
+          "cid": 726,
+          "bins": {
+            "0-5m": {
+              "n": 171,
+              "med_abs_cm": 7.387
+            },
+            "10-20m": {
+              "n": 27,
+              "med_abs_cm": 11.521
+            },
+            "20-40m": {
+              "n": 4,
+              "med_abs_cm": 9.814
+            },
+            "5-10m": {
+              "n": 49,
+              "med_abs_cm": 12.276
+            }
+          }
+        },
+        {
+          "cid": 192,
+          "bins": {
+            "0-5m": {
+              "n": 145,
+              "med_abs_cm": 3.487
+            },
+            "10-20m": {
+              "n": 2,
+              "med_abs_cm": 4.578
+            },
+            "5-10m": {
+              "n": 75,
+              "med_abs_cm": 3.125
+            }
+          }
+        }
+      ]
+    }
+  }
+}
