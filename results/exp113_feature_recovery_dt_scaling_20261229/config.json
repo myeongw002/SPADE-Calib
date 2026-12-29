@@ -1,0 +1,73 @@
+{
+  "config_version": "exp113_v1",
+  "dt_budgets": [
+    "F24",
+    "F48",
+    "F96",
+    "F192",
+    "F384",
+    "FALL"
+  ],
+  "dt_max_pts_per_frame": 600,
+  "dt_outer_iters": 2,
+  "dt_f_scale_px": 3.0,
+  "dt_gate_px": 15.0,
+  "dt_diff_step": 0.0001,
+  "dt_max_nfev": 45,
+  "dt_ftol": 1e-07,
+  "dt_xtol": 1e-07,
+  "min_grazing_cos": 0.174,
+  "min_depth_m": 1.0,
+  "max_depth_m": 80.0,
+  "patch_margin_m": 0.35,
+  "ambiguity_depth_gap_m": 0.4,
+  "occlusion_tol_m": 0.6,
+  "default_pixel_noise_sigma": 1.0,
+  "config_hash": "afff11b002c94b20",
+  "bootstrap_seed": 113,
+  "bootstrap_resamples": 10000,
+  "subsets": {
+    "All_11": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10"
+    ],
+    "Non_Hwy_10": [
+      "00",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10"
+    ],
+    "Normal_9": [
+      "00",
+      "02",
+      "03",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10"
+    ]
+  },
+  "critical_seqs": [
+    "01",
+    "02",
+    "04"
+  ],
+  "tie_tol": 1e-09
+}

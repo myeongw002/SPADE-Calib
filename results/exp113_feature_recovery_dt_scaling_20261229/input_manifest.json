@@ -1,0 +1,505 @@
+{
+  "config_version": "exp113_v1",
+  "config_hash": "afff11b002c94b20",
+  "generated_utc": "2026-12-29T06:11:59.758461+00:00",
+  "cache_dir": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache",
+  "sequences": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "inputs": {
+    "00": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti00_ov5/database.db",
+        "exists": true,
+        "size": 3515375616,
+        "mtime": 1797511117.6052127
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti00_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1797511116.7261994
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti00_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 504028407,
+        "mtime": 1797511117.2672076
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti00_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 102554614,
+        "mtime": 1797511117.5902126
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_00.json",
+        "exists": true,
+        "size": 44410,
+        "mtime": 1798523641.2341392
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_00.json",
+        "exists": true,
+        "size": 325616,
+        "mtime": 1798523926.2151208
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_00.json",
+        "exists": true,
+        "size": 265718,
+        "mtime": 1798523700.8152592
+      }
+    },
+    "01": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti01_ov5/database.db",
+        "exists": true,
+        "size": 613273600,
+        "mtime": 1797851546.912167
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti01_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1797851544.7066896
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti01_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 88415798,
+        "mtime": 1797851544.8011615
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti01_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 11767824,
+        "mtime": 1797851544.8391616
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_01.json",
+        "exists": true,
+        "size": 44052,
+        "mtime": 1798523530.098135
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_01.json",
+        "exists": true,
+        "size": 323557,
+        "mtime": 1798523930.7733798
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_01.json",
+        "exists": true,
+        "size": 1335947,
+        "mtime": 1798523746.2687423
+      }
+    },
+    "02": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti02_ov5/database.db",
+        "exists": true,
+        "size": 4630646784,
+        "mtime": 1797528566.0928438
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti02_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1797528564.949165
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti02_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 679904511,
+        "mtime": 1797528565.68484
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti02_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 124486570,
+        "mtime": 1797528566.0858436
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_02.json",
+        "exists": true,
+        "size": 44434,
+        "mtime": 1798523701.512287
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_02.json",
+        "exists": true,
+        "size": 323563,
+        "mtime": 1798523941.2718372
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_02.json",
+        "exists": true,
+        "size": 1449107,
+        "mtime": 1798523945.0538085
+      }
+    },
+    "03": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti03_ov5/database.db",
+        "exists": true,
+        "size": 902623232,
+        "mtime": 1797528942.0223973
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti03_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1797528941.816216
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti03_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 128956571,
+        "mtime": 1797528941.9533968
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti03_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 23439243,
+        "mtime": 1797528942.0203974
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_03.json",
+        "exists": true,
+        "size": 44256,
+        "mtime": 1798523676.456482
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_03.json",
+        "exists": true,
+        "size": 321038,
+        "mtime": 1798523949.96
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_03.json",
+        "exists": true,
+        "size": 158953,
+        "mtime": 1798523983.269423
+      }
+    },
+    "04": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti04_ov5/database.db",
+        "exists": true,
+        "size": 220545024,
+        "mtime": 1797850860.6161938
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti04_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1797850860.5651133
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti04_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 32066845,
+        "mtime": 1797850860.5981936
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti04_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 5925351,
+        "mtime": 1797850860.6161938
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_04.json",
+        "exists": true,
+        "size": 44074,
+        "mtime": 1798523306.8571873
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_04.json",
+        "exists": true,
+        "size": 320083,
+        "mtime": 1798523955.8610454
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_04.json",
+        "exists": true,
+        "size": 1205037,
+        "mtime": 1798524001.0702062
+      }
+    },
+    "05": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti05_ov5/database.db",
+        "exists": true,
+        "size": 2334449664,
+        "mtime": 1797538207.0204904
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti05_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1797538206.4405723
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti05_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 332482963,
+        "mtime": 1797538206.80149
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti05_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 66833916,
+        "mtime": 1797538207.0164905
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_05.json",
+        "exists": true,
+        "size": 44358,
+        "mtime": 1798523762.615327
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_05.json",
+        "exists": true,
+        "size": 325008,
+        "mtime": 1798523968.349044
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_05.json",
+        "exists": true,
+        "size": 215375,
+        "mtime": 1798524086.836594
+      }
+    },
+    "06": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti06_ov5/database.db",
+        "exists": true,
+        "size": 902443008,
+        "mtime": 1797538908.7113233
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti06_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1797538908.4932344
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti06_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 132064487,
+        "mtime": 1797538908.6353228
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti06_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 22871775,
+        "mtime": 1797538908.7093234
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_06.json",
+        "exists": true,
+        "size": 44212,
+        "mtime": 1798523734.365032
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_06.json",
+        "exists": true,
+        "size": 323655,
+        "mtime": 1798523979.1439655
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_06.json",
+        "exists": true,
+        "size": 167139,
+        "mtime": 1798524135.9718547
+      }
+    },
+    "07": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti07_ov5/database.db",
+        "exists": true,
+        "size": 860811264,
+        "mtime": 1794484877.3965726
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti07_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1794484877.1806667
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti07_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 119331383,
+        "mtime": 1794484877.3115702
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti07_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 26394476,
+        "mtime": 1794484877.3945725
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_07.json",
+        "exists": true,
+        "size": 44286,
+        "mtime": 1798523768.9544506
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_07.json",
+        "exists": true,
+        "size": 324831,
+        "mtime": 1798523992.766211
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_07.json",
+        "exists": true,
+        "size": 167178,
+        "mtime": 1798524172.127673
+      }
+    },
+    "08": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti08_ov5/database.db",
+        "exists": true,
+        "size": 3711102976,
+        "mtime": 1797550312.1652448
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti08_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1797550311.2952383
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti08_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 537802109,
+        "mtime": 1797550311.8672426
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti08_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 91784739,
+        "mtime": 1797550312.1582448
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_08.json",
+        "exists": true,
+        "size": 44445,
+        "mtime": 1798523906.0020576
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_08.json",
+        "exists": true,
+        "size": 324775,
+        "mtime": 1798524004.4939544
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_08.json",
+        "exists": true,
+        "size": 1424983,
+        "mtime": 1798524289.7902393
+      }
+    },
+    "09": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti09_ov5/database.db",
+        "exists": true,
+        "size": 1386463232,
+        "mtime": 1795179760.3207006
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti09_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1795179759.987701
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti09_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 203517637,
+        "mtime": 1795179760.2097006
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti09_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 34500363,
+        "mtime": 1795179760.3177006
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_09.json",
+        "exists": true,
+        "size": 44266,
+        "mtime": 1798523820.7296174
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_09.json",
+        "exists": true,
+        "size": 324550,
+        "mtime": 1798524015.0177495
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_09.json",
+        "exists": true,
+        "size": 181883,
+        "mtime": 1798524349.524675
+      }
+    },
+    "10": {
+      "colmap_db": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti10_ov5/database.db",
+        "exists": true,
+        "size": 1061888000,
+        "mtime": 1795180871.4580896
+      },
+      "colmap_cameras_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti10_ov5/sparse/0/cameras.bin",
+        "exists": true,
+        "size": 64,
+        "mtime": 1795180871.2026796
+      },
+      "colmap_images_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti10_ov5/sparse/0/images.bin",
+        "exists": true,
+        "size": 152976715,
+        "mtime": 1795180871.366089
+      },
+      "colmap_points3d_bin": {
+        "path": "/home/myungw00/PROJECT/pycolmap/output_kitti10_ov5/sparse/0/points3D.bin",
+        "exists": true,
+        "size": 28802680,
+        "mtime": 1795180871.4560897
+      },
+      "ckpt_part_a": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_a/seq_10.json",
+        "exists": true,
+        "size": 44263,
+        "mtime": 1798523859.1985297
+      },
+      "ckpt_part_b": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_b/seq_10.json",
+        "exists": true,
+        "size": 324187,
+        "mtime": 1798524027.0972126
+      },
+      "ckpt_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_10.json",
+        "exists": true,
+        "size": 1341493,
+        "mtime": 1798524413.1459491
+      }
+    }
+  }
+}
