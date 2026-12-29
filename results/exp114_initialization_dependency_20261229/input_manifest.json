@@ -1,0 +1,503 @@
+{
+  "experiment": "SPADE-EXP-114",
+  "config_version": "exp114_v1",
+  "config_hash": "ae80d13f93f492a2",
+  "n1_status": "unavailable_no_independent_mechanical_spec",
+  "seqs": {
+    "00": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_00_base.npz",
+        "exists": true,
+        "size_bytes": 87151526,
+        "mtime_epoch": 1798023740.8
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_00.npz",
+        "exists": true,
+        "size_bytes": 114155118,
+        "mtime_epoch": 1798441208.01
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_00.npz",
+        "exists": true,
+        "size_bytes": 213313,
+        "mtime_epoch": 1798440889.14
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_00_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24874,
+        "mtime_epoch": 1798466221.11
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_00.json",
+        "exists": true,
+        "size_bytes": 265718,
+        "mtime_epoch": 1798523700.82
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_00/meta.json",
+        "exists": true,
+        "size_bytes": 1273625,
+        "mtime_epoch": 1798523700.81
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_00/pts_data.npy",
+        "exists": true,
+        "size_bytes": 64574624,
+        "mtime_epoch": 1798523554.41
+      },
+      "exp113_dt_n_total_frames": 4531
+    },
+    "01": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_01_base.npz",
+        "exists": true,
+        "size_bytes": 22692134,
+        "mtime_epoch": 1798023665.32
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_01.npz",
+        "exists": true,
+        "size_bytes": 39347117,
+        "mtime_epoch": 1798441099.12
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_01.npz",
+        "exists": true,
+        "size_bytes": 51025,
+        "mtime_epoch": 1798440891.1
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_01_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24752,
+        "mtime_epoch": 1798466128.95
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_01.json",
+        "exists": true,
+        "size_bytes": 1335947,
+        "mtime_epoch": 1798523746.27
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_01/meta.json",
+        "exists": true,
+        "size_bytes": 299882,
+        "mtime_epoch": 1798523746.23
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_01/pts_data.npy",
+        "exists": true,
+        "size_bytes": 11517056,
+        "mtime_epoch": 1798523712.74
+      },
+      "exp113_dt_n_total_frames": 1074
+    },
+    "02": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_02_base.npz",
+        "exists": true,
+        "size_bytes": 96450092,
+        "mtime_epoch": 1798023754.13
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_02.npz",
+        "exists": true,
+        "size_bytes": 100112597,
+        "mtime_epoch": 1798441208.8
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_02.npz",
+        "exists": true,
+        "size_bytes": 220412,
+        "mtime_epoch": 1798440895.39
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_02_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24901,
+        "mtime_epoch": 1798466155.08
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_02.json",
+        "exists": true,
+        "size_bytes": 1449107,
+        "mtime_epoch": 1798523945.05
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_02/meta.json",
+        "exists": true,
+        "size_bytes": 1307369,
+        "mtime_epoch": 1798523945.01
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_02/pts_data.npy",
+        "exists": true,
+        "size_bytes": 66227024,
+        "mtime_epoch": 1798523804.54
+      },
+      "exp113_dt_n_total_frames": 4651
+    },
+    "03": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_03_base.npz",
+        "exists": true,
+        "size_bytes": 34649505,
+        "mtime_epoch": 1798023854.93
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_03.npz",
+        "exists": true,
+        "size_bytes": 16949621,
+        "mtime_epoch": 1798441091.61
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_03.npz",
+        "exists": true,
+        "size_bytes": 37730,
+        "mtime_epoch": 1798440896.03
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_03_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24839,
+        "mtime_epoch": 1798466234.74
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_03.json",
+        "exists": true,
+        "size_bytes": 158953,
+        "mtime_epoch": 1798523983.27
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_03/meta.json",
+        "exists": true,
+        "size_bytes": 220026,
+        "mtime_epoch": 1798523983.26
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_03/pts_data.npy",
+        "exists": true,
+        "size_bytes": 11147264,
+        "mtime_epoch": 1798523954.99
+      },
+      "exp113_dt_n_total_frames": 791
+    },
+    "04": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_04_base.npz",
+        "exists": true,
+        "size_bytes": 21839246,
+        "mtime_epoch": 1798023645.22
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_04.npz",
+        "exists": true,
+        "size_bytes": 6291183,
+        "mtime_epoch": 1798440991.94
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_04.npz",
+        "exists": true,
+        "size_bytes": 12600,
+        "mtime_epoch": 1798440896.27
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_04_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24788,
+        "mtime_epoch": 1798466132.18
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_04.json",
+        "exists": true,
+        "size_bytes": 1205037,
+        "mtime_epoch": 1798524001.07
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_04/meta.json",
+        "exists": true,
+        "size_bytes": 72570,
+        "mtime_epoch": 1798524001.03
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_04/pts_data.npy",
+        "exists": true,
+        "size_bytes": 3751016,
+        "mtime_epoch": 1798523986.55
+      },
+      "exp113_dt_n_total_frames": 261
+    },
+    "05": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_05_base.npz",
+        "exists": true,
+        "size_bytes": 66553936,
+        "mtime_epoch": 1798023728.7
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_05.npz",
+        "exists": true,
+        "size_bytes": 75577602,
+        "mtime_epoch": 1798441186.99
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_05.npz",
+        "exists": true,
+        "size_bytes": 129530,
+        "mtime_epoch": 1798440898.02
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_05_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24850,
+        "mtime_epoch": 1798466211.6
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_05.json",
+        "exists": true,
+        "size_bytes": 215375,
+        "mtime_epoch": 1798524086.84
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_05/meta.json",
+        "exists": true,
+        "size_bytes": 771978,
+        "mtime_epoch": 1798524086.83
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_05/pts_data.npy",
+        "exists": true,
+        "size_bytes": 39564944,
+        "mtime_epoch": 1798524034.65
+      },
+      "exp113_dt_n_total_frames": 2751
+    },
+    "06": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_06_base.npz",
+        "exists": true,
+        "size_bytes": 29462479,
+        "mtime_epoch": 1798023687.67
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_06.npz",
+        "exists": true,
+        "size_bytes": 37717219,
+        "mtime_epoch": 1798441010.4
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_06.npz",
+        "exists": true,
+        "size_bytes": 51465,
+        "mtime_epoch": 1798440898.75
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_06_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24803,
+        "mtime_epoch": 1798466131.85
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_06.json",
+        "exists": true,
+        "size_bytes": 167139,
+        "mtime_epoch": 1798524135.97
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_06/meta.json",
+        "exists": true,
+        "size_bytes": 303846,
+        "mtime_epoch": 1798524135.97
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_06/pts_data.npy",
+        "exists": true,
+        "size_bytes": 15261416,
+        "mtime_epoch": 1798524099.9
+      },
+      "exp113_dt_n_total_frames": 1091
+    },
+    "07": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_07_base.npz",
+        "exists": true,
+        "size_bytes": 36393948,
+        "mtime_epoch": 1798023712.26
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_07.npz",
+        "exists": true,
+        "size_bytes": 25813931,
+        "mtime_epoch": 1798441124.61
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_07.npz",
+        "exists": true,
+        "size_bytes": 51687,
+        "mtime_epoch": 1798440899.39
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_07_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24839,
+        "mtime_epoch": 1798466132.67
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_07.json",
+        "exists": true,
+        "size_bytes": 167178,
+        "mtime_epoch": 1798524172.13
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_07/meta.json",
+        "exists": true,
+        "size_bytes": 303835,
+        "mtime_epoch": 1798524172.12
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_07/pts_data.npy",
+        "exists": true,
+        "size_bytes": 15568640,
+        "mtime_epoch": 1798524149.1
+      },
+      "exp113_dt_n_total_frames": 1091
+    },
+    "08": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_08_base.npz",
+        "exists": true,
+        "size_bytes": 80985676,
+        "mtime_epoch": 1798023910.04
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_08.npz",
+        "exists": true,
+        "size_bytes": 101495979,
+        "mtime_epoch": 1798441249.04
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_08.npz",
+        "exists": true,
+        "size_bytes": 190476,
+        "mtime_epoch": 1798440901.91
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_08_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24855,
+        "mtime_epoch": 1798466219.15
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_08.json",
+        "exists": true,
+        "size_bytes": 1424983,
+        "mtime_epoch": 1798524289.79
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_08/meta.json",
+        "exists": true,
+        "size_bytes": 1142714,
+        "mtime_epoch": 1798524289.75
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_08/pts_data.npy",
+        "exists": true,
+        "size_bytes": 58299248,
+        "mtime_epoch": 1798524221.19
+      },
+      "exp113_dt_n_total_frames": 4061
+    },
+    "09": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_09_base.npz",
+        "exists": true,
+        "size_bytes": 39499794,
+        "mtime_epoch": 1798023762.65
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_09.npz",
+        "exists": true,
+        "size_bytes": 41568474,
+        "mtime_epoch": 1798441225.57
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_09.npz",
+        "exists": true,
+        "size_bytes": 75343,
+        "mtime_epoch": 1798440902.84
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_09_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24888,
+        "mtime_epoch": 1798466203.37
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_09.json",
+        "exists": true,
+        "size_bytes": 181883,
+        "mtime_epoch": 1798524349.52
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_09/meta.json",
+        "exists": true,
+        "size_bytes": 442329,
+        "mtime_epoch": 1798524349.52
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_09/pts_data.npy",
+        "exists": true,
+        "size_bytes": 22454432,
+        "mtime_epoch": 1798524315.06
+      },
+      "exp113_dt_n_total_frames": 1581
+    },
+    "10": {
+      "all11_base": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/all11_cache/seq_10_base.npz",
+        "exists": true,
+        "size_bytes": 38782220,
+        "mtime_epoch": 1798023857.78
+      },
+      "exp106_planes": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/planes_seq_10.npz",
+        "exists": true,
+        "size_bytes": 24748201,
+        "mtime_epoch": 1798441234.02
+      },
+      "exp106_pgo": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp106_cache/pgo_seq_10.npz",
+        "exists": true,
+        "size_bytes": 56830,
+        "mtime_epoch": 1798440903.59
+      },
+      "exp111_ckpt_r0": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/156ed57d-3a9c-4ff1-b2de-e30d89aa33dd/scratch/exp111_cache/ckpt/run_seq_10_E2_PGO_WIN_M0_LEGACY_R0_BASELINE.json",
+        "exists": true,
+        "size_bytes": 24878,
+        "mtime_epoch": 1798466219.14
+      },
+      "exp113_part_c": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/part_c/seq_10.json",
+        "exists": true,
+        "size_bytes": 1341493,
+        "mtime_epoch": 1798524413.15
+      },
+      "exp113_dt_meta": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_10/meta.json",
+        "exists": true,
+        "size_bytes": 332218,
+        "mtime_epoch": 1798524413.11
+      },
+      "exp113_dt_pts": {
+        "path": "/home/myungw00/.gemini/antigravity/brain/56005a5d-bfd3-4c27-a743-c8738eb46310/scratch/exp113_cache/dt_frames/seq_10/pts_data.npy",
+        "exists": true,
+        "size_bytes": 17000312,
+        "mtime_epoch": 1798524368.64
+      },
+      "exp113_dt_n_total_frames": 1191
+    }
+  }
+}

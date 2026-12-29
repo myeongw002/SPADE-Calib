@@ -1,0 +1,153 @@
+{
+  "experiment": "SPADE-EXP-114",
+  "config_version": "exp114_v1",
+  "core_conditions": [
+    "A0_GT_DT",
+    "A1_NOMINAL_N0_DT",
+    "A1b_NOMINAL_N0_SURFACE_DT",
+    "A2_GLOBAL_HE_DT",
+    "A3_MULTI_HE_DT",
+    "A4a_GLOBAL_SCALE_FIXED_WINDOWS",
+    "A4b_GLOBAL_INIT_MULTI_SCALE",
+    "A5b_MULTI_INIT_GLOBAL_SCALE",
+    "A5_MULTI_HE_SURFACE_DT",
+    "A6_MULTI_HE_GROUND_DT",
+    "A7_ROT_HE_ZERO_T_DT"
+  ],
+  "dt_default_budget": "F384",
+  "dt_budgets_114f": [
+    "F24",
+    "F96",
+    "F384",
+    "FALL"
+  ],
+  "dt_solver": {
+    "outer_iters": 2,
+    "f_scale_px": 3.0,
+    "dt_gate_px": 15.0,
+    "min_active": 50,
+    "z_active_min": 2.0,
+    "border_px": 2.0,
+    "oob_penalty": true,
+    "jac_mode": "2-point",
+    "diff_step": 0.0001,
+    "max_nfev": 45,
+    "ftol": 1e-07,
+    "xtol": 1e-07
+  },
+  "dt_extraction": {
+    "max_pts_per_frame": 600,
+    "max_adj_deg": 1.5,
+    "canny": [
+      60,
+      150
+    ],
+    "img_blur": [
+      [
+        3,
+        3
+      ],
+      0.8
+    ],
+    "map_blur": [
+      [
+        3,
+        3
+      ],
+      0.7
+    ],
+    "dist_mask": 5,
+    "range_jump_m": 0.6,
+    "box": {
+      "x": [
+        3.0,
+        28.0
+      ],
+      "abs_y": 18.0,
+      "min_z": -1.2
+    }
+  },
+  "nominal": {
+    "n0_R": [
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "n0_t": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "n1_status": "unavailable_no_independent_mechanical_spec"
+  },
+  "perturbations": {
+    "trans_mags_cm": [
+      5.0,
+      10.0,
+      20.0,
+      30.0,
+      50.0,
+      100.0
+    ],
+    "rot_mags_deg": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "joint_trans_mags_cm": [
+      5.0,
+      10.0,
+      20.0,
+      30.0,
+      50.0
+    ],
+    "joint_rot_mags_deg": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "joint_n_directions": 8,
+    "joint_seed": 114,
+    "ray_alphas": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "equivalence_thresholds": {
+    "strict": {
+      "t_cm": 0.1,
+      "r_deg": 0.005
+    },
+    "moderate": {
+      "t_cm": 0.5,
+      "r_deg": 0.02
+    },
+    "loose": {
+      "t_cm": 1.0,
+      "r_deg": 0.05
+    }
+  },
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 114
+  },
+  "config_hash": "ae80d13f93f492a2"
+}

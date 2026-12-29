@@ -1,0 +1,210 @@
+{
+  "experiment": "SPADE-EXP-114",
+  "table": "Table 12 - Runtime Summary",
+  "measured_exp114": {
+    "is_measured_in_exp114": true,
+    "aggregate": {
+      "he_glob_s": {
+        "n_seqs": 11,
+        "sum_s": 1.9009,
+        "mean_s": 0.1728,
+        "max_s": 0.5468
+      },
+      "he_multi_s": {
+        "n_seqs": 11,
+        "sum_s": 7.2496,
+        "mean_s": 0.6591,
+        "max_s": 2.1394
+      },
+      "gnd_pre_s": {
+        "n_seqs": 11,
+        "sum_s": 0.1609,
+        "mean_s": 0.0146,
+        "max_s": 0.0385
+      },
+      "surface_s": {
+        "n_seqs": 11,
+        "sum_s": 25.8191,
+        "mean_s": 2.3472,
+        "max_s": 5.6721
+      },
+      "dt_preproc_f384_s": {
+        "n_seqs": 11,
+        "sum_s": 38.3106,
+        "mean_s": 3.4828,
+        "max_s": 4.0939
+      },
+      "dt_opt_s": {
+        "n_seqs": 11,
+        "sum_s": 18.328,
+        "mean_s": 1.6662,
+        "max_s": 2.6007
+      },
+      "peak_rss_mb": {
+        "n_seqs": 11,
+        "max_mb": 6947.51,
+        "mean_mb": 5983.52
+      },
+      "a5_dt_opt_by_budget": {
+        "F24": {
+          "n_seqs": 11,
+          "sum_s": 0.7304,
+          "mean_s": 0.0664,
+          "max_s": 0.089
+        },
+        "F96": {
+          "n_seqs": 11,
+          "sum_s": 3.0568,
+          "mean_s": 0.2779,
+          "max_s": 0.3894
+        },
+        "F384": {
+          "n_seqs": 11,
+          "sum_s": 18.328,
+          "mean_s": 1.6662,
+          "max_s": 2.6007
+        },
+        "FALL": {
+          "n_seqs": 11,
+          "sum_s": 425.6307,
+          "mean_s": 38.6937,
+          "max_s": 128.4173
+        }
+      }
+    },
+    "per_seq": {
+      "00": {
+        "he_glob_s": 0.2784,
+        "he_multi_s": 2.1394,
+        "gnd_pre_s": 0.0307,
+        "surface_s": 5.1729,
+        "dt_preproc_f384_s": 3.4584,
+        "dt_opt_s": 1.4176,
+        "peak_rss_mb": 1557.3
+      },
+      "01": {
+        "he_glob_s": 0.1093,
+        "he_multi_s": 0.0891,
+        "gnd_pre_s": 0.0027,
+        "surface_s": 0.1351,
+        "dt_preproc_f384_s": 3.1674,
+        "dt_opt_s": 1.9102,
+        "peak_rss_mb": 1733.87
+      },
+      "02": {
+        "he_glob_s": 0.5468,
+        "he_multi_s": 1.8905,
+        "gnd_pre_s": 0.0385,
+        "surface_s": 5.6721,
+        "dt_preproc_f384_s": 4.0939,
+        "dt_opt_s": 1.0403,
+        "peak_rss_mb": 6947.51
+      },
+      "03": {
+        "he_glob_s": 0.0555,
+        "he_multi_s": 0.0763,
+        "gnd_pre_s": 0.0085,
+        "surface_s": 1.3161,
+        "dt_preproc_f384_s": 3.9075,
+        "dt_opt_s": 2.6007,
+        "peak_rss_mb": 6947.51
+      },
+      "04": {
+        "he_glob_s": 0.0416,
+        "he_multi_s": 0.0419,
+        "gnd_pre_s": 0.0011,
+        "surface_s": 0.1251,
+        "dt_preproc_f384_s": 2.1531,
+        "dt_opt_s": 0.2533,
+        "peak_rss_mb": 6947.51
+      },
+      "05": {
+        "he_glob_s": 0.2176,
+        "he_multi_s": 0.6349,
+        "gnd_pre_s": 0.0184,
+        "surface_s": 3.1535,
+        "dt_preproc_f384_s": 3.5016,
+        "dt_opt_s": 2.3306,
+        "peak_rss_mb": 6947.51
+      },
+      "06": {
+        "he_glob_s": 0.1178,
+        "he_multi_s": 0.152,
+        "gnd_pre_s": 0.0056,
+        "surface_s": 0.7959,
+        "dt_preproc_f384_s": 3.4516,
+        "dt_opt_s": 2.0851,
+        "peak_rss_mb": 6947.51
+      },
+      "07": {
+        "he_glob_s": 0.1161,
+        "he_multi_s": 0.1644,
+        "gnd_pre_s": 0.0072,
+        "surface_s": 1.3526,
+        "dt_preproc_f384_s": 3.6217,
+        "dt_opt_s": 2.0661,
+        "peak_rss_mb": 6947.51
+      },
+      "08": {
+        "he_glob_s": 0.2271,
+        "he_multi_s": 1.6337,
+        "gnd_pre_s": 0.0282,
+        "surface_s": 5.0955,
+        "dt_preproc_f384_s": 3.78,
+        "dt_opt_s": 1.3513,
+        "peak_rss_mb": 6947.51
+      },
+      "09": {
+        "he_glob_s": 0.1112,
+        "he_multi_s": 0.2878,
+        "gnd_pre_s": 0.0105,
+        "surface_s": 1.3964,
+        "dt_preproc_f384_s": 3.5492,
+        "dt_opt_s": 1.4246,
+        "peak_rss_mb": 6947.51
+      },
+      "10": {
+        "he_glob_s": 0.0795,
+        "he_multi_s": 0.1396,
+        "gnd_pre_s": 0.0095,
+        "surface_s": 1.6039,
+        "dt_preproc_f384_s": 3.6262,
+        "dt_opt_s": 1.8482,
+        "peak_rss_mb": 6947.51
+      }
+    }
+  },
+  "historical_cached_upstream_reference": {
+    "is_measured_in_exp114": false,
+    "provenance_note": "Historical cached upstream references loaded from prior experiment reports/CSVs. NOT re-executed or measured during EXP-114.",
+    "pycolmap_sfm": {
+      "sum_wall_s": null,
+      "status": "not_recorded_in_exp106_exp113_csvs",
+      "note": "Cached SfM outputs reused; original PyCOLMAP runtime not re-measured in EXP-114."
+    },
+    "glim_lidar_odometry": {
+      "sum_wall_s": null,
+      "status": "not_recorded_in_exp106_exp113_csvs",
+      "note": "Cached GLIM batch64_times odometry reused; original GLIM runtime not re-measured in EXP-114."
+    },
+    "balm2_and_pgo": {
+      "sum_wall_s": 667.0,
+      "source": "/home/myungw00/PROJECT/SPADE-Calib/results/exp106_plane_extraction_scope_20261228/runtime.csv",
+      "source_condition": "E2_PGO_WIN",
+      "note": "Combined BALM2 + PGO pose optimization sum across All-11 (historical EXP-106 table)."
+    },
+    "plane_extraction": {
+      "sum_wall_s": 128.8,
+      "source": "/home/myungw00/PROJECT/SPADE-Calib/results/exp106_plane_extraction_scope_20261228/runtime.csv",
+      "source_condition": "E2_PGO_WIN",
+      "peak_rss_mb": 6851.0,
+      "note": "Historical EXP-106 E2_PGO_WIN plane extraction sum across All-11."
+    },
+    "exp113_reference_runs": {
+      "source": "/home/myungw00/PROJECT/SPADE-Calib/results/exp113_feature_recovery_dt_scaling_20261229/runtime_summary.json",
+      "part_a_sum_wall_s": 753.82,
+      "part_b_sum_wall_s": 113.65930733200366,
+      "part_c_sum_wall_s": 922.2882999999999
+    }
+  }
+}
